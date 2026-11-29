@@ -14,6 +14,9 @@ nav:false
   {:toc}
 </nav>
 
+# 参考链接
+Brandon Curtis developed some [very nice short examples](https://sage.brandoncurtis.com/index.html) for a variety of areas
+
 <script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>
 
 <script>
