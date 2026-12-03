@@ -14,7 +14,7 @@ nav:false
   {:toc}
 </nav>
 
-# 参考链接
+### 参考链接
 Brandon Curtis developed some [very nice short examples](https://sage.brandoncurtis.com/index.html) for a variety of areas
 
 <script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>
@@ -422,6 +422,131 @@ def f(n=(0,10)):
 @interact
 def f(a=(0,10)):
     print(factorial(a))
+</script>
+</pre>
+</div>
+
+## 密码学椭圆曲线计算
+### 密码学ECDSA SEC_P256R1 点的倍乘计算
+<div class="compute">
+<pre style="display: none;">
+<script type="text/x-sage">
+
+# --- Read k from config file ---
+config = {'k':0x568dc0d45297207b9e7109ee09198d7f334e4c31d171b87b591dcfdca20397b1}
+
+k = config['k']
+
+def pp( point :sage.schemes.elliptic_curves.ell_point.EllipticCurvePoint_finite_field):
+    # 去掉 0x，转小写十六进制，补前导0到64位hex字符（32字节）
+    x_hex = hex(point[0])[2:].zfill(64)
+    y_hex = hex(point[1])[2:].zfill(64)
+    print("                =(" + x_hex + "," + y_hex + ")")
+
+p =  0x00ffffffff00000001000000000000000000000000ffffffffffffffffffffffff
+a =  0x00ffffffff00000001000000000000000000000000fffffffffffffffffffffffc
+b =  0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b
+Gx = 0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296
+Gy = 0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5
+n = 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551
+
+ECCxxx = EllipticCurve(GF(p), [0,0,0,a,b])
+
+Rp = GF(p)
+Rn = GF(n)
+G = ECCxxx(Gx,Gy)
+
+print( "             k = ", hex(k),54*" ","    [k is random number]")
+pp(k*G)
+
+</script>
+</pre>
+</div>
+
+### 密码学ECDSA SEC_P256R1 的签名验签计算
+<div class="compute">
+<pre style="display: none;">
+<script type="text/x-sage">
+
+#打印椭圆曲线点
+def pp( point :sage.schemes.elliptic_curves.ell_point.EllipticCurvePoint_finite_field):
+    # 去掉 0x，转小写十六进制，补前导0到64位hex字符（32字节）
+    x_hex = hex(point[0])[2:].zfill(64)
+    y_hex = hex(point[1])[2:].zfill(64)
+    print("                =(" + x_hex + "," + y_hex + ")")
+
+
+p =  0x00ffffffff00000001000000000000000000000000ffffffffffffffffffffffff
+a =  0x00ffffffff00000001000000000000000000000000fffffffffffffffffffffffc
+b =  0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b
+Gx = 0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296
+Gy = 0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5
+n = 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551
+
+ECCxxx = EllipticCurve(GF(p), [0,0,0,a,b])
+#P1 = ECCxxx.random_point()
+#P2 = ECCxxx.random_point()
+
+Rp = GF(p)
+Rn = GF(n)
+G = ECCxxx(Gx,Gy)
+
+# --- Read k, d, Qx, Qy, h from config file ---
+config = {'k':0x568dc0d45297207b9e7109ee09198d7f334e4c31d171b87b591dcfdca20397b1 ,'d':0xb5904970508c15a7430a33fcf3ec3ad8adb0df3d991ed6cfba1f97b569f5ff64 ,'Qx':0xa55a433a29fbaa399b9e0d5e254dc7939d7862f6a7aaec7f5b3b22a0fc572a51 ,'Qy':0xd96d3b63b551ce1402773c9df3bfb3201b013cc7a59f1898d371781b011825c0 ,'h':0xb2aaa79d46b694069b0842d6c933236a0865142674a56a957ebae5f2028af6b9 }
+
+k = config['k']
+d = config['d']
+Qx = config['Qx']
+Qy = config['Qy']
+h = config['h']
+
+print( "             h = ", hex(h),"    [h is hash(msg)]")
+print( "             k = ", hex(k),54*" ","    [k is random number]")
+print( "             d = ", hex(d), "\n")
+
+print( 32*"=", "Signature signing", 32*"=")
+
+r = Rn((k*G)[0]) #kG.x == r
+print( "             r = ", hex(r), "    [r is kG.x]")
+
+h_add_dr = Rn(h) + Rn(d*r)
+print( "  (h+dr) mod n = ", hex(h_add_dr))
+
+k_inv = Rn(k)**(-1)
+print( "        k^(-1) =", hex(k_inv))
+
+s = Rn(k_inv) * Rn(h_add_dr)
+print( "            s  = ", hex(s), "    [s = (h+dr)/k mod n]\n")
+
+print( 32*"=", "Verifying", 32*"=")
+
+s_inv = Rn(s) **(-1)
+print( "        s^(-1) = ", hex(s_inv))
+
+u1 = Rn(h) * Rn(s_inv)
+print( "           u1 = ", hex(u1), "    [u1 = h/s mod n]")
+u2 = Rn(r) * Rn(s_inv)
+print( "           u2 = ", hex(u2), "    [u2 = r/s mod n]")
+Q = ECCxxx(Qx,Qy)
+u1G = int(u1)*G
+print( "          u1G = u1*G")
+pp(u1G)
+u2Q = int(u2)*Q
+print( "          u2Q = u2*Q")
+pp(u2Q)
+R = u1G+u2Q
+print( "            R = u1G+u2Q ")
+pp(R)
+
+if Rn(R[0]) == r:
+    print(">>>>> Verify OK")
+else:
+    print("❌❌❌❌❌ Verify Fail")
+
+print( "          R.x = ",hex(Rn(R[0])))
+
+print( "\n---------------------------------------------------\n")
+
 </script>
 </pre>
 </div>
