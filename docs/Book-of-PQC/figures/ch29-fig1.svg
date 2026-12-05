@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="fig29-1-desc" aria-labelledby="fig29-1-title" height="360" role="img" viewBox="0 0 720 360" width="720" xmlns="http://www.w3.org/2000/svg">
+<title id="fig29-1-title">Three-layer PKI chain with composite signature slots</title>
+<desc id="fig29-1-desc">Three stacked certificates: root CA self-signs with an Ed25519+ML-DSA-65 composite, intermediate CA is signed by root with the same composite scheme, and leaf certificate is signed by intermediate with the same composite scheme. Each certificate box sits on the left with its signature slot alongside it on the right. Two arrows run down the left-hand column, from the root box to the intermediate box and from the intermediate box to the leaf box, showing the issuing direction. Key beneath the chart annotates the signature-byte sizes: Ed25519 64 B, ML-DSA-65 3309 B, composite 3373 B, three-deep chain 10119 B total.</desc>
+<style>
+    .cert { fill: #131d2e; stroke: #8a9ab0; stroke-width: 1.2; }
+    .sig { fill: #1e2d42; stroke: #8a9ab0; stroke-width: 1; }
+    .arrow { stroke: #8a9ab0; stroke-width: 1.4; fill: none; marker-end: url(index.html); }
+    .t { font-family: Inter, system-ui, sans-serif; font-size: 12px; fill: #e8edf4; }
+    .l { font-family: Inter, system-ui, sans-serif; font-size: 11px; fill: #8a9ab0; }
+    .h { font-family: Inter, system-ui, sans-serif; font-size: 12px; font-weight: bold; fill: #e8edf4; }
+  </style>
+<defs>
+<marker id="a" markerHeight="7" markerWidth="7" orient="auto-start-reverse" refX="9" refY="5" viewBox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#8a9ab0"></path>
+</marker>
+</defs>
+<rect fill="#0c1220" height="360" width="720" x="0" y="0"></rect>
+<text class="h" text-anchor="middle" x="360" y="22">Three-layer PKI chain with composite signature slots</text>
+<rect class="cert" height="60" rx="4" width="260" x="60" y="50"></rect>
+<text class="t" text-anchor="middle" x="190" y="74">root CA (self-signed)</text>
+<rect class="sig" height="40" rx="3" width="300" x="340" y="60"></rect>
+<text class="t" text-anchor="middle" x="490" y="84">composite sig: Ed25519 + ML-DSA-65</text>
+<path class="arrow" d="M 190 110 C 190 140, 190 140, 190 160"></path>
+<rect class="cert" height="60" rx="4" width="260" x="60" y="160"></rect>
+<text class="t" text-anchor="middle" x="190" y="184">intermediate CA</text>
+<rect class="sig" height="40" rx="3" width="300" x="340" y="170"></rect>
+<text class="t" text-anchor="middle" x="490" y="194">composite sig: Ed25519 + ML-DSA-65</text>
+<path class="arrow" d="M 190 220 C 190 250, 190 250, 190 270"></path>
+<rect class="cert" height="60" rx="4" width="260" x="60" y="270"></rect>
+<text class="t" text-anchor="middle" x="190" y="294">leaf certificate</text>
+<rect class="sig" height="40" rx="3" width="300" x="340" y="280"></rect>
+<text class="t" text-anchor="middle" x="490" y="304">composite sig: Ed25519 + ML-DSA-65</text>
+<text class="l" x="20" y="354">Key: Ed25519 = 64 B; ML-DSA-65 = 3309 B (FIPS 204); composite = 3373 B; three-deep chain = 10119 B total.</text>
+</svg>

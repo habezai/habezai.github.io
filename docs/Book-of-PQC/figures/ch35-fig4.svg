@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="fig35-4-desc" aria-labelledby="fig35-4-title" height="360" role="img" viewBox="0 0 760 360" width="760" xmlns="http://www.w3.org/2000/svg">
+<title id="fig35-4-title">Starknet four-layer stacks: Stone at the recursion root and Stwo at the leaves</title>
+<desc id="fig35-4-desc">Two parallel four-layer stacks, both live and composed on the deployed path: Stwo proves the leaves and Stone proves the recursion root the L1 contract reads. Stone root path left: L1 Cairo AIR over the 252-bit Cairo prime (neutral), L2 Merkle plus FRI over the same field with challenges drawn from it (amber), L3 AIR plus composition polynomial plus FRI proximity (neutral), L4 Fiat-Shamir Tier 3 with the asymptotic QROM bound an extension of published results (Ch 34 Section 5.6) and the deployment-parameter accounting pending (amber). Stwo leaf path right: L1 Circle STARK AIR over Mersenne-31 (neutral), L2 Merkle plus FRI over M31 (amber), L3 composition polynomial plus FRI proximity (neutral), L4 Fiat-Shamir Tier 3 with no QROM statement yet for circle FRI (amber). Both paths are amber/amber. Stone runs FRI over the Cairo field itself with no extension field, and the ethSTARK reference configuration with its 61-bit base field and extension-field challenges is what Block 2 models. QROM at deployed parameters remains pending for both paths.</desc>
+<rect fill="#0c1220" height="360" stroke="#475569" stroke-width="1" width="760" x="0" y="0"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" x="180" y="30">Root proof: Stone</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" x="560" y="30">Leaf proofs: Stwo</text>
+<rect fill="#1e293b" height="50" stroke="#475569" stroke-width="1" width="240" x="60" y="50"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="180" y="80">L1: Cairo AIR over 252-bit prime</text>
+<rect fill="#78350f" height="50" stroke="#475569" stroke-width="1" width="240" x="60" y="110"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="180" y="135">L2: Merkle + FRI over the same field,</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="180" y="150">challenges drawn from it</text>
+<rect fill="#1e293b" height="50" stroke="#475569" stroke-width="1" width="240" x="60" y="170"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="180" y="195">L3: AIR + composition</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="180" y="210">polynomial + FRI proximity</text>
+<rect fill="#78350f" height="50" stroke="#475569" stroke-width="1" width="240" x="60" y="230"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="180" y="255">L4: Fiat-Shamir Tier 3,</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="180" y="270">QROM bound not stated for its folds</text>
+<rect fill="#1e293b" height="50" stroke="#475569" stroke-width="1" width="240" x="440" y="50"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="560" y="80">L1: Circle STARK AIR over M31</text>
+<rect fill="#78350f" height="50" stroke="#475569" stroke-width="1" width="240" x="440" y="110"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="560" y="135">L2: Merkle + FRI over M31,</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="560" y="150">extension-field challenges</text>
+<rect fill="#1e293b" height="50" stroke="#475569" stroke-width="1" width="240" x="440" y="170"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="560" y="195">L3: composition polynomial</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="560" y="210">+ FRI proximity</text>
+<rect fill="#78350f" height="50" stroke="#475569" stroke-width="1" width="240" x="440" y="230"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="560" y="255">L4: Fiat-Shamir Tier 3,</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="560" y="270">no QROM statement yet</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="380" y="305">Starknet's SHARP documentation: Stwo proves the leaves (since late 2025), Stone the root the L1 contract reads.</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="380" y="325">Stone runs FRI over the 252-bit Cairo field; ethSTARK's 61-bit base field is Block 2's reference model.</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="380" y="345">QROM at deployed parameters pending for both paths.</text>
+</svg>

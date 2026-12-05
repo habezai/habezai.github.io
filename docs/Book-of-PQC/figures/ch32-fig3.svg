@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="fig32-3-desc" aria-labelledby="fig32-3-title" height="240" role="img" viewBox="0 0 680 240" width="680" xmlns="http://www.w3.org/2000/svg">
+<title id="fig32-3-title">FRI folding schedule with per-round soundness</title>
+<desc id="fig32-3-desc">FRI folding chain, drawn as four boxes in a top row joined by three arrows: domains D_0 of size 16, D_1 of size 8, D_2 of size 4, and D_3 of size 2, halving at each arrow. The three arrows are labelled with the verifier challenges beta_1, beta_2 and beta_3. This is the three-fold chain Block 4 runs; the protocol stops after log_2 d folds, on N/d points, and folding further would flatten higher degrees too. A panel below carries two lines of text. The first says that the query-miss term falls with mu query repetitions and that the chain is bounded by the FRI proximity theorem. The second says that for a target soundness of 2 to the minus lambda the query count mu must be at least lambda divided by minus log 2 of (1 minus delta). It adds that the field size, the domain size, the rate and the decoding radius set the separate bad-challenge term.</desc>
+<rect fill="#0c1220" height="240" stroke="#475569" stroke-width="1" width="680" x="0" y="0"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" x="340" y="30">FRI folding chain: 3 folds, domain 16 -&gt; 2; a degree bound d stops on N/d points</text>
+<rect fill="#1e293b" height="40" stroke="#475569" stroke-width="1" width="120" x="30" y="70"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="90" y="95">D_0 size 16</text>
+<rect fill="#1e293b" height="40" stroke="#475569" stroke-width="1" width="120" x="180" y="70"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="240" y="95">D_1 size 8</text>
+<rect fill="#1e293b" height="40" stroke="#475569" stroke-width="1" width="120" x="330" y="70"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="390" y="95">D_2 size 4</text>
+<rect fill="#1e293b" height="40" stroke="#475569" stroke-width="1" width="120" x="480" y="70"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="540" y="95">D_3 size 2</text>
+<line marker-end="url(#arrow)" stroke="#475569" stroke-width="1" x1="150" x2="180" y1="90" y2="90"></line>
+<line marker-end="url(#arrow)" stroke="#475569" stroke-width="1" x1="300" x2="330" y1="90" y2="90"></line>
+<line marker-end="url(#arrow)" stroke="#475569" stroke-width="1" x1="450" x2="480" y1="90" y2="90"></line>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="10" text-anchor="middle" x="165" y="62">beta_1</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="10" text-anchor="middle" x="315" y="62">beta_2</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="10" text-anchor="middle" x="465" y="62">beta_3</text>
+<rect fill="#0c1220" height="60" stroke="#475569" stroke-width="1" width="570" x="30" y="150"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="315" y="170">query-miss term falls with mu repetitions; chain bounded by the FRI proximity theorem</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="315" y="190">target 2^-lambda: mu &gt;= lambda / -log2(1 - delta); |F|, N, rho, delta set the bad-beta term</text>
+<defs>
+<marker id="arrow" markerHeight="6" markerWidth="6" orient="auto" refX="8" refY="5" viewBox="0 0 10 10">
+<path d="M0,0 L10,5 L0,10 z" fill="#e2e8f0"></path>
+</marker>
+</defs>
+</svg>

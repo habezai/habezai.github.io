@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="ch28-fig1-desc" aria-labelledby="ch28-fig1-title" height="320" role="img" viewBox="0 0 720 320" width="720" xmlns="http://www.w3.org/2000/svg">
+<title id="ch28-fig1-title">Fleet capability snapshot for tls_endpoint_api.</title>
+<desc id="ch28-fig1-desc">A status table with three columns. The first lists five components: the client browser, the edge load balancer, the app server, the backend mTLS peer, and the sidecar. The two status columns beside it show TLS 1.3 support (ready on every row) and the X25519MLKEM768 classification (ready on browser, edge, and backend; gated on the app server; blocked on the sidecar, which has no matrix entry). A legend below names the three states: ready, gated (upgrade runtime), blocked (no matrix entry).</desc>
+<style>
+    .ready { fill: #14532d; stroke: #4ade80; stroke-width: 1.2; rx: 4; ry: 4; }
+    .gated { fill: #78350f; stroke: #f59e0b; stroke-width: 1.2; rx: 4; ry: 4; }
+    .blocked { fill: #7f1d1d; stroke: #f87171; stroke-width: 1.2; rx: 4; ry: 4; }
+    .t { font-family: Inter, system-ui, sans-serif; font-size: 12px; fill: #e2e8f0; }
+    .l { font-family: Inter, system-ui, sans-serif; font-size: 11px; fill: #94a3b8; }
+    .h { font-family: Inter, system-ui, sans-serif; font-size: 12px; font-weight: bold; fill: #e2e8f0; }
+  </style>
+<rect fill="#0c1220" height="320" width="720"></rect>
+<text class="h" x="20" y="24">Component (version observed)</text>
+<text class="h" text-anchor="middle" x="380" y="24">TLS 1.3</text>
+<text class="h" text-anchor="middle" x="560" y="24">X25519MLKEM768</text>
+<text class="t" x="20" y="58">client browser (Chrome 131)</text>
+<rect class="ready" height="32" width="140" x="310" y="40"></rect>
+<text class="t" text-anchor="middle" x="380" y="60">ready</text>
+<rect class="ready" height="32" width="140" x="490" y="40"></rect>
+<text class="t" text-anchor="middle" x="560" y="60">ready</text>
+<text class="t" x="20" y="102">edge load balancer (nginx + OpenSSL 3.5.2)</text>
+<rect class="ready" height="32" width="140" x="310" y="84"></rect>
+<text class="t" text-anchor="middle" x="380" y="104">ready</text>
+<rect class="ready" height="32" width="140" x="490" y="84"></rect>
+<text class="t" text-anchor="middle" x="560" y="104">ready</text>
+<text class="t" x="20" y="146">app server (OpenSSL 3.3.0)</text>
+<rect class="ready" height="32" width="140" x="310" y="128"></rect>
+<text class="t" text-anchor="middle" x="380" y="148">ready</text>
+<rect class="gated" height="32" width="140" x="490" y="128"></rect>
+<text class="t" text-anchor="middle" x="560" y="148">gated</text>
+<text class="t" x="20" y="190">backend mTLS peer (Go 1.24.1)</text>
+<rect class="ready" height="32" width="140" x="310" y="172"></rect>
+<text class="t" text-anchor="middle" x="380" y="192">ready</text>
+<rect class="ready" height="32" width="140" x="490" y="172"></rect>
+<text class="t" text-anchor="middle" x="560" y="192">ready</text>
+<text class="t" x="20" y="234">sidecar (Envoy 1.30.0)</text>
+<rect class="ready" height="32" width="140" x="310" y="216"></rect>
+<text class="t" text-anchor="middle" x="380" y="236">ready</text>
+<rect class="blocked" height="32" width="140" x="490" y="216"></rect>
+<text class="t" text-anchor="middle" x="560" y="236">blocked</text>
+<text class="h" x="20" y="290">Legend</text>
+<rect class="ready" height="16" width="22" x="90" y="278"></rect>
+<text class="t" x="118" y="290">ready</text>
+<rect class="gated" height="16" width="22" x="180" y="278"></rect>
+<text class="t" x="208" y="290">gated (upgrade runtime)</text>
+<rect class="blocked" height="16" width="22" x="380" y="278"></rect>
+<text class="t" x="408" y="290">blocked (no matrix entry)</text>
+</svg>

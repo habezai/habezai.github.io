@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="ch27-fig1-desc" aria-labelledby="ch27-fig1-title" height="360" role="img" viewBox="0 0 760 360" width="760" xmlns="http://www.w3.org/2000/svg">
+<title id="ch27-fig1-title">X25519MLKEM768 hybrid KEM flow.</title>
+<desc id="ch27-fig1-desc">Three columns labeled KeyGen, Encaps, and Decaps show the X25519MLKEM768 hybrid KEM. KeyGen runs ML-KEM-768 keygen and X25519 keygen, concatenates the public keys, ML-KEM key first, into a 1216-byte wire value, and passes it to Encaps. Encaps runs both component encapsulations and concatenates the two 32-byte secrets, ML-KEM secret first, into the group's 64-byte shared secret, which the TLS 1.3 key schedule consumes; the output is a 1120-byte ciphertext and that 64-byte secret. Decaps mirrors the operation and recovers the same 64-byte secret.</desc>
+<style>
+    .b { fill: #1e293b; stroke: #475569; stroke-width: 1.2; rx: 6; ry: 6; }
+    .a { fill: none; stroke: #cbd5e1; stroke-width: 1.4; marker-end: url(index.html); }
+    .t { font-family: Inter, system-ui, sans-serif; font-size: 12px; fill: #e2e8f0; }
+    .l { font-family: Inter, system-ui, sans-serif; font-size: 11px; fill: #94a3b8; }
+    .h { font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: bold; fill: #e2e8f0; }
+  </style>
+<defs>
+<marker id="arrow" markerHeight="8" markerWidth="8" orient="auto" refX="7" refY="4">
+<path d="M0,0 L8,4 L0,8 z" fill="#cbd5e1"></path>
+</marker>
+</defs>
+<rect fill="#0c1220" height="360" width="760"></rect>
+<text class="h" text-anchor="middle" x="120" y="24">KeyGen (Alice)</text>
+<text class="h" text-anchor="middle" x="380" y="24">Encaps (Bob)</text>
+<text class="h" text-anchor="middle" x="640" y="24">Decaps (Alice)</text>
+<rect class="b" height="44" width="160" x="40" y="44"></rect>
+<text class="t" text-anchor="middle" x="120" y="62">ML-KEM-768 keygen</text>
+<text class="l" text-anchor="middle" x="120" y="78">ek: 1184 B, dk: 2400 B</text>
+<rect class="b" height="44" width="160" x="40" y="104"></rect>
+<text class="t" text-anchor="middle" x="120" y="122">X25519 keygen</text>
+<text class="l" text-anchor="middle" x="120" y="138">pk: 32 B, sk: 32 B</text>
+<rect class="b" height="44" width="160" x="40" y="164"></rect>
+<text class="t" text-anchor="middle" x="120" y="182">pk = ek || x_pk</text>
+<text class="l" text-anchor="middle" x="120" y="198">1216 B on the wire</text>
+<path class="a" d="M200 186 L300 186"></path>
+<rect class="b" height="44" width="160" x="300" y="44"></rect>
+<text class="t" text-anchor="middle" x="380" y="62">ML-KEM-768 encaps</text>
+<text class="l" text-anchor="middle" x="380" y="78">ct: 1088 B, ss_mlkem: 32 B</text>
+<rect class="b" height="44" width="160" x="300" y="104"></rect>
+<text class="t" text-anchor="middle" x="380" y="122">X25519 scalar mult</text>
+<text class="l" text-anchor="middle" x="380" y="138">x_pk_e: 32 B, ss_x: 32 B</text>
+<rect class="b" height="44" width="160" x="300" y="164"></rect>
+<text class="t" text-anchor="middle" x="380" y="182">ss = ss_mlkem || ss_x</text>
+<text class="l" text-anchor="middle" x="380" y="198">64 B, RFC 10024 §4.3</text>
+<rect class="b" height="36" width="160" x="300" y="224"></rect>
+<text class="t" text-anchor="middle" x="380" y="246">to TLS 1.3 key schedule</text>
+<path class="a" d="M460 96 L560 96"></path>
+<text class="l" text-anchor="middle" x="510" y="86">ct = 1120 B</text>
+<rect class="b" height="44" width="160" x="560" y="44"></rect>
+<text class="t" text-anchor="middle" x="640" y="62">ML-KEM-768 decaps</text>
+<text class="l" text-anchor="middle" x="640" y="78">ss_mlkem: 32 B</text>
+<rect class="b" height="44" width="160" x="560" y="104"></rect>
+<text class="t" text-anchor="middle" x="640" y="122">X25519 scalar mult</text>
+<text class="l" text-anchor="middle" x="640" y="138">ss_x: 32 B</text>
+<rect class="b" height="44" width="160" x="560" y="164"></rect>
+<text class="t" text-anchor="middle" x="640" y="182">ss = ss_mlkem || ss_x</text>
+<text class="l" text-anchor="middle" x="640" y="198">64 B, RFC 10024 §4.3</text>
+<rect class="b" height="36" width="160" x="560" y="224"></rect>
+<text class="t" text-anchor="middle" x="640" y="246">same key schedule input</text>
+<text class="l" text-anchor="middle" x="380" y="310">Wire format: pk = mlkem_ek || x25519_pk (1216 B); ct = mlkem_ct || x25519_pk_e (1120 B).</text>
+<text class="l" text-anchor="middle" x="380" y="330">NamedGroup codepoint 0x11EC per RFC 10024.</text>
+</svg>

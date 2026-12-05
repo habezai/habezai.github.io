@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="ch27-fig2-desc" aria-labelledby="ch27-fig2-title" height="300" role="img" viewBox="0 0 760 300" width="760" xmlns="http://www.w3.org/2000/svg">
+<title id="ch27-fig2-title">ML-DSA-65+Ed25519 composite signature structure.</title>
+<desc id="ch27-fig2-desc">A composite signed object carries two side-by-side boxes in the order specified by draft-ietf-lamps-pq-composite-sigs-19 Section 4.3: a 3309-byte ML-DSA-65 signature followed by a 64-byte Ed25519 signature. The two boxes are schematic and are not drawn to scale; the ML-DSA-65 half is about 52 times the size of the Ed25519 half, and each box states its own byte count. Below, two verifier boxes labeled ML-DSA-65 verify and Ed25519 verify feed into a single AND gate. The composite is accepted only when both component verifiers return true.</desc>
+<style>
+    .b { fill: #1e293b; stroke: #475569; stroke-width: 1.2; rx: 6; ry: 6; }
+    .a { fill: none; stroke: #cbd5e1; stroke-width: 1.4; marker-end: url(index.html); }
+    .t { font-family: Inter, system-ui, sans-serif; font-size: 12px; fill: #e2e8f0; }
+    .l { font-family: Inter, system-ui, sans-serif; font-size: 11px; fill: #94a3b8; }
+    .h { font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: bold; fill: #e2e8f0; }
+    .and { fill: #1e3a8a; stroke: #60a5fa; stroke-width: 1.4; rx: 6; ry: 6; }
+  </style>
+<defs>
+<marker id="arrow2" markerHeight="8" markerWidth="8" orient="auto" refX="7" refY="4">
+<path d="M0,0 L8,4 L0,8 z" fill="#cbd5e1"></path>
+</marker>
+</defs>
+<rect fill="#0c1220" height="300" width="760"></rect>
+<text class="h" text-anchor="middle" x="380" y="24">Composite signed object: mldsa_sig || ed_sig</text>
+<rect class="b" height="46" width="280" x="160" y="40"></rect>
+<text class="t" text-anchor="middle" x="300" y="60">mldsa_sig (bytes 0..3308)</text>
+<text class="l" text-anchor="middle" x="300" y="76">3309 B (FIPS 204 Table 2)</text>
+<rect class="b" height="46" width="160" x="460" y="40"></rect>
+<text class="t" text-anchor="middle" x="540" y="60">ed_sig (bytes 3309..3372)</text>
+<text class="l" text-anchor="middle" x="540" y="76">64 B (RFC 8032)</text>
+<text class="h" text-anchor="middle" x="380" y="120">Verify path (AND-mode)</text>
+<rect class="b" height="46" width="220" x="100" y="140"></rect>
+<text class="t" text-anchor="middle" x="210" y="160">ML-DSA-65 verify</text>
+<text class="l" text-anchor="middle" x="210" y="176">(mldsa_pk, M', mldsa_sig) → bool</text>
+<rect class="b" height="46" width="220" x="440" y="140"></rect>
+<text class="t" text-anchor="middle" x="550" y="160">Ed25519 verify</text>
+<text class="l" text-anchor="middle" x="550" y="176">(ed_pk, M', ed_sig) → bool</text>
+<path class="a" d="M210 186 L360 216"></path>
+<path class="a" d="M550 186 L400 216"></path>
+<rect class="and" height="40" width="148" x="306" y="216"></rect>
+<text class="t" text-anchor="middle" x="380" y="240">mldsa_ok AND ed_ok</text>
+<text class="l" text-anchor="middle" x="380" y="284">Composite valid only when both component verifications return true.</text>
+</svg>

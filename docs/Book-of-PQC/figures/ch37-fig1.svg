@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="fig37-1-desc" aria-labelledby="fig37-1-title" height="360" role="img" viewBox="0 0 760 360" width="760" xmlns="http://www.w3.org/2000/svg">
+<title id="fig37-1-title">Per-signature byte budget across the candidate set</title>
+<desc id="fig37-1-desc">A horizontal-bar chart with five rows. Top to bottom: ECDSA-secp256k1 at 64 bytes, Schnorr-secp256k1 at 64 bytes, ML-DSA-65 at 3,309 bytes, Ed25519+ML-DSA-65 composite at 3,373 bytes, SLH-DSA-128s at 7,856 bytes. Every bar is drawn at one scale, 460 pixels to 7,856 bytes, so the SLH-DSA-128s bar reaches the right edge and the two classical 64-byte bars are four pixels wide. Numeric labels appear at the right end of each bar. A four-entry legend keys the fills to primitive family: classical, PQ lattice, composite, hash-based.</desc>
+<rect fill="#0c1220" height="360" width="760" x="0" y="0"></rect>
+<!-- Title -->
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="middle" x="380" y="28">Per-signature byte budget</text>
+<!-- Axis -->
+<line stroke="#888" stroke-width="1.5" x1="220" x2="680" y1="320" y2="320"></line>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="220" y="340">0</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="450" y="340">~4 KB</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="680" y="340">~8 KB</text>
+<!-- Row labels -->
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="end" x="210" y="74">ECDSA-secp256k1</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="end" x="210" y="124">Schnorr-secp256k1</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="end" x="210" y="174">ML-DSA-65</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="end" x="210" y="224">Ed25519+ML-DSA-65</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="end" x="210" y="274">SLH-DSA-128s</text>
+<!-- Bars: scale 7856 bytes -> 460 px (so 1 px ~ 17.1 bytes) -->
+<rect fill="#14532d" height="20" stroke="#2fb88a" stroke-width="1.2" width="4" x="220" y="60"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" x="232" y="74">64 B</text>
+<rect fill="#14532d" height="20" stroke="#2fb88a" stroke-width="1.2" width="4" x="220" y="110"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" x="232" y="124">64 B</text>
+<rect fill="#1e3a8a" height="20" stroke="#60a5fa" stroke-width="1.2" width="194" x="220" y="160"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" x="424" y="174">3,309 B</text>
+<rect fill="#3b1764" height="20" stroke="#a78bfa" stroke-width="1.2" width="197" x="220" y="210"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" x="427" y="224">3,373 B</text>
+<rect fill="#7f1d1d" height="20" stroke="#e05555" stroke-width="1.2" width="460" x="220" y="260"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" x="688" y="274">7,856 B</text>
+<!-- Legend -->
+<rect fill="#14532d" height="14" stroke="#2fb88a" stroke-width="1" width="14" x="585" y="15"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" x="603" y="27">Classical (64 B)</text>
+<rect fill="#1e3a8a" height="14" stroke="#60a5fa" stroke-width="1" width="14" x="585" y="33"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" x="603" y="45">PQ lattice</text>
+<rect fill="#3b1764" height="14" stroke="#a78bfa" stroke-width="1" width="14" x="585" y="51"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" x="603" y="63">Composite</text>
+<rect fill="#7f1d1d" height="14" stroke="#e05555" stroke-width="1" width="14" x="585" y="69"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" x="603" y="81">Hash-based</text>
+</svg>

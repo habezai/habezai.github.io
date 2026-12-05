@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="fig32-2-desc" aria-labelledby="fig32-2-title" height="260" role="img" viewBox="0 0 700 260" width="700" xmlns="http://www.w3.org/2000/svg">
+<title id="fig32-2-title">Merkle hash-width sizing at 128-bit PQ</title>
+<desc id="fig32-2-desc">Side-by-side comparison of two hash output widths against the 128-bit PQ collision-security target. Left panel, n = 256 (SHA-256): BHT bound 85 bits and CNPS bound 102 bits, both below the 128-bit target, marked red. Right panel, n = 384 (SHA-384, SHA3-384, or SHAKE256 with 384-bit output; not SHAKE128 which is capped at 128-bit collision strength regardless of output length per FIPS 202 Appendix A.1): BHT bound 128 bits meets the target and CNPS bound 153 bits exceeds it, marked green.</desc>
+<rect fill="#0c1220" height="260" stroke="#475569" stroke-width="1" width="700" x="0" y="0"></rect>
+<rect fill="#0c1220" height="200" stroke="#475569" stroke-width="1" width="290" x="30" y="30"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" x="180" y="55">n = 256 (SHA-256)</text>
+<rect fill="#7f1d1d" height="30" stroke="#475569" stroke-width="1" width="60" x="70" y="80"></rect>
+<rect fill="#7f1d1d" height="30" stroke="#475569" stroke-width="1" width="60" x="230" y="80"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="100" y="100">BHT 85</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="260" y="100">CNPS 102</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="180" y="150">both below 128-bit PQ target</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="180" y="170">red: width too narrow for the target</text>
+<rect fill="#0c1220" height="200" stroke="#475569" stroke-width="1" width="350" x="330" y="30"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" x="500" y="55">n = 384 (SHA-384 / SHA3-384 / SHAKE256-384)</text>
+<rect fill="#14532d" height="30" stroke="#475569" stroke-width="1" width="60" x="390" y="80"></rect>
+<rect fill="#14532d" height="30" stroke="#475569" stroke-width="1" width="60" x="550" y="80"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="420" y="100">BHT 128</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="580" y="100">CNPS 153</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="500" y="150">BHT meets target; CNPS exceeds</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="500" y="170">green: width is adequate</text>
+</svg>

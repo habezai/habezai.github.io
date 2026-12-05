@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="ch31-fig1-desc" aria-labelledby="ch31-fig1-title" height="400" role="img" viewBox="0 0 760 400" width="760" xmlns="http://www.w3.org/2000/svg">
+<title id="ch31-fig1-title">The four-layer stack across three representative deployed systems.</title>
+<desc id="ch31-fig1-desc">A 4-by-3 grid. Rows are the four layers L1 to L4 top to bottom. Columns are Groth16, PLONK with KZG, and STARKs with Merkle plus FRI. Each cell lists the concrete mechanism the system uses at that layer. The L2 row is highlighted as the load-bearing layer for post-quantum analysis; Groth16's L4 cell names the CRS and notes "(no Fiat-Shamir)". The L2 cells are red for the pairing equation and KZG (Shor-broken) and amber for Merkle plus FRI (Grover- and BHT-weakened). All other cells are neutral.</desc>
+<rect fill="#0f172a" height="400" width="760" x="0" y="0"></rect>
+<g fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13" text-anchor="middle">
+<text font-size="14" font-weight="600" x="230" y="44">Groth16</text>
+<text font-size="14" font-weight="600" x="410" y="44">PLONK + KZG</text>
+<text font-size="14" font-weight="600" x="600" y="44">STARKs (Merkle+FRI)</text>
+</g>
+<g fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13" text-anchor="end">
+<text font-weight="600" x="136" y="96">L1 Arithmetization</text>
+<text font-weight="600" x="136" y="176">L2 Commitment</text>
+<text font-weight="600" x="136" y="256">L3 Protocol logic</text>
+<text font-weight="600" x="136" y="336">L4 Non-interactivity</text>
+</g>
+<!-- L1 row -->
+<rect fill="#1e293b" height="52" stroke="#334155" stroke-width="1" width="180" x="140" y="72"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" text-anchor="middle" x="230" y="102">R1CS</text>
+<rect fill="#1e293b" height="52" stroke="#334155" stroke-width="1" width="180" x="320" y="72"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" text-anchor="middle" x="410" y="102">PLONKish gates</text>
+<rect fill="#1e293b" height="52" stroke="#334155" stroke-width="1" width="200" x="500" y="72"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" text-anchor="middle" x="600" y="102">AIR</text>
+<!-- L2 row: highlighted as load-bearing -->
+<rect fill="#7f1d1d" height="52" stroke="#b91c1c" stroke-width="1.5" width="180" x="140" y="152"></rect>
+<text fill="#fecaca" font-family="Inter, sans-serif" font-size="13" text-anchor="middle" x="230" y="176">Pairing equation</text>
+<text fill="#fecaca" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="230" y="192">(Shor-broken)</text>
+<rect fill="#7f1d1d" height="52" stroke="#b91c1c" stroke-width="1.5" width="180" x="320" y="152"></rect>
+<text fill="#fecaca" font-family="Inter, sans-serif" font-size="13" text-anchor="middle" x="410" y="176">KZG</text>
+<text fill="#fecaca" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="410" y="192">(Shor-broken)</text>
+<rect fill="#78350f" height="52" stroke="#b45309" stroke-width="1.5" width="200" x="500" y="152"></rect>
+<text fill="#fed7aa" font-family="Inter, sans-serif" font-size="13" text-anchor="middle" x="600" y="176">Merkle + FRI</text>
+<text fill="#fed7aa" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="600" y="192">(Grover- and BHT-weakened)</text>
+<!-- L3 row -->
+<rect fill="#1e293b" height="52" stroke="#334155" stroke-width="1" width="180" x="140" y="232"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" text-anchor="middle" x="230" y="262">Algebraic NIZK</text>
+<rect fill="#1e293b" height="52" stroke="#334155" stroke-width="1" width="180" x="320" y="232"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" text-anchor="middle" x="410" y="262">Polynomial identities</text>
+<rect fill="#1e293b" height="52" stroke="#334155" stroke-width="1" width="200" x="500" y="232"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" text-anchor="middle" x="600" y="262">IOP (proximity + consistency)</text>
+<!-- L4 row -->
+<rect fill="#1e293b" height="52" stroke="#334155" stroke-width="1" width="180" x="140" y="312"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" text-anchor="middle" x="230" y="336">CRS (SRS)</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="230" y="352">(no Fiat-Shamir)</text>
+<rect fill="#1e293b" height="52" stroke="#334155" stroke-width="1" width="180" x="320" y="312"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" text-anchor="middle" x="410" y="342">Fiat-Shamir (QROM-open)</text>
+<rect fill="#1e293b" height="52" stroke="#334155" stroke-width="1" width="200" x="500" y="312"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" text-anchor="middle" x="600" y="342">Fiat-Shamir (QROM-open)</text>
+</svg>

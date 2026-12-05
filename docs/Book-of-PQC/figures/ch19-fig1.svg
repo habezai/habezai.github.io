@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="ch19-size-desc" aria-labelledby="ch19-size-title" height="440" role="img" viewBox="0 0 680 440" width="680" xmlns="http://www.w3.org/2000/svg">
+<title id="ch19-size-title">Public key against ciphertext or signature size at claimed NIST Category 1.</title>
+<desc id="ch19-size-desc">
+A log-log scatter plot of four post-quantum parameter sets.
+The horizontal axis is public key size in bytes, from 10 to 1,000,000.
+The vertical axis is ciphertext or signature size in bytes, from 10 to 10,000.
+SLH-DSA-128s sits at 32 bytes of public key and 7,856 bytes of signature: smallest key, largest output.
+ML-KEM-512 sits at 800 and 768, near the middle of both axes.
+mceliece348864 sits at 261,120 and 96: largest key, smallest ciphertext.
+HQC-1 sits at 2,241 and 4,433, which is larger than ML-KEM-512 on both axes.
+A dashed staircase joins SLH-DSA-128s, ML-KEM-512 and mceliece348864, the three sets that no other set beats on both axes at once.
+HQC-1 lies above and right of that staircase.
+</desc>
+<defs>
+<style>
+.c19-bg { fill: #0c1220; }
+.c19-grid { stroke: #1e293b; stroke-width: 1; }
+.c19-axis { stroke: #475569; stroke-width: 1.5; }
+.c19-tick { fill: #8a9ab0; font-family: Inter, system-ui, sans-serif; font-size: 10px; }
+.c19-axlabel { fill: #e8edf4; font-family: Inter, system-ui, sans-serif; font-size: 12px; }
+.c19-pt-label { fill: #e8edf4; font-family: Inter, system-ui, sans-serif; font-size: 11px; }
+.c19-sub { fill: #8a9ab0; font-family: Inter, system-ui, sans-serif; font-size: 9px; }
+.c19-code { fill: #2fb88a; stroke: #2fb88a; stroke-width: 1.5; }
+.c19-lat { fill: #a78bfa; stroke: #a78bfa; stroke-width: 1.5; }
+.c19-hash { fill: #f59e0b; stroke: #f59e0b; stroke-width: 1.5; }
+.c19-front { stroke: #8a9ab0; stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+.c19-legend { fill: #e8edf4; font-family: Inter, system-ui, sans-serif; font-size: 10px; }
+</style>
+</defs>
+<rect class="c19-bg" height="440" width="680" x="0" y="0"></rect>
+<line class="c19-grid" x1="197.6" x2="197.6" y1="74" y2="366"></line>
+<line class="c19-grid" x1="299.2" x2="299.2" y1="74" y2="366"></line>
+<line class="c19-grid" x1="400.8" x2="400.8" y1="74" y2="366"></line>
+<line class="c19-grid" x1="502.4" x2="502.4" y1="74" y2="366"></line>
+<line class="c19-grid" x1="96" x2="604" y1="268.7" y2="268.7"></line>
+<line class="c19-grid" x1="96" x2="604" y1="171.3" y2="171.3"></line>
+<line class="c19-axis" x1="96" x2="604" y1="366" y2="366"></line>
+<line class="c19-axis" x1="96" x2="96" y1="366" y2="74"></line>
+<text class="c19-tick" text-anchor="middle" x="96" y="384">10</text>
+<text class="c19-tick" text-anchor="middle" x="197.6" y="384">100</text>
+<text class="c19-tick" text-anchor="middle" x="299.2" y="384">1 KB</text>
+<text class="c19-tick" text-anchor="middle" x="400.8" y="384">10 KB</text>
+<text class="c19-tick" text-anchor="middle" x="502.4" y="384">100 KB</text>
+<text class="c19-tick" text-anchor="middle" x="604" y="384">1 MB</text>
+<text class="c19-axlabel" text-anchor="middle" x="350" y="410">public key (bytes, log scale)</text>
+<text class="c19-tick" text-anchor="end" x="88" y="370">10</text>
+<text class="c19-tick" text-anchor="end" x="88" y="272.7">100</text>
+<text class="c19-tick" text-anchor="end" x="88" y="175.3">1 KB</text>
+<text class="c19-tick" text-anchor="end" x="88" y="78">10 KB</text>
+<text class="c19-axlabel" text-anchor="middle" transform="rotate(-90 28 220)" x="28" y="220">ciphertext or signature (bytes)</text>
+<polyline class="c19-front" points="147.3,84.2 289.4,84.2 289.4,182.5 544.8,182.5 544.8,270.4"></polyline>
+<polygon class="c19-hash" points="147.3,77.2 153.3,88.2 141.3,88.2"></polygon>
+<text class="c19-pt-label" x="158" y="102">SLH-DSA-128s</text>
+<text class="c19-sub" x="158" y="114">32 B key, 7,856 B sig</text>
+<circle class="c19-lat" cx="289.4" cy="182.5" r="6"></circle>
+<text class="c19-pt-label" x="299" y="166">ML-KEM-512</text>
+<text class="c19-sub" x="299" y="178">800 B key, 768 B ct</text>
+<rect class="c19-code" height="10" width="10" x="329.8" y="103.4"></rect>
+<text class="c19-pt-label" x="346" y="107">HQC-1</text>
+<text class="c19-sub" x="346" y="119">2,241 B key, 4,433 B ciphertext</text>
+<rect class="c19-code" height="10" width="10" x="539.8" y="265.4"></rect>
+<text class="c19-pt-label" text-anchor="end" x="534" y="269">mceliece348864</text>
+<text class="c19-sub" text-anchor="end" x="534" y="281">261,120 B key, 96 B ciphertext</text>
+<rect class="c19-code" height="10" width="10" x="108" y="26"></rect>
+<text class="c19-legend" x="124" y="35">code-based</text>
+<circle class="c19-lat" cx="238" cy="31" r="6"></circle>
+<text class="c19-legend" x="250" y="35">lattice-based</text>
+<polygon class="c19-hash" points="368,25 374,36 362,36"></polygon>
+<text class="c19-legend" x="382" y="35">hash-based</text>
+<line class="c19-front" x1="484" x2="514" y1="31" y2="31"></line>
+<text class="c19-legend" x="522" y="35">not beaten on both axes</text>
+</svg>

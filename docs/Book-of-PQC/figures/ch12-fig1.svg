@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="ch12-fig1-desc" aria-labelledby="ch12-fig1-title" height="620" role="img" viewBox="0 0 780 620" width="780" xmlns="http://www.w3.org/2000/svg">
+<title id="ch12-fig1-title">ML-DSA Sign abort loop.</title>
+<desc id="ch12-fig1-desc">A vertical pipeline for one signing attempt. It starts at "sample mask y from rho'' and kappa", then computes w = A y, then w1 = HighBits(w), then the challenge hash c-tilde = H(mu, w1Encode(w1)) and c = SampleInBall(c-tilde), then the response z = y + c s1 together with the low part r0 = LowBits(w minus c s2). The first rejection gate tests whether the infinity norm of z is at least gamma1 minus beta, or the infinity norm of r0 is at least gamma2 minus beta; if either holds, the attempt is rejected and control loops back to the top with kappa increased by ell. Otherwise it computes the hint h = MakeHint of minus c t0. The second rejection gate tests whether the infinity norm of c t0 is at least gamma2, or the hint weight exceeds omega; if either holds, control loops back to the top. Otherwise the attempt succeeds and emits the signature sigma = (c-tilde, z, h).</desc>
+<rect fill="#0c1220" height="620" width="780" x="0" y="0"></rect>
+<text fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="15" text-anchor="middle" x="390" y="30">ML-DSA Sign: Fiat-Shamir with aborts</text>
+<rect fill="#1e293b" height="38" stroke="#cbd5e1" stroke-width="1.5" width="280" x="250" y="50"></rect>
+<text fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="390" y="74">sample mask y from rho'', kappa</text>
+<rect fill="#1e293b" height="38" stroke="#cbd5e1" stroke-width="1.5" width="280" x="250" y="108"></rect>
+<text fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="390" y="132">w = A y ; w1 = HighBits(w)</text>
+<rect fill="#38bdf8" fill-opacity="0.25" height="38" stroke="#cbd5e1" stroke-width="1.5" width="316" x="232" y="166"></rect>
+<text fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="390" y="190">c-tilde = H(mu, w1Encode(w1)) ; c = SampleInBall</text>
+<rect fill="#1e293b" height="38" stroke="#cbd5e1" stroke-width="1.5" width="280" x="250" y="224"></rect>
+<text fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="390" y="243">z = y + c s1</text>
+<text fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="390" y="257">r0 = LowBits(w - c s2)</text>
+<rect fill="#f59e0b" fill-opacity="0.25" height="46" stroke="#cbd5e1" stroke-width="1.5" width="320" x="230" y="282"></rect>
+<text fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="390" y="301">||z|| &gt;= gamma1 - beta</text>
+<text fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="390" y="317">or ||r0|| &gt;= gamma2 - beta ?</text>
+<rect fill="#1e293b" height="38" stroke="#cbd5e1" stroke-width="1.5" width="280" x="250" y="348"></rect>
+<text fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="390" y="372">h = MakeHint(-c t0, w - c s2 + c t0)</text>
+<rect fill="#f59e0b" fill-opacity="0.25" height="46" stroke="#cbd5e1" stroke-width="1.5" width="320" x="230" y="406"></rect>
+<text fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="390" y="425">||c t0|| &gt;= gamma2</text>
+<text fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="390" y="441">or weight(h) &gt; omega ?</text>
+<rect fill="#2fb88a" fill-opacity="0.25" height="42" stroke="#2fb88a" stroke-width="2" width="240" x="270" y="536"></rect>
+<text fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="390" y="562">emit sigma = (c-tilde, z, h)</text>
+<line stroke="#cbd5e1" stroke-width="1.5" x1="390" x2="390" y1="88" y2="108"></line>
+<line stroke="#cbd5e1" stroke-width="1.5" x1="390" x2="390" y1="146" y2="166"></line>
+<line stroke="#cbd5e1" stroke-width="1.5" x1="390" x2="390" y1="204" y2="224"></line>
+<line stroke="#cbd5e1" stroke-width="1.5" x1="390" x2="390" y1="262" y2="282"></line>
+<line stroke="#2fb88a" stroke-width="2" x1="390" x2="390" y1="328" y2="348"></line>
+<text fill="#2fb88a" font-family="Inter, system-ui, sans-serif" font-size="10" text-anchor="start" x="405" y="343">no</text>
+<line stroke="#cbd5e1" stroke-width="1.5" x1="390" x2="390" y1="386" y2="406"></line>
+<line stroke="#2fb88a" stroke-width="2" x1="390" x2="390" y1="452" y2="536"></line>
+<text fill="#2fb88a" font-family="Inter, system-ui, sans-serif" font-size="10" text-anchor="start" x="405" y="500">no</text>
+<line stroke="#e05555" stroke-dasharray="4 2" stroke-width="2" x1="230" x2="150" y1="305" y2="305"></line>
+<line stroke="#e05555" stroke-dasharray="4 2" stroke-width="2" x1="150" x2="150" y1="305" y2="69"></line>
+<line stroke="#e05555" stroke-dasharray="4 2" stroke-width="2" x1="150" x2="250" y1="69" y2="69"></line>
+<text fill="#e05555" font-family="Inter, system-ui, sans-serif" font-size="10" text-anchor="middle" x="150" y="295">reject</text>
+<line stroke="#e05555" stroke-dasharray="4 2" stroke-width="2" x1="550" x2="630" y1="429" y2="429"></line>
+<line stroke="#e05555" stroke-dasharray="4 2" stroke-width="2" x1="630" x2="630" y1="429" y2="69"></line>
+<line stroke="#e05555" stroke-dasharray="4 2" stroke-width="2" x1="630" x2="530" y1="69" y2="69"></line>
+<text fill="#e05555" font-family="Inter, system-ui, sans-serif" font-size="10" text-anchor="middle" x="630" y="419">reject</text>
+<text fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="start" x="150" y="600">dashed red: reject and restart with kappa += ell</text>
+</svg>

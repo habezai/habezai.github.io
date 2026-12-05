@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="ch06-fig1-desc" aria-labelledby="ch06-fig1-title" height="360" role="img" viewBox="0 0 720 360" width="720" xmlns="http://www.w3.org/2000/svg">
+<title id="ch06-fig1-title">The EUF-CMA game flow</title>
+<desc id="ch06-fig1-desc">Two columns labeled Challenger and Adversary A, with a horizontal dashed line near the top of the canvas marking the protocol channel between them. In the top row the challenger runs Gen to produce a keypair and sends pk across the channel to the adversary. In the middle row the adversary queries a signing oracle on a message m chosen by the adversary; the oracle returns a signature sigma on m. The query-response pair repeats as many times as the adversary wants. In the bottom row the adversary outputs a forgery pair (m star, sigma star) across the channel to the challenger. A caption box below the bottom row states the win condition: m star is not in the set of queried messages AND Verify(pk, m star, sigma star) equals one.</desc>
+<defs>
+<marker id="arrow-amber" markerHeight="6" markerWidth="6" orient="auto" refX="9" refY="5" viewBox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b"></path>
+</marker>
+<marker id="arrow-violet" markerHeight="6" markerWidth="6" orient="auto" refX="9" refY="5" viewBox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#a78bfa"></path>
+</marker>
+<marker id="arrow-green" markerHeight="6" markerWidth="6" orient="auto" refX="9" refY="5" viewBox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#4ade80"></path>
+</marker>
+</defs>
+<rect fill="#0c1220" height="360" width="720" x="0" y="0"></rect>
+<!-- Column labels -->
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="middle" x="140" y="28">Challenger</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="middle" x="580" y="28">Adversary A</text>
+<!-- dashed wire axis -->
+<line stroke="#888" stroke-dasharray="3 4" stroke-width="1" x1="40" x2="680" y1="50" y2="50"></line>
+<!-- Row 1: key setup -->
+<rect fill="#1e3a8a" height="40" stroke="#60a5fa" stroke-width="1.5" width="160" x="60" y="70"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="140" y="94">(pk, sk) ← Gen()</text>
+<line marker-end="url(#arrow-amber)" stroke="#f59e0b" stroke-width="2" x1="220" x2="500" y1="90" y2="90"></line>
+<text fill="#fcd34d" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="360" y="82">pk</text>
+<rect fill="#1e3a8a" height="40" stroke="#60a5fa" stroke-width="1.5" width="160" x="500" y="70"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="580" y="94">receives pk</text>
+<!-- Row 2: signing queries -->
+<rect fill="#4c1d95" height="56" stroke="#a78bfa" stroke-width="1.5" width="160" x="60" y="140"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="140" y="164">Sign(sk, m)</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="140" y="184">returns sigma</text>
+<line marker-end="url(#arrow-violet)" stroke="#a78bfa" stroke-width="2" x1="500" x2="220" y1="156" y2="156"></line>
+<text fill="#ddd6fe" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="360" y="148">query m</text>
+<line marker-end="url(#arrow-violet)" stroke="#a78bfa" stroke-width="2" x1="220" x2="500" y1="182" y2="182"></line>
+<text fill="#ddd6fe" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="360" y="174">sigma</text>
+<rect fill="#4c1d95" height="56" stroke="#a78bfa" stroke-width="1.5" width="160" x="500" y="140"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="580" y="164">pick any m</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="580" y="184">(repeat as desired)</text>
+<!-- Row 3: forgery output -->
+<rect fill="#14532d" height="40" stroke="#4ade80" stroke-width="1.5" width="160" x="500" y="226"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="580" y="250">output (m*, sigma*)</text>
+<line marker-end="url(#arrow-green)" stroke="#4ade80" stroke-width="2" x1="500" x2="220" y1="246" y2="246"></line>
+<text fill="#bbf7d0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="360" y="238">(m*, sigma*)</text>
+<rect fill="#14532d" height="40" stroke="#4ade80" stroke-width="1.5" width="160" x="60" y="226"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="140" y="250">check the win</text>
+<!-- Win condition caption -->
+<rect fill="#1e2d42" height="44" stroke="#a0abbd" stroke-width="1" width="600" x="60" y="292"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="360" y="312">A wins iff m* was never queried</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="360" y="328">AND Verify(pk, m*, sigma*) = 1</text>
+</svg>

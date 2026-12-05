@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="fig40-1-desc" aria-labelledby="fig40-1-title" height="520" role="img" viewBox="0 0 720 520" width="720" xmlns="http://www.w3.org/2000/svg">
+<title id="fig40-1-title">Four-layer verifier-contract decomposition with per-layer post-quantum status</title>
+<desc id="fig40-1-desc">Vertical stack of four layered bands, one per layer, each carrying its candidate cells as small boxes with a redundant non-color marker for post-quantum status. Top band, L1 arithmetization, labelled off-chain in the prover, carries AIR, R1CS and Plonkish, all three marked with the off-chain square. Second band, L2 commitment plus consistency, labelled on-chain and quantum-sensitive, carries KZG marked shor-broken with an X, FRI and Merkle marked grover-weakened with triangles, and lattice-PCS marked pq-secure with a circle and annotated research. Its note adds IPA, the inner-product argument, as Shor-broken via discrete log. Third band, L3 protocol logic, labelled mostly off-chain in the prover, carries Sumcheck-IOP, FRI-IOP and IPA-IOP, all three marked with the off-chain square, and its note places IPA-IOP's Shor exposure in its L2 commitment. Bottom band, L4 non-interactivity plus extraction, labelled on-chain and quantum-sensitive, carries SHA-256, SHAKE-128, SHAKE-256 and Keccak-256, all four marked grover-weakened with triangles. Two arrows on the right point at the L2 and L4 bands only, marking them as the on-chain verifier-contract surface. A legend along the bottom binds the four markers: square for off-chain, triangle for grover-weakened, X for shor-broken, circle for pq-secure or pq-research.</desc>
+<rect fill="#0c1220" height="520" width="720" x="0" y="0"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="middle" x="360" y="28">Four-layer verifier-contract decomposition</text>
+<!-- L1 band -->
+<rect fill="#1f2937" height="96" stroke="#94a3b8" stroke-width="1.2" width="540" x="60" y="44"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="80" y="64">L1 arithmetization</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10" x="80" y="80">off-chain in the prover</text>
+<rect fill="#1f2937" height="24" stroke="#94a3b8" stroke-width="1" width="80" x="240" y="88"></rect>
+<rect fill="#94a3b8" height="6" width="6" x="244" y="92"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="280" y="104">AIR</text>
+<rect fill="#1f2937" height="24" stroke="#94a3b8" stroke-width="1" width="80" x="330" y="88"></rect>
+<rect fill="#94a3b8" height="6" width="6" x="334" y="92"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="370" y="104">R1CS</text>
+<rect fill="#1f2937" height="24" stroke="#94a3b8" stroke-width="1" width="80" x="420" y="88"></rect>
+<rect fill="#94a3b8" height="6" width="6" x="424" y="92"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="460" y="104">Plonkish</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="10" x="80" y="130">encode statement as circuit / AIR / gate set</text>
+<!-- L2 band -->
+<rect fill="#0f172a" height="118" stroke="#d4940a" stroke-width="1.5" width="540" x="60" y="150"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="80" y="170">L2 commitment + consistency</text>
+<text fill="#d4940a" font-family="Inter, sans-serif" font-size="10" x="80" y="186">on-chain (quantum-sensitive)</text>
+<rect fill="#7f1d1d" height="24" stroke="#e05555" stroke-width="1" width="80" x="240" y="194"></rect>
+<line stroke="#e05555" stroke-width="1.5" x1="244" x2="250" y1="198" y2="204"></line>
+<line stroke="#e05555" stroke-width="1.5" x1="250" x2="244" y1="198" y2="204"></line>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="280" y="210">KZG</text>
+<rect fill="#92400e" height="24" stroke="#d4940a" stroke-width="1" width="80" x="330" y="194"></rect>
+<polygon fill="#d4940a" points="334,200 340,200 337,194"></polygon>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="370" y="210">FRI</text>
+<rect fill="#92400e" height="24" stroke="#d4940a" stroke-width="1" width="80" x="420" y="194"></rect>
+<polygon fill="#d4940a" points="424,200 430,200 427,194"></polygon>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="460" y="210">Merkle</text>
+<rect fill="#14532d" height="32" stroke="#2fb88a" stroke-width="1" width="80" x="510" y="194"></rect>
+<circle cx="518" cy="202" fill="#2fb88a" r="3"></circle>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="554" y="206">lattice-PCS</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" x="554" y="220">(research)</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="10" x="80" y="236">verifier checks the commitment opening on-chain. IPA: Shor-broken via discrete log</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="10" x="80" y="252">KZG: Shor-broken via d-SDH; FRI / Merkle: Grover-weakened on hash; lattice-PCS: PQ-secure (research)</text>
+<!-- L3 band -->
+<rect fill="#1f2937" height="96" stroke="#94a3b8" stroke-width="1.2" width="540" x="60" y="278"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="80" y="298">L3 protocol logic (IOP)</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10" x="80" y="314">mostly off-chain in the prover</text>
+<rect fill="#1f2937" height="24" stroke="#94a3b8" stroke-width="1" width="100" x="240" y="322"></rect>
+<rect fill="#94a3b8" height="6" width="6" x="244" y="326"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="290" y="338">Sumcheck-IOP</text>
+<rect fill="#1f2937" height="24" stroke="#94a3b8" stroke-width="1" width="100" x="350" y="322"></rect>
+<rect fill="#94a3b8" height="6" width="6" x="354" y="326"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="400" y="338">FRI-IOP</text>
+<!-- IPA-IOP: off-chain at L3; its Shor exposure sits in its L2 commitment -->
+<rect fill="#1f2937" height="24" stroke="#94a3b8" stroke-width="1" width="100" x="460" y="322"></rect>
+<rect fill="#94a3b8" height="6" width="6" x="464" y="326"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="510" y="338">IPA-IOP</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="10" x="80" y="364">IPA-IOP's Shor exposure sits in its L2 commitment. All three carry the off-chain marker</text>
+<!-- L4 band -->
+<rect fill="#0f172a" height="96" stroke="#d4940a" stroke-width="1.5" width="540" x="60" y="384"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="80" y="404">L4 non-interactivity + extraction (Fiat-Shamir)</text>
+<text fill="#d4940a" font-family="Inter, sans-serif" font-size="10" x="80" y="420">on-chain (quantum-sensitive)</text>
+<rect fill="#92400e" height="24" stroke="#d4940a" stroke-width="1" width="80" x="240" y="428"></rect>
+<polygon fill="#d4940a" points="244,434 250,434 247,428"></polygon>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="280" y="444">SHA-256</text>
+<rect fill="#92400e" height="24" stroke="#d4940a" stroke-width="1" width="80" x="330" y="428"></rect>
+<polygon fill="#d4940a" points="334,434 340,434 337,428"></polygon>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="370" y="444">SHAKE-128</text>
+<rect fill="#92400e" height="24" stroke="#d4940a" stroke-width="1" width="80" x="420" y="428"></rect>
+<polygon fill="#d4940a" points="424,434 430,434 427,428"></polygon>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="460" y="444">SHAKE-256</text>
+<rect fill="#92400e" height="24" stroke="#d4940a" stroke-width="1" width="80" x="510" y="428"></rect>
+<polygon fill="#d4940a" points="514,434 520,434 517,428"></polygon>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="550" y="444">Keccak-256</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="10" x="80" y="470">all candidates quantum-weakened (BHT on collision); output width sets PQ collision-resistance bits</text>
+<!-- On-chain arrows -->
+<text fill="#d4940a" font-family="Inter, sans-serif" font-size="11" font-weight="600" x="640" y="211">on-chain</text>
+<line stroke="#d4940a" stroke-width="2" x1="608" x2="630" y1="206" y2="206"></line>
+<polygon fill="#d4940a" points="630,202 638,206 630,210"></polygon>
+<text fill="#d4940a" font-family="Inter, sans-serif" font-size="11" font-weight="600" x="640" y="445">on-chain</text>
+<line stroke="#d4940a" stroke-width="2" x1="608" x2="630" y1="440" y2="440"></line>
+<polygon fill="#d4940a" points="630,436 638,440 630,444"></polygon>
+<!-- Legend -->
+<rect fill="#94a3b8" height="6" width="6" x="60" y="494"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10" x="76" y="501">off-chain</text>
+<polygon fill="#d4940a" points="156,496 162,496 159,490"></polygon>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10" x="172" y="501">grover-weakened</text>
+<line stroke="#e05555" stroke-width="1.5" x1="280" x2="286" y1="490" y2="496"></line>
+<line stroke="#e05555" stroke-width="1.5" x1="286" x2="280" y1="490" y2="496"></line>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10" x="296" y="501">shor-broken</text>
+<circle cx="384" cy="496" fill="#2fb88a" r="3"></circle>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10" x="396" y="501">pq-secure / pq-research</text>
+</svg>

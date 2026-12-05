@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="ch01-fig1-desc" aria-labelledby="ch01-fig1-title" height="260" role="img" viewBox="0 0 720 260" width="720" xmlns="http://www.w3.org/2000/svg">
+<title id="ch01-fig1-title">The HNDL window</title>
+<desc id="ch01-fig1-desc">Two stacked horizontal bars. The upper bar runs from today rightwards and is labeled "confidentiality requirement: data must stay secret". The lower bar is green from today to an unknown future point Z (CRQC arrival); from Z onwards it is red and labeled "CRQC available". A separate dotted vertical marker indicates the 2035 migration-planning target, placed deliberately apart from Z so the two are not conflated. A dashed amber vertical line marks today. The dashed-outline rectangle over the upper bar where it overlaps the red zone is the HNDL exposure window.</desc>
+<rect fill="#0c1220" height="260" width="720" x="0" y="0"></rect>
+<!-- Axis -->
+<line stroke="#888" stroke-width="1.5" x1="40" x2="680" y1="220" y2="220"></line>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12" x="40" y="240">today</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="400" y="240">2035 (policy)</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="490" y="240">Z (unknown)</text>
+<!-- today marker (dashed amber) -->
+<line stroke="#f59e0b" stroke-dasharray="4 3" stroke-width="1" x1="40" x2="40" y1="40" y2="220"></line>
+<!-- 2035 policy marker (dotted slate) -->
+<line stroke="#cbd5e1" stroke-dasharray="2 4" stroke-width="1" x1="400" x2="400" y1="40" y2="220"></line>
+<!-- Z marker (solid amber) -->
+<line stroke="#f59e0b" stroke-width="1.5" x1="490" x2="490" y1="40" y2="220"></line>
+<!-- confidentiality requirement bar -->
+<rect fill="#1e3a8a" height="36" stroke="#60a5fa" stroke-width="1.5" width="600" x="40" y="70"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="50" y="93">confidentiality requirement: data must stay secret</text>
+<!-- cryptographic capability bar -->
+<rect fill="#14532d" height="36" stroke="#4ade80" stroke-width="1.5" width="450" x="40" y="140"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="50" y="163">classical crypto intact</text>
+<rect fill="#7f1d1d" height="36" stroke="#f87171" stroke-width="1.5" width="150" x="490" y="140"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="500" y="163">CRQC available</text>
+<!-- HNDL exposure overlap marker -->
+<rect fill="none" height="36" stroke="#f87171" stroke-dasharray="5 3" stroke-width="2" width="150" x="490" y="70"></rect>
+<text fill="#fca5a5" font-family="Inter, sans-serif" font-size="12" font-style="italic" text-anchor="middle" x="565" y="55">HNDL exposure window</text>
+</svg>

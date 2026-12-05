@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="ch21-fig1-desc" aria-labelledby="ch21-fig1-title" height="420" role="img" viewBox="0 0 760 420" width="760" xmlns="http://www.w3.org/2000/svg">
+<title id="ch21-fig1-title">HQC PKE core flow.</title>
+<desc id="ch21-fig1-desc">Three columns labeled KeyGen (Alice), Encrypt (Bob), and Decrypt (Alice). KeyGen samples a uniform s and a sparse secret (x, y) of weight w, then computes h = x plus s times y; the public key is (s, h) and the secret is (x, y). Encrypt takes the public key and a k-bit message, samples sparse (r1, r2, e) of weights (w_r, w_r, w_e), repetition-encodes the message, and produces the ciphertext u = r1 plus s times r2 and v = Enc(m) plus h times r2 plus e. Decrypt computes v minus y times u, which equals Enc(m) plus a bounded noise term, and majority-vote decodes the inner repetition code to recover m. Arrows show (s, h) flowing from KeyGen into Encrypt and (u, v) flowing from Encrypt into Decrypt on the wire.</desc>
+<defs>
+<marker id="arrow-amber-hqc" markerHeight="6" markerWidth="6" orient="auto" refX="9" refY="5" viewBox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b"></path>
+</marker>
+<marker id="arrow-light-hqc" markerHeight="6" markerWidth="6" orient="auto" refX="9" refY="5" viewBox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#cbd5e1"></path>
+</marker>
+<marker id="arrow-blue-hqc" markerHeight="6" markerWidth="6" orient="auto" refX="9" refY="5" viewBox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#60a5fa"></path>
+</marker>
+</defs>
+<rect fill="#0c1220" height="420" width="760" x="0" y="0"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="middle" x="130" y="30">KeyGen (Alice)</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="middle" x="380" y="30">Encrypt (Bob)</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="middle" x="630" y="30">Decrypt (Alice)</text>
+<rect fill="#1e293b" height="46" rx="6" stroke="#475569" stroke-width="1.5" width="200" x="30" y="50"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="130" y="70">s uniform in R_n</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="130" y="88">R_n = GF(2)[x] / (x^n - 1)</text>
+<rect fill="#4c1d95" height="46" rx="6" stroke="#a78bfa" stroke-width="1.5" width="200" x="30" y="108"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="130" y="128">sparse (x, y), wt w</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="130" y="146">secret key sk = (x, y)</text>
+<rect fill="#1e293b" height="40" rx="6" stroke="#475569" stroke-width="1.5" width="200" x="30" y="166"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" text-anchor="middle" x="130" y="190">h = x + s · y</text>
+<rect fill="#1e3a8a" height="40" rx="6" stroke="#60a5fa" stroke-width="1.5" width="200" x="30" y="216"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="130" y="240">pk = (s, h)</text>
+<rect fill="#14532d" height="46" rx="6" stroke="#4ade80" stroke-width="1.5" width="200" x="280" y="50"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="380" y="70">message m</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="380" y="88">k bits</text>
+<rect fill="#1e293b" height="46" rx="6" stroke="#475569" stroke-width="1.5" width="200" x="280" y="108"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="380" y="128">sparse (r_1, r_2, e)</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="380" y="146">weights (w_r, w_r, w_e)</text>
+<rect fill="#14532d" height="40" rx="6" stroke="#4ade80" stroke-width="1.5" width="200" x="280" y="166"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="380" y="190">inner encode: Enc(m)</text>
+<rect fill="#1e293b" height="66" rx="6" stroke="#475569" stroke-width="1.5" width="200" x="280" y="216"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="380" y="238">u = r_1 + s · r_2</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="380" y="260">v = Enc(m) + h · r_2 + e</text>
+<rect fill="#78350f" height="40" rx="6" stroke="#f59e0b" stroke-width="1.5" width="200" x="280" y="292"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="380" y="316">ct = (u, v)</text>
+<rect fill="#78350f" height="40" rx="6" stroke="#f59e0b" stroke-width="1.5" width="200" x="530" y="50"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" text-anchor="middle" x="630" y="74">receive ct = (u, v)</text>
+<rect fill="#4c1d95" height="46" rx="6" stroke="#a78bfa" stroke-width="1.5" width="200" x="530" y="108"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="630" y="128">use secret y</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="630" y="146">from sk = (x, y)</text>
+<rect fill="#1e293b" height="66" rx="6" stroke="#475569" stroke-width="1.5" width="200" x="530" y="166"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="630" y="186">v - y · u</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="630" y="208">= Enc(m) + (r_2·x + r_1·y + e)</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="630" y="224">= Enc(m) + ε (bounded)</text>
+<rect fill="#1e293b" height="40" rx="6" stroke="#475569" stroke-width="1.5" width="200" x="530" y="242"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="630" y="266">majority-vote decode</text>
+<rect fill="#14532d" height="40" rx="6" stroke="#4ade80" stroke-width="1.5" width="200" x="530" y="292"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="630" y="316">recovered m</text>
+<line marker-end="url(#arrow-blue-hqc)" stroke="#60a5fa" stroke-width="2" x1="230" x2="280" y1="236" y2="236"></line>
+<text fill="#93c5fd" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="255" y="226">pk</text>
+<path d="M 480 312 L 505 312 L 505 70 L 530 70" fill="none" marker-end="url(#arrow-amber-hqc)" stroke="#f59e0b" stroke-width="2"></path>
+<text fill="#fcd34d" font-family="Inter, sans-serif" font-size="11" text-anchor="start" x="515" y="195">wire: (u, v)</text>
+<line marker-end="url(#arrow-light-hqc)" stroke="#cbd5e1" stroke-width="1.5" x1="130" x2="130" y1="96" y2="108"></line>
+<line marker-end="url(#arrow-light-hqc)" stroke="#cbd5e1" stroke-width="1.5" x1="130" x2="130" y1="154" y2="166"></line>
+<line marker-end="url(#arrow-light-hqc)" stroke="#cbd5e1" stroke-width="1.5" x1="130" x2="130" y1="206" y2="216"></line>
+<line marker-end="url(#arrow-light-hqc)" stroke="#cbd5e1" stroke-width="1.5" x1="380" x2="380" y1="96" y2="108"></line>
+<line marker-end="url(#arrow-light-hqc)" stroke="#cbd5e1" stroke-width="1.5" x1="380" x2="380" y1="154" y2="166"></line>
+<line marker-end="url(#arrow-light-hqc)" stroke="#cbd5e1" stroke-width="1.5" x1="380" x2="380" y1="206" y2="216"></line>
+<line marker-end="url(#arrow-light-hqc)" stroke="#cbd5e1" stroke-width="1.5" x1="380" x2="380" y1="282" y2="292"></line>
+<line marker-end="url(#arrow-light-hqc)" stroke="#cbd5e1" stroke-width="1.5" x1="630" x2="630" y1="90" y2="108"></line>
+<line marker-end="url(#arrow-light-hqc)" stroke="#cbd5e1" stroke-width="1.5" x1="630" x2="630" y1="154" y2="166"></line>
+<line marker-end="url(#arrow-light-hqc)" stroke="#cbd5e1" stroke-width="1.5" x1="630" x2="630" y1="232" y2="242"></line>
+<line marker-end="url(#arrow-light-hqc)" stroke="#cbd5e1" stroke-width="1.5" x1="630" x2="630" y1="282" y2="292"></line>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12" font-style="italic" text-anchor="middle" x="380" y="370">HQC layers the quasi-cyclic outer structure above an inner error-correcting code.</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="380" y="390">The toy uses a repetition code; HQC concatenates Reed-Solomon and Reed-Muller codes.</text>
+</svg>

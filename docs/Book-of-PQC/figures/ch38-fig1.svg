@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="fig38-1-desc" aria-labelledby="fig38-1-title" height="380" role="img" viewBox="0 0 720 380" width="720" xmlns="http://www.w3.org/2000/svg">
+<title id="fig38-1-title">BIP-32 derivation under ECDSA versus ML-DSA-65</title>
+<desc id="fig38-1-desc">Two columns side by side. Left column titled ECDSA-secp256k1 shows a six-level derivation tree, spanning five derivation steps, from master at the top to address-index at the bottom. Each node has a green "supported" badge. Right column titled ML-DSA-65 shows the same six levels. The top four nodes (master, purpose-44 hardened, coin-type-0 hardened, account-0 hardened) carry green "supported" badges; the bottom two non-hardened nodes (change-0 and address-index-0) carry red "NOT supported" badges with a dashed outline indicating the watch-only property does not survive at those levels.</desc>
+<rect fill="#0c1220" height="380" width="720" x="0" y="0"></rect>
+<!-- Column titles -->
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="middle" x="180" y="28">ECDSA-secp256k1</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="middle" x="540" y="28">ML-DSA-65</text>
+<!-- Left tree: ECDSA, all green -->
+<rect fill="#14532d" height="32" stroke="#2fb88a" stroke-width="1.5" width="120" x="120" y="50"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="180" y="71">master</text>
+<line stroke="#2fb88a" stroke-width="1.2" x1="180" x2="180" y1="82" y2="100"></line>
+<rect fill="#14532d" height="32" stroke="#2fb88a" stroke-width="1.5" width="120" x="120" y="100"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="180" y="121">purpose 44'</text>
+<line stroke="#2fb88a" stroke-width="1.2" x1="180" x2="180" y1="132" y2="150"></line>
+<rect fill="#14532d" height="32" stroke="#2fb88a" stroke-width="1.5" width="120" x="120" y="150"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="180" y="171">coin_type 0'</text>
+<line stroke="#2fb88a" stroke-width="1.2" x1="180" x2="180" y1="182" y2="200"></line>
+<rect fill="#14532d" height="32" stroke="#2fb88a" stroke-width="1.5" width="120" x="120" y="200"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="180" y="221">account 0'</text>
+<line stroke="#2fb88a" stroke-width="1.2" x1="180" x2="180" y1="232" y2="250"></line>
+<rect fill="#14532d" height="32" stroke="#2fb88a" stroke-width="1.5" width="120" x="120" y="250"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="180" y="271">change 0</text>
+<line stroke="#2fb88a" stroke-width="1.2" x1="180" x2="180" y1="282" y2="300"></line>
+<rect fill="#14532d" height="32" stroke="#2fb88a" stroke-width="1.5" width="120" x="120" y="300"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="180" y="321">address_index 0</text>
+<text fill="#2fb88a" font-family="Inter, sans-serif" font-size="11" x="260" y="74">[supported]</text>
+<text fill="#2fb88a" font-family="Inter, sans-serif" font-size="11" x="260" y="124">[supported]</text>
+<text fill="#2fb88a" font-family="Inter, sans-serif" font-size="11" x="260" y="174">[supported]</text>
+<text fill="#2fb88a" font-family="Inter, sans-serif" font-size="11" x="260" y="226">[supported]</text>
+<text fill="#2fb88a" font-family="Inter, sans-serif" font-size="11" x="260" y="276">[supported]</text>
+<text fill="#2fb88a" font-family="Inter, sans-serif" font-size="11" x="260" y="326">[supported]</text>
+<!-- Right tree: ML-DSA-65, top four green, bottom two red dashed -->
+<rect fill="#14532d" height="32" stroke="#2fb88a" stroke-width="1.5" width="120" x="480" y="50"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="540" y="71">master</text>
+<line stroke="#2fb88a" stroke-width="1.2" x1="540" x2="540" y1="82" y2="100"></line>
+<rect fill="#14532d" height="32" stroke="#2fb88a" stroke-width="1.5" width="120" x="480" y="100"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="540" y="121">purpose 44'</text>
+<line stroke="#2fb88a" stroke-width="1.2" x1="540" x2="540" y1="132" y2="150"></line>
+<rect fill="#14532d" height="32" stroke="#2fb88a" stroke-width="1.5" width="120" x="480" y="150"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="540" y="171">coin_type 0'</text>
+<line stroke="#2fb88a" stroke-width="1.2" x1="540" x2="540" y1="182" y2="200"></line>
+<rect fill="#14532d" height="32" stroke="#2fb88a" stroke-width="1.5" width="120" x="480" y="200"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="540" y="221">account 0'</text>
+<line stroke="#e05555" stroke-dasharray="4 3" stroke-width="1.2" x1="540" x2="540" y1="232" y2="250"></line>
+<rect fill="#7f1d1d" height="32" stroke="#e05555" stroke-dasharray="4 3" stroke-width="1.5" width="120" x="480" y="250"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="540" y="271">change 0</text>
+<line stroke="#e05555" stroke-dasharray="4 3" stroke-width="1.2" x1="540" x2="540" y1="282" y2="300"></line>
+<rect fill="#7f1d1d" height="32" stroke="#e05555" stroke-dasharray="4 3" stroke-width="1.5" width="120" x="480" y="300"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="540" y="321">address_index 0</text>
+<text fill="#2fb88a" font-family="Inter, sans-serif" font-size="11" x="615" y="74">[supported]</text>
+<text fill="#2fb88a" font-family="Inter, sans-serif" font-size="11" x="615" y="124">[supported]</text>
+<text fill="#2fb88a" font-family="Inter, sans-serif" font-size="11" x="615" y="174">[supported]</text>
+<text fill="#2fb88a" font-family="Inter, sans-serif" font-size="11" x="615" y="226">[supported]</text>
+<text fill="#e05555" font-family="Inter, sans-serif" font-size="11" x="615" y="276">[NOT supported]</text>
+<text fill="#e05555" font-family="Inter, sans-serif" font-size="11" x="615" y="326">[NOT supported]</text>
+<!-- Legend -->
+<rect fill="#14532d" height="14" stroke="#2fb88a" stroke-width="1.2" width="14" x="40" y="350"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" x="60" y="362">derivation edge survives</text>
+<rect fill="#7f1d1d" height="14" stroke="#e05555" stroke-dasharray="4 3" stroke-width="1.2" width="14" x="350" y="350"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" x="370" y="362">non-hardened branch breaks under candidate</text>
+</svg>

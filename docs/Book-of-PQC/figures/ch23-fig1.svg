@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="ch23-fig1-desc" aria-labelledby="ch23-fig1-title" height="440" role="img" viewBox="0 0 760 440" width="760" xmlns="http://www.w3.org/2000/svg">
+<title id="ch23-fig1-title">The SQIsign signing walk.</title>
+<desc id="ch23-fig1-desc">Three labeled vertices form a triangle. At the top is E_0, the base curve with j = 4. Lower-left is E_pk, the public key. Lower-right is E_chal, the challenge curve. A secret keygen walk connects E_0 to E_pk in three steps through two intermediate unlabeled vertices and is drawn dashed in purple. A public challenge walk connects E_0 to E_chal in three steps through two intermediate vertices and is drawn solid in blue. A signature isogeny sigma connects E_chal to E_pk in three steps through two intermediate vertices along the bottom and is drawn solid in amber. Six small unlabeled vertices appear in total, two on each walk. A legend identifies which walk is secret, which is derived from the message hash, and which is transmitted as the signature.</desc>
+<defs>
+<marker id="arrow-purple-sqi" markerHeight="6" markerWidth="6" orient="auto" refX="9" refY="5" viewBox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#a78bfa"></path>
+</marker>
+<marker id="arrow-blue-sqi" markerHeight="6" markerWidth="6" orient="auto" refX="9" refY="5" viewBox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#60a5fa"></path>
+</marker>
+<marker id="arrow-amber-sqi" markerHeight="6" markerWidth="6" orient="auto" refX="9" refY="5" viewBox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b"></path>
+</marker>
+</defs>
+<rect fill="#0c1220" height="440" width="760" x="0" y="0"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="middle" x="380" y="28">SQIsign: keygen, challenge, and signature walks at p = 431</text>
+<line marker-end="url(#arrow-purple-sqi)" stroke="#a78bfa" stroke-dasharray="5 4" stroke-width="2" x1="380" x2="310" y1="85" y2="160"></line>
+<line marker-end="url(#arrow-purple-sqi)" stroke="#a78bfa" stroke-dasharray="5 4" stroke-width="2" x1="310" x2="250" y1="160" y2="230"></line>
+<line marker-end="url(#arrow-purple-sqi)" stroke="#a78bfa" stroke-dasharray="5 4" stroke-width="2" x1="250" x2="200" y1="230" y2="300"></line>
+<line marker-end="url(#arrow-blue-sqi)" stroke="#60a5fa" stroke-width="2" x1="380" x2="450" y1="85" y2="160"></line>
+<line marker-end="url(#arrow-blue-sqi)" stroke="#60a5fa" stroke-width="2" x1="450" x2="510" y1="160" y2="230"></line>
+<line marker-end="url(#arrow-blue-sqi)" stroke="#60a5fa" stroke-width="2" x1="510" x2="560" y1="230" y2="300"></line>
+<line marker-end="url(#arrow-amber-sqi)" stroke="#f59e0b" stroke-width="2" x1="540" x2="440" y1="320" y2="360"></line>
+<line marker-end="url(#arrow-amber-sqi)" stroke="#f59e0b" stroke-width="2" x1="440" x2="340" y1="360" y2="360"></line>
+<line marker-end="url(#arrow-amber-sqi)" stroke="#f59e0b" stroke-width="2" x1="340" x2="220" y1="360" y2="320"></line>
+<circle cx="310" cy="160" fill="#1e293b" r="10" stroke="#475569" stroke-width="1.5"></circle>
+<circle cx="250" cy="230" fill="#1e293b" r="10" stroke="#475569" stroke-width="1.5"></circle>
+<circle cx="450" cy="160" fill="#1e293b" r="10" stroke="#475569" stroke-width="1.5"></circle>
+<circle cx="510" cy="230" fill="#1e293b" r="10" stroke="#475569" stroke-width="1.5"></circle>
+<circle cx="440" cy="360" fill="#1e293b" r="10" stroke="#475569" stroke-width="1.5"></circle>
+<circle cx="340" cy="360" fill="#1e293b" r="10" stroke="#475569" stroke-width="1.5"></circle>
+<circle cx="380" cy="80" fill="#1e3a8a" r="28" stroke="#60a5fa" stroke-width="2"></circle>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="380" y="79">E_0</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="380" y="94">j = 4</text>
+<circle cx="190" cy="310" fill="#4c1d95" r="28" stroke="#a78bfa" stroke-width="2"></circle>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="190" y="308">E_pk</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="190" y="323">public key</text>
+<circle cx="570" cy="310" fill="#1e293b" r="28" stroke="#60a5fa" stroke-width="2"></circle>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="570" y="308">E_chal</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="570" y="323">from H(m, pk)</text>
+<rect fill="none" height="6" stroke="#a78bfa" stroke-dasharray="5 4" stroke-width="2" width="18" x="30" y="395"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="start" x="55" y="400">keygen walk (secret)</text>
+<rect fill="none" height="6" stroke="#60a5fa" stroke-width="2" width="18" x="230" y="395"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="start" x="255" y="400">challenge walk (public, from H(m, pk))</text>
+<rect fill="none" height="6" stroke="#f59e0b" stroke-width="2" width="18" x="530" y="395"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="start" x="555" y="400">signature σ: E_chal → E_pk</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" font-style="italic" text-anchor="middle" x="380" y="425">Toy flow only; real SQIsign's response isogeny runs E_com to E_chl, a different geometry.</text>
+</svg>

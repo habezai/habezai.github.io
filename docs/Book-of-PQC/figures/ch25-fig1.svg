@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="ch25-fig1-desc" aria-labelledby="ch25-fig1-title" height="440" role="img" viewBox="0 0 760 440" width="760" xmlns="http://www.w3.org/2000/svg">
+<title id="ch25-fig1-title">Inventory priority matrix.</title>
+<desc id="ch25-fig1-desc">Two-axis priority matrix. The exposure axis runs from internal to public. The quantum-vulnerability axis runs from quantum-safe through grover-only to vulnerable. The five mock touchpoints are placed as points: the TLS endpoint (tls_endpoint_api) and the blockchain validator signing key (blockchain_validator_sig) share the upper-right high-priority cell, the JWT signer (jwt_signing) is in the vulnerable-internal medium cell, the password hasher (password_hashing) and webhook HMAC (webhook_hmac) both sit in the internal grover-only low-priority cell, since both are internal-facing. The public grover-only cell carries no point.</desc>
+<rect fill="#0f172a" height="440" width="760" x="0" y="0"></rect>
+<line stroke="#64748b" stroke-width="1.5" x1="120" x2="680" y1="370" y2="370"></line>
+<line stroke="#64748b" stroke-width="1.5" x1="120" x2="120" y1="370" y2="50"></line>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="14" text-anchor="middle" x="400" y="405">exposure</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="180" y="395">internal</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="580" y="395">public</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="14" text-anchor="middle" transform="rotate(-90, 18, 215)" x="18" y="215">quantum vulnerability</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="12" text-anchor="end" x="105" y="100">vulnerable</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="12" text-anchor="end" x="105" y="215">grover-only</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="12" text-anchor="end" x="105" y="340">quantum-safe</text>
+<rect fill="#78350f" height="120" opacity="0.55" stroke="#f59e0b" stroke-width="1.5" width="280" x="120" y="50"></rect>
+<rect fill="#7f1d1d" height="120" opacity="0.55" stroke="#f87171" stroke-width="1.5" width="280" x="400" y="50"></rect>
+<rect fill="#1e3a8a" height="120" opacity="0.55" stroke="#60a5fa" stroke-width="1.5" width="280" x="120" y="170"></rect>
+<rect fill="#1e3a8a" height="120" opacity="0.55" stroke="#60a5fa" stroke-width="1.5" width="280" x="400" y="170"></rect>
+<rect fill="#14532d" height="80" opacity="0.55" stroke="#4ade80" stroke-width="1.5" width="280" x="120" y="290"></rect>
+<rect fill="#14532d" height="80" opacity="0.55" stroke="#4ade80" stroke-width="1.5" width="280" x="400" y="290"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="16" font-weight="600" text-anchor="middle" x="260" y="115">MEDIUM</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="16" font-weight="600" text-anchor="middle" x="540" y="115">HIGH</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="16" font-weight="600" text-anchor="middle" x="260" y="235">LOW</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="16" font-weight="600" text-anchor="middle" x="540" y="235">LOW</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="16" font-weight="600" text-anchor="middle" x="260" y="335">DONE</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="16" font-weight="600" text-anchor="middle" x="540" y="335">DONE</text>
+<circle cx="475" cy="105" fill="#fde68a" r="7" stroke="#0f172a" stroke-width="2"></circle>
+<text fill="#fde68a" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="475" y="90">tls_endpoint_api</text>
+<circle cx="600" cy="105" fill="#fde68a" r="7" stroke="#0f172a" stroke-width="2"></circle>
+<text fill="#fde68a" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="600" y="131">blockchain_validator_sig</text>
+<circle cx="280" cy="135" fill="#fde68a" r="7" stroke="#0f172a" stroke-width="2"></circle>
+<text fill="#fde68a" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="280" y="150">jwt_signing</text>
+<circle cx="300" cy="230" fill="#bae6fd" r="7" stroke="#0f172a" stroke-width="2"></circle>
+<text fill="#bae6fd" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="300" y="215">password_hashing</text>
+<circle cx="195" cy="250" fill="#bae6fd" r="7" stroke="#0f172a" stroke-width="2"></circle>
+<text fill="#bae6fd" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="195" y="268">webhook_hmac</text>
+</svg>

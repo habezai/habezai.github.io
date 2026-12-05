@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Binary Merkle tree: authentication path | Book of PQC</title>
+<meta name="robots" content="noindex" />
+<meta name="description" content="Walk a binary Merkle tree's authentication path from Chapter 14 of the Book of PQC." />
+<link rel="canonical" href="ch14-merkle-tree.html" />
+<style>
+  :root {
+    --accent:#d4940a; --accent-hover:#b8800a;
+    --bg:#0c1220; --panel:#0f1729; --node:#1e293b; --node-stroke:#475569;
+    --target:#0d4f4f; --target-stroke:#2dd4bf; --auth:#4a3728;
+    --auth-stroke:#d4a72d; --label:#e2e8f0; --label-dim:#94a3b8;
+    --edge:#475569; --teal:#2dd4bf; --gold:#d4a72d;
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--label);
+    font-family:var(--mono); line-height:1.5; padding:24px;
+    display:flex; flex-direction:column; align-items:center;
+  }
+  main { width:100%; max-width:960px; }
+  h1 { font-size:18px; font-weight:600; margin:0 0 4px; }
+  p.lead { color:var(--label-dim); font-size:13px; margin:0 0 18px; }
+  p.back { font-size:12px; margin:0 0 10px; }
+  p.back a { color:var(--accent); text-decoration:none; }
+  p.back a:hover { color:var(--accent-hover); text-decoration:underline; }
+  p.back a:focus-visible { outline:none; box-shadow:0 0 0 2px var(--accent); }
+  .controls {
+    display:flex; flex-wrap:wrap; gap:12px; align-items:center;
+    margin-bottom:14px;
+  }
+  .lbl { font-size:13px; color:var(--label-dim); }
+  .seg {
+    display:inline-flex; border:1px solid var(--node-stroke);
+    border-radius:6px; overflow:hidden;
+  }
+  .seg button {
+    background:var(--node); color:var(--label); border:0;
+    padding:6px 14px; font-family:var(--mono); font-size:13px; cursor:pointer;
+  }
+  .seg button[aria-pressed="true"] {
+    background:var(--target); color:#fff;
+    box-shadow:inset 0 0 0 1px var(--target-stroke);
+  }
+  .btn {
+    background:var(--node); color:var(--label);
+    border:1px solid var(--node-stroke); border-radius:6px;
+    padding:6px 14px; font-family:var(--mono); font-size:13px; cursor:pointer;
+  }
+  .btn:disabled { opacity:.45; cursor:default; }
+  .counter { margin-left:auto; color:var(--label-dim); font-size:13px; }
+  .counter b { color:var(--teal); }
+  svg {
+    width:100%; height:auto; background:var(--bg);
+    border:1px solid #1b2740; border-radius:8px;
+  }
+  .readout {
+    margin-top:14px; min-height:42px; font-size:13px;
+    color:var(--label-dim); background:var(--panel);
+    border:1px solid #1b2740; border-radius:6px; padding:10px 12px;
+    word-break:break-all;
+  }
+  .readout b { color:var(--label); }
+  .readout .ok { color:var(--teal); }
+  .legend {
+    display:flex; gap:20px; margin-top:12px; font-size:12px;
+    color:var(--label-dim); flex-wrap:wrap;
+  }
+  .legend span { display:inline-flex; align-items:center; gap:6px; }
+  .sw { width:14px; height:14px; border-radius:3px; display:inline-block; }
+  .node circle { fill:var(--node); stroke:var(--node-stroke); stroke-width:1.5; }
+  .node text { fill:var(--label); font-family:var(--mono); }
+  .node.is-target circle {
+    fill:var(--target); stroke:var(--target-stroke); stroke-width:2;
+  }
+  .node.is-auth circle {
+    fill:var(--auth); stroke:var(--auth-stroke); stroke-width:2;
+  }
+  .node.is-active circle { stroke:var(--teal); stroke-width:3; animation:none; }
+  .edge { stroke:var(--edge); stroke-width:1.4; }
+  .edge.is-path { stroke:var(--teal); stroke-width:2.4; }
+  .leaf { cursor:pointer; }
+  .leaf:focus { outline:none; }
+  .leaf:focus circle { stroke:var(--teal); stroke-width:3; }
+  @keyframes pulse {
+    0%, 100% { stroke-width:2; }
+    50%      { stroke-width:4.5; }
+  }
+  .node.is-target circle, .node.is-auth circle {
+    animation:pulse 1.3s ease-in-out infinite;
+  }
+  .node circle, .edge { transition:fill .25s, stroke .25s, stroke-width .25s; }
+  @media (prefers-reduced-motion: reduce) {
+    .node circle, .edge { transition:none; }
+    .node.is-target circle, .node.is-auth circle { animation:none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="back"><a href="../part-3-hash-based/ch14-one-time-signatures-from-hash.md#authentication-paths">&larr; Back to Chapter 14, Authentication paths</a></p>
+  <h1>Binary Merkle tree: authentication path</h1>
+  <p class="lead">Pick a leaf. Its authentication path pulses gold, then the
+  root recomputes automatically, one hash call per level, and is checked
+  against the published root. Use Step to walk it by hand, Reset to re-arm
+  the same leaf. Change the depth to watch the path length track the
+  logarithm of the leaf count.</p>
+
+  <div class="controls">
+    <span class="lbl">depth</span>
+    <div class="seg" id="depthSeg" role="group" aria-label="tree depth">
+      <button data-d="2" aria-pressed="false">2</button>
+      <button data-d="3" aria-pressed="true">3</button>
+      <button data-d="4" aria-pressed="false">4</button>
+      <button data-d="5" aria-pressed="false">5</button>
+    </div>
+    <button class="btn" id="stepBtn" disabled>Step</button>
+    <button class="btn" id="resetBtn" disabled>Reset</button>
+    <span class="counter">authentication path =
+      <b id="pathLen">3</b> hashes</span>
+  </div>
+
+  <svg id="svg" role="img"
+    aria-label="Binary Merkle tree of depth 3, no leaf selected"></svg>
+
+  <div class="readout" id="readout">Select a leaf to begin.</div>
+
+  <div class="legend">
+    <span><i class="sw" style="background:var(--target-stroke)"></i>
+      target leaf</span>
+    <span><i class="sw" style="background:var(--auth-stroke)"></i>
+      authentication-path sibling</span>
+    <span><i class="sw" style="background:var(--teal)"></i>
+      recomputed edge</span>
+  </div>
+</main>
+
+<script type="module">
+import {
+  leafHash, buildTree, authPath, recompute, sha256, concatBytes, hex,
+} from "./merkle.js";
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("svg");
+const readout = document.getElementById("readout");
+const pathLen = document.getElementById("pathLen");
+const stepBtn = document.getElementById("stepBtn");
+const resetBtn = document.getElementById("resetBtn");
+const depthSeg = document.getElementById("depthSeg");
+const reduceMotion =
+  matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let depth = 3;
+let tree = null;
+let geom = null;
+let selected = null;
+let steps = [];
+let stepIdx = 0;
+let timer = null;
+
+function el(tag, attrs, parent) {
+  const n = document.createElementNS(SVG_NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+// render level r: 0 = root (top), depth = leaves (bottom).
+function computeGeometry(d) {
+  const N = 1 << d;
+  const unitX = 46, padX = 26, levelGap = 78, padTop = 34;
+  const W = N * unitX + padX * 2;
+  const H = d * levelGap + padTop + 56;
+  const xs = [];
+  const leafXs = [];
+  for (let j = 0; j < N; j++) {
+    leafXs.push(padX + (j + 0.5) * (W - padX * 2) / N);
+  }
+  xs[d] = leafXs;
+  for (let r = d - 1; r >= 0; r--) {
+    const row = [];
+    for (let j = 0; j < (1 << r); j++) {
+      row.push((xs[r + 1][2 * j] + xs[r + 1][2 * j + 1]) / 2);
+    }
+    xs[r] = row;
+  }
+  return { N, W, H, xs, y: (r) => padTop + r * levelGap };
+}
+
+const nodeRadius = (d) => (d <= 3 ? 17 : d === 4 ? 13 : 10);
+const nodeFont = (d) => (d <= 3 ? 11 : d === 4 ? 9 : 8);
+const nodeEl = (rl, j) => svg.querySelector(`[data-node="${rl}:${j}"]`);
+
+function setAria(extra) {
+  svg.setAttribute(
+    "aria-label",
+    `Binary Merkle tree of depth ${depth}, ${1 << depth} leaves` +
+      (selected == null
+        ? ", no leaf selected"
+        : `, leaf L${selected} selected` + (extra ? ", " + extra : "")),
+  );
+}
+
+function clearSelection() {
+  selected = null;
+  steps = [];
+  stepIdx = 0;
+  if (timer) { clearTimeout(timer); timer = null; }
+  svg.querySelectorAll(".node").forEach((n) =>
+    n.classList.remove("is-target", "is-auth", "is-active"));
+  svg.querySelectorAll(".edge").forEach((e) =>
+    e.classList.remove("is-path"));
+  stepBtn.disabled = true;
+  resetBtn.disabled = true;
+  readout.textContent = "Select a leaf to begin.";
+  setAria();
+}
+
+function render() {
+  tree = buildTree(depth);
+  geom = computeGeometry(depth);
+  pathLen.textContent = String(depth);
+  svg.setAttribute("viewBox", `0 0 ${geom.W} ${geom.H}`);
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+  el("rect", {
+    x: 0, y: 0, width: geom.W, height: geom.H, rx: 8, fill: "var(--bg)",
+  }, svg);
+
+  const r = nodeRadius(depth), fs = nodeFont(depth);
+
+  for (let rl = 0; rl < depth; rl++) {
+    for (let j = 0; j < (1 << rl); j++) {
+      const px = geom.xs[rl][j], py = geom.y(rl);
+      for (const cj of [2 * j, 2 * j + 1]) {
+        el("line", {
+          x1: px, y1: py,
+          x2: geom.xs[rl + 1][cj], y2: geom.y(rl + 1),
+          class: "edge", "data-edge": `${rl}:${j}:${cj}`,
+        }, svg);
+      }
+    }
+  }
+  for (let rl = 0; rl <= depth; rl++) {
+    for (let j = 0; j < (1 << rl); j++) {
+      const x = geom.xs[rl][j], y = geom.y(rl);
+      const isLeaf = rl === depth;
+      const g = el("g", {
+        class: "node" + (isLeaf ? " leaf" : ""),
+        "data-node": `${rl}:${j}`,
+        transform: `translate(${x},${y})`,
+      }, svg);
+      el("circle", { r }, g);
+      let label = "";
+      if (rl === 0) label = "Root";
+      else if (isLeaf) label = "L" + j;
+      if (label) {
+        const t = el("text", {
+          "text-anchor": "middle",
+          "dominant-baseline": "central",
+          "font-size": fs,
+        }, g);
+        t.textContent = label;
+      }
+      if (isLeaf) {
+        g.setAttribute("tabindex", "0");
+        g.setAttribute("role", "button");
+        g.setAttribute("aria-label", "leaf L" + j);
+        g.addEventListener("click", () => selectLeaf(j));
+        g.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectLeaf(j);
+          }
+        });
+      }
+    }
+  }
+  clearSelection();
+}
+
+function selectLeaf(i, autoRun = true) {
+  clearSelection();
+  selected = i;
+  nodeEl(depth, i).classList.add("is-target");
+  const path = authPath(tree, i);
+  steps = [];
+  let curIdx = i;
+  let curDigest = leafHash(i);
+  for (let L = 0; L < depth; L++) {
+    const sibIdx = curIdx ^ 1;
+    const sibR = depth - L;
+    nodeEl(sibR, sibIdx).classList.add("is-auth");
+    const left = (curIdx & 1) === 0 ? curDigest : path[L];
+    const right = (curIdx & 1) === 0 ? path[L] : curDigest;
+    const combined = sha256(concatBytes(left, right));
+    steps.push({
+      childR: sibR, childIdx: curIdx,
+      sibR, sibIdx,
+      parentR: depth - L - 1, parentIdx: curIdx >> 1,
+      leftIsChild: (curIdx & 1) === 0,
+      combined,
+    });
+    curIdx >>= 1;
+    curDigest = combined;
+  }
+  stepIdx = 0;
+  stepBtn.disabled = false;
+  resetBtn.disabled = false;
+  readout.innerHTML =
+    `<b>Goal:</b> prove L${i} is in the tree by recomputing the published ` +
+    `root <b>${hex(tree.root, 12)}</b> from L${i} and its ${depth} gold ` +
+    `sibling hashes.`;
+  setAria(autoRun ? "recomputing the root" : "ready to recompute");
+  if (autoRun) reduceMotion ? finishInstant() : play();
+}
+
+function applyStep(k) {
+  const s = steps[k];
+  nodeEl(s.childR, s.childIdx).classList.add("is-active");
+  nodeEl(s.sibR, s.sibIdx).classList.add("is-active");
+  for (const ci of [s.childIdx, s.sibIdx]) {
+    const e = svg.querySelector(
+      `[data-edge="${s.parentR}:${s.parentIdx}:${ci}"]`);
+    if (e) e.classList.add("is-path");
+  }
+  const parent = nodeEl(s.parentR, s.parentIdx);
+  parent.classList.add(s.parentR === 0 ? "is-target" : "is-active");
+  const order = s.leftIsChild ? "child ‖ sibling" : "sibling ‖ child";
+  readout.innerHTML =
+    `level ${k + 1}/${depth}: h = sha256(${order}) = ` +
+    `<b>${hex(s.combined, 8)}…</b>`;
+}
+
+function finishStep() {
+  if (stepIdx >= steps.length) return;
+  applyStep(stepIdx);
+  stepIdx++;
+  if (stepIdx === steps.length) {
+    const recomputed = steps[steps.length - 1].combined;
+    const checkOk = hex(recomputed) === hex(tree.root);
+    readout.innerHTML =
+      `recomputed root = <b>${hex(recomputed, 12)}</b> · ` +
+      `published root = <b>${hex(tree.root, 12)}</b> · ` +
+      `<span class="ok">root ${checkOk ? "matches ✓" : "MISMATCH"}` +
+      `</span>`;
+    stepBtn.disabled = true;
+    setAria("recomputed root matches the published root");
+  }
+}
+
+function finishInstant() {
+  while (stepIdx < steps.length) finishStep();
+}
+
+function play() {
+  if (reduceMotion) { finishInstant(); return; }
+  const tick = () => {
+    finishStep();
+    if (stepIdx < steps.length) timer = setTimeout(tick, 750);
+  };
+  tick();
+}
+
+depthSeg.addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-d]");
+  if (!b) return;
+  depthSeg.querySelectorAll("button").forEach((x) =>
+    x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  depth = Number(b.dataset.d);
+  render();
+});
+stepBtn.addEventListener("click", () => {
+  if (reduceMotion) { finishInstant(); return; }
+  if (timer) { clearTimeout(timer); timer = null; }
+  finishStep();
+});
+resetBtn.addEventListener("click", () => {
+  if (selected != null) selectLeaf(selected, false);
+});
+
+render();
+</script>
+</body>
+</html>

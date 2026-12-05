@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="fig32-1-desc" aria-labelledby="fig32-1-title" height="240" role="img" viewBox="0 0 680 240" width="680" xmlns="http://www.w3.org/2000/svg">
+<title id="fig32-1-title">KZG Shor attack path</title>
+<desc id="fig32-1-desc">Attack diagram in two rows. The top row is the honest path, drawn as three boxes joined left to right by solid lines: a setup ceremony that samples tau and publishes the SRS, the public SRS holding g, g^tau, g^(tau^2) and so on, and a prover that commits via the SRS. The bottom row is the attack, drawn as one box below the SRS: a Shor adversary that runs DLOG on the pair (g, g^tau) and recovers tau. A dashed line labelled quantum drops from the public SRS into that box, and a second dashed line runs from it to the prover, labelled: forges any y at z != tau.</desc>
+<rect fill="#0c1220" height="240" stroke="#475569" stroke-width="1" width="680" x="0" y="0"></rect>
+<rect fill="#1e293b" height="60" stroke="#475569" stroke-width="1" width="164" x="8" y="30"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" x="90" y="55">Setup ceremony</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="90" y="75">samples tau, publishes SRS</text>
+<rect fill="#1e293b" height="60" stroke="#475569" stroke-width="1" width="140" x="270" y="30"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" x="340" y="55">SRS public</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="340" y="75">g, g^tau, g^(tau^2), ...</text>
+<rect fill="#1e293b" height="60" stroke="#475569" stroke-width="1" width="140" x="520" y="30"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" x="590" y="55">Prover</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="590" y="75">commits via SRS</text>
+<line stroke="#475569" stroke-width="1" x1="172" x2="270" y1="60" y2="60"></line>
+<line stroke="#475569" stroke-width="1" x1="410" x2="520" y1="60" y2="60"></line>
+<rect fill="#7f1d1d" height="70" stroke="#475569" stroke-width="1" width="140" x="270" y="140"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" x="340" y="165">Shor adversary</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="340" y="185">DLOG on (g, g^tau)</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="340" y="200">recovers tau</text>
+<line stroke="#475569" stroke-dasharray="4 4" stroke-width="1" x1="340" x2="340" y1="90" y2="140"></line>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" x="355" y="120">quantum</text>
+<line stroke="#475569" stroke-dasharray="4 4" stroke-width="1" x1="410" x2="590" y1="175" y2="175"></line>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="500" y="165">forges any y at z != tau</text>
+</svg>

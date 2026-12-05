@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="ch16-fig1-desc" aria-labelledby="ch16-fig1-title" height="440" role="img" viewBox="0 0 720 440" width="720" xmlns="http://www.w3.org/2000/svg">
+<title id="ch16-fig1-title">FORS signing operation</title>
+<desc id="ch16-fig1-desc">
+Three binary Merkle trees side by side, each with four leaves at the bottom.
+One leaf per tree is highlighted in teal as the signed index.
+The sibling nodes on the authentication path are highlighted in amber.
+The three tree roots at the top flow into a single hash box labeled pk.
+Arrows show the index derivation from the message hash.
+</desc>
+<defs>
+<style>
+  .fors-bg { fill: #0c1220; }
+  .fors-node { fill: #1e293b; stroke: #475569; stroke-width: 1.5; }
+  .fors-leaf { fill: #3b1764; stroke: #a78bfa; stroke-width: 1.5; }
+  .fors-signed { fill: #0d4f4f; stroke: #2dd4bf; stroke-width: 2; }
+  .fors-path { fill: #4a3728; stroke: #f59e0b; stroke-width: 2; }
+  .fors-root { fill: #1a3a2a; stroke: #4ade80; stroke-width: 2; }
+  .fors-pk { fill: #1a3a2a; stroke: #4ade80; stroke-width: 2.5; }
+  .fors-label { fill: #e2e8f0; font-family: 'JetBrains Mono', monospace; font-size: 10px; text-anchor: middle; dominant-baseline: central; }
+  .fors-note { fill: #94a3b8; font-family: 'JetBrains Mono', monospace; font-size: 9px; text-anchor: middle; dominant-baseline: central; }
+  .fors-title { fill: #e2e8f0; font-family: 'JetBrains Mono', monospace; font-size: 12px; text-anchor: middle; dominant-baseline: central; font-weight: bold; }
+  .fors-edge { stroke: #475569; stroke-width: 1.2; }
+  .fors-flow { stroke: #4ade80; stroke-width: 1.5; stroke-dasharray: 4,3; }
+    .prose { font-family: Inter, system-ui, sans-serif; }
+  </style>
+</defs>
+<rect class="fors-bg" height="440" rx="8" width="720"></rect>
+<!-- the three root-to-pk flow lines are drawn first so every node and label paints over them (typography pass, stage 6) -->
+<line class="fors-flow" x1="120" x2="330" y1="65" y2="280"></line>
+<line class="fors-flow" x1="360" x2="350" y1="65" y2="280"></line>
+<line class="fors-flow" x1="600" x2="370" y1="65" y2="280"></line>
+<text class="fors-title prose" x="360" y="20">FORS: k=3 trees, t=4 leaves</text>
+<text class="fors-note prose" x="120" y="50">Tree 0</text>
+<text class="fors-note prose" x="360" y="50">Tree 1</text>
+<text class="fors-note prose" x="600" y="50">Tree 2</text>
+<rect class="fors-root" height="24" rx="4" width="70" x="85" y="70"></rect>
+<text class="fors-label" x="120" y="82">root 0</text>
+<line class="fors-edge" x1="100" x2="80" y1="94" y2="130"></line>
+<line class="fors-edge" x1="140" x2="160" y1="94" y2="130"></line>
+<rect class="fors-path" height="24" rx="4" width="70" x="45" y="130"></rect>
+<text class="fors-label" x="80" y="142">H(0,1)</text>
+<rect class="fors-node" height="24" rx="4" width="70" x="125" y="130"></rect>
+<text class="fors-label" x="160" y="142">H(2,3)</text>
+<line class="fors-edge" x1="60" x2="30" y1="154" y2="190"></line>
+<line class="fors-edge" x1="100" x2="90" y1="154" y2="190"></line>
+<line class="fors-edge" x1="140" x2="150" y1="154" y2="190"></line>
+<line class="fors-edge" x1="180" x2="210" y1="154" y2="190"></line>
+<rect class="fors-leaf" height="24" rx="4" width="50" x="5" y="190"></rect>
+<text class="fors-label" x="30" y="202">L0</text>
+<rect class="fors-leaf" height="24" rx="4" width="50" x="65" y="190"></rect>
+<text class="fors-label" x="90" y="202">L1</text>
+<rect class="fors-path" height="24" rx="4" width="50" x="125" y="190"></rect>
+<text class="fors-label" x="150" y="202">L2</text>
+<rect class="fors-signed" height="24" rx="4" width="50" x="185" y="190"></rect>
+<text class="fors-label" x="210" y="202">L3</text>
+<text class="fors-note" x="210" y="222">idx=3</text>
+<rect class="fors-root" height="24" rx="4" width="70" x="325" y="70"></rect>
+<text class="fors-label" x="360" y="82">root 1</text>
+<line class="fors-edge" x1="340" x2="320" y1="94" y2="130"></line>
+<line class="fors-edge" x1="380" x2="400" y1="94" y2="130"></line>
+<rect class="fors-node" height="24" rx="4" width="70" x="285" y="130"></rect>
+<text class="fors-label" x="320" y="142">H(0,1)</text>
+<rect class="fors-path" height="24" rx="4" width="70" x="365" y="130"></rect>
+<text class="fors-label" x="400" y="142">H(2,3)</text>
+<line class="fors-edge" x1="300" x2="270" y1="154" y2="190"></line>
+<line class="fors-edge" x1="340" x2="330" y1="154" y2="190"></line>
+<line class="fors-edge" x1="380" x2="390" y1="154" y2="190"></line>
+<line class="fors-edge" x1="420" x2="450" y1="154" y2="190"></line>
+<rect class="fors-signed" height="24" rx="4" width="50" x="245" y="190"></rect>
+<text class="fors-label" x="270" y="202">L0</text>
+<text class="fors-note" x="270" y="222">idx=0</text>
+<rect class="fors-path" height="24" rx="4" width="50" x="305" y="190"></rect>
+<text class="fors-label" x="330" y="202">L1</text>
+<rect class="fors-leaf" height="24" rx="4" width="50" x="365" y="190"></rect>
+<text class="fors-label" x="390" y="202">L2</text>
+<rect class="fors-leaf" height="24" rx="4" width="50" x="425" y="190"></rect>
+<text class="fors-label" x="450" y="202">L3</text>
+<rect class="fors-root" height="24" rx="4" width="70" x="565" y="70"></rect>
+<text class="fors-label" x="600" y="82">root 2</text>
+<line class="fors-edge" x1="580" x2="560" y1="94" y2="130"></line>
+<line class="fors-edge" x1="620" x2="640" y1="94" y2="130"></line>
+<rect class="fors-node" height="24" rx="4" width="70" x="525" y="130"></rect>
+<text class="fors-label" x="560" y="142">H(0,1)</text>
+<rect class="fors-path" height="24" rx="4" width="70" x="605" y="130"></rect>
+<text class="fors-label" x="640" y="142">H(2,3)</text>
+<line class="fors-edge" x1="540" x2="510" y1="154" y2="190"></line>
+<line class="fors-edge" x1="580" x2="570" y1="154" y2="190"></line>
+<line class="fors-edge" x1="620" x2="630" y1="154" y2="190"></line>
+<line class="fors-edge" x1="660" x2="690" y1="154" y2="190"></line>
+<rect class="fors-path" height="24" rx="4" width="50" x="485" y="190"></rect>
+<text class="fors-label" x="510" y="202">L0</text>
+<rect class="fors-signed" height="24" rx="4" width="50" x="545" y="190"></rect>
+<text class="fors-label" x="570" y="202">L1</text>
+<text class="fors-note" x="570" y="222">idx=1</text>
+<rect class="fors-leaf" height="24" rx="4" width="50" x="605" y="190"></rect>
+<text class="fors-label" x="630" y="202">L2</text>
+<rect class="fors-leaf" height="24" rx="4" width="50" x="665" y="190"></rect>
+<text class="fors-label" x="690" y="202">L3</text>
+<rect class="fors-pk" height="30" rx="6" width="100" x="310" y="280"></rect>
+<text class="fors-label" x="360" y="295">pk = H(roots)</text>
+<text class="fors-note" x="360" y="340">H(message) = ... --&gt; indices [3, 0, 1]</text>
+<rect class="fors-node" height="50" rx="6" width="360" x="180" y="360"></rect>
+<text class="fors-label prose" x="360" y="377">Signature: 3 x (secret + auth_path)</text>
+<text class="fors-note prose" x="360" y="395">= 3 x (4 + 2*4) = 36 bytes at toy params</text>
+</svg>

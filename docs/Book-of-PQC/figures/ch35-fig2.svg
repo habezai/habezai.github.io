@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="fig35-2-desc" aria-labelledby="fig35-2-title" height="340" role="img" viewBox="0 0 760 340" width="760" xmlns="http://www.w3.org/2000/svg">
+<title id="fig35-2-title">Zcash Sapling and Orchard four-layer stacks side by side</title>
+<desc id="fig35-2-desc">Two parallel four-layer stacks. Sapling left: L1 R1CS (neutral), L2 pairing on BLS12-381 (red), L3 algebraic NIZK (neutral), L4 CRS trusted setup (red). Orchard right: L1 PLONKish (neutral), L2 IPA on Pallas/Vesta (red), L3 multi-round protocol with an IPA opening (neutral), L4 FS over IPA (red). Both stacks fall to Shor at L2; Orchard removes CRS at L4 but does not close the Shor route at L2.</desc>
+<rect fill="#0c1220" height="340" stroke="#475569" stroke-width="1" width="760" x="0" y="0"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" x="180" y="30">Sapling (Groth16)</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" x="560" y="30">Orchard (Halo 2)</text>
+<rect fill="#1e293b" height="50" stroke="#475569" stroke-width="1" width="240" x="60" y="50"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="180" y="80">L1: R1CS</text>
+<rect fill="#7f1d1d" height="50" stroke="#475569" stroke-width="1" width="240" x="60" y="110"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="180" y="140">L2: pairing (BLS12-381)</text>
+<rect fill="#1e293b" height="50" stroke="#475569" stroke-width="1" width="240" x="60" y="170"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="180" y="200">L3: algebraic NIZK</text>
+<rect fill="#7f1d1d" height="50" stroke="#475569" stroke-width="1" width="240" x="60" y="230"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="180" y="260">L4: CRS trusted setup</text>
+<rect fill="#1e293b" height="50" stroke="#475569" stroke-width="1" width="240" x="440" y="50"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="560" y="80">L1: PLONKish</text>
+<rect fill="#7f1d1d" height="50" stroke="#475569" stroke-width="1" width="240" x="440" y="110"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="560" y="140">L2: IPA (Pallas / Vesta)</text>
+<rect fill="#1e293b" height="50" stroke="#475569" stroke-width="1" width="240" x="440" y="170"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="560" y="200">L3: multi-round, IPA opening</text>
+<rect fill="#7f1d1d" height="50" stroke="#475569" stroke-width="1" width="240" x="440" y="230"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="560" y="260">L4: FS over IPA</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="380" y="310">Both routes break under Shor at L2. Orchard removes CRS at L4 but not the Shor route at L2.</text>
+</svg>

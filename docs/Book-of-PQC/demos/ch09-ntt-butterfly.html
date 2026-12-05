@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Negacyclic-NTT butterfly | Book of PQC</title>
+<meta name="robots" content="noindex" />
+<meta name="description" content="Step through the negacyclic number-theoretic-transform butterfly from Chapter 9 of the Book of PQC." />
+<link rel="canonical" href="ch09-ntt-butterfly.html" />
+<style>
+  :root {
+    --bg:#0c1220; --panel:#131d2e; --panel-alt:#1e2d42; --border:#1e2d42;
+    --text:#e8edf4; --text-dim:#8a9ab0; --accent:#d4940a;
+    --accent-hover:#b8800a; --safe:#2fb88a; --vuln:#e05555;
+    --node:#1e2d42; --node-stroke:#475569; --edge:#475569;
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans:'Inter',system-ui,-apple-system,sans-serif;
+    --display:'Space Grotesk','Inter',system-ui,sans-serif;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:var(--sans); line-height:1.5; padding:24px;
+    display:flex; flex-direction:column; align-items:center;
+  }
+  main { width:100%; max-width:980px; }
+  h1 { font-family:var(--display); font-size:19px; font-weight:600;
+    margin:0 0 4px; }
+  p.lead { color:var(--text-dim); font-size:13px; margin:0 0 18px; }
+  p.back { font-size:12px; margin:0 0 10px; }
+  p.back a { color:var(--accent); text-decoration:none; }
+  p.back a:hover { color:var(--accent-hover); text-decoration:underline; }
+  p.back a:focus-visible { outline:none; box-shadow:0 0 0 2px var(--accent); }
+  .controls {
+    display:flex; flex-wrap:wrap; gap:12px; align-items:center;
+    margin-bottom:14px; background:var(--panel);
+    border:1px solid var(--border); border-radius:8px; padding:12px 14px;
+  }
+  .btn {
+    background:var(--panel-alt); color:var(--text);
+    border:1px solid var(--border); border-radius:6px;
+    padding:7px 16px; font-family:var(--mono); font-size:13px;
+    cursor:pointer;
+  }
+  .btn:hover:not(:disabled) { background:var(--border); }
+  .btn.primary { background:var(--accent); color:#1a1208; font-weight:600;
+    border-color:var(--accent); }
+  .btn.primary:hover:not(:disabled) { background:var(--accent-hover); }
+  .btn:disabled { opacity:0.4; cursor:not-allowed; }
+  .chip {
+    font-family:var(--mono); font-size:12px; color:var(--text-dim);
+    margin-left:auto; padding:6px 10px; background:var(--panel-alt);
+    border-radius:6px;
+  }
+  .chip b { color:var(--text); }
+  button:focus-visible {
+    outline:none; box-shadow:0 0 0 2px var(--accent);
+  }
+  svg {
+    width:100%; height:auto; background:var(--bg);
+    border:1px solid var(--border); border-radius:8px;
+  }
+  .slot rect { transition:fill .18s, stroke .18s; }
+  .slotval, .edge, .twlbl, .ix, .rowlbl, .ttl, .ann { transition:none; }
+  .edge.act { animation:pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { stroke-opacity:0.55; } 50% { stroke-opacity:1; } }
+  .readout {
+    margin-top:14px; min-height:48px; font-size:13px;
+    color:var(--text-dim); background:var(--panel);
+    border:1px solid var(--border); border-radius:6px; padding:10px 12px;
+    font-family:var(--mono);
+  }
+  .readout .l2 { margin-top:6px; color:var(--text-dim); }
+  .readout b { color:var(--text); }
+  .readout .ok { color:var(--safe); }
+  .legend {
+    display:flex; gap:20px; margin-top:12px; font-size:12px;
+    color:var(--text-dim); flex-wrap:wrap;
+  }
+  .legend span { display:inline-flex; align-items:center; gap:6px; }
+  .sw { width:14px; height:14px; border-radius:3px; display:inline-block; }
+  @media (prefers-reduced-motion: reduce) {
+    .slot rect { transition:none; }
+    .edge.act { animation:none; stroke-opacity:1; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="back"><a href="../part-2-lattices/ch09-ring-lwe-and-module-lwe.md#the-number-theoretic-transform">&larr; Back to Chapter 9, The number theoretic transform</a></p>
+  <h1>Negacyclic-NTT butterfly, end to end</h1>
+  <p class="lead">Step the negacyclic number theoretic transform at the
+  chapter's <i>(n, q, &psi;) = (4, 17, 2)</i>. Pre-twist by powers of
+  &psi;, run the radix-2 Cooley-Tukey butterflies, multiply the spectra
+  pointwise, and invert. The product lands on the chapter's verified
+  schoolbook result [15, 16, 10, 4].</p>
+
+  <div class="controls">
+    <button class="btn" id="backBtn" disabled>&larr; Back</button>
+    <button class="btn primary" id="stepBtn">Step &rarr;</button>
+    <button class="btn" id="resetBtn" disabled>Reset</button>
+    <span class="chip">stage <b id="stageNum">0</b> / 11</span>
+  </div>
+
+  <svg id="svg" viewBox="0 0 760 420" role="img"
+    aria-label="Negacyclic NTT butterfly, stage 0"></svg>
+
+  <div class="readout" id="readout"></div>
+
+  <div class="legend">
+    <span><i class="sw" style="background:var(--node)"></i>
+      coefficient slot</span>
+    <span><i class="sw" style="background:var(--accent)"></i>
+      active butterfly / factor</span>
+    <span><i class="sw" style="background:var(--safe)"></i>
+      matches the chapter's verified value</span>
+  </div>
+</main>
+
+<script type="module">
+import {
+  P, mod, modPow, modInverse, pointwise, ringMulNaive,
+  nttForwardStages, nttInverseStages,
+} from "./ntt.js";
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("svg");
+const readout = document.getElementById("readout");
+const stepBtn = document.getElementById("stepBtn");
+const backBtn = document.getElementById("backBtn");
+const resetBtn = document.getElementById("resetBtn");
+const stageNum = document.getElementById("stageNum");
+const reduceMotion =
+  matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const { n, q, psi } = P;            // 4, 17, 2
+const psiInv = modInverse(psi, q);  // 9
+const nInv = modInverse(n, q);      // 13
+const omega = mod(psi * psi, q);    // 4
+const F = [1, 2, 3, 4];
+const G = [5, 6, 0, 0];
+const fwdF = nttForwardStages(F);   // input, preTwist, bfly1, bfly2
+const fwdG = nttForwardStages(G);
+const fhat = fwdF.final;            // [15,13,11,16]
+const ghat = fwdG.final;            // [0,2,10,8]
+const hhat = pointwise(fhat, ghat, q); // [0,9,8,9]
+const inv = nttInverseStages(hhat); // input, ibfly1, ibfly2, postTwistScale
+const school = ringMulNaive(F, G, q);  // [15,16,10,4]
+
+// The 12-state timeline (sequential f, then g, then pointwise, then INTT).
+const states = [
+  {
+    mode: "intro",
+    title: "Goal: f · g in R₁₇ = ℤ₁₇[x] / (x⁴ + 1)",
+    rows: [{ lbl: "f", vals: F }, { lbl: "g", vals: G }],
+    note:
+      "The NTT evaluates f and g at the n odd powers of ψ, multiplies " +
+      "pointwise, and inverts. The final state must equal the schoolbook " +
+      "product <b>[15, 16, 10, 4]</b>.",
+  },
+  {
+    mode: "twist", sym: "f", stage: fwdF.stages[1],
+    topLbl: "f", botLbl: "a = f ∘ ψ",
+    factor: (i) => `×ψ^${i}`, factVal: (i) => modPow(psi, i, q),
+    title: "Forward NTT of f — pre-twist  aᵢ = fᵢ · ψ^i",
+    note:
+      "The pre-twist multiplies coefficient i by ψ^i. It makes the DFT " +
+      "layer below evaluate at the <b>odd</b> powers of ψ — the negacyclic " +
+      "CRT points the chapter derives.",
+  },
+  {
+    mode: "bfly", sym: "f", stage: fwdF.stages[2],
+    topLbl: "a, bit-reversed", botLbl: "stage 1",
+    title: "Forward NTT of f — butterfly stage 1",
+    note:
+      "Radix-2 decimation-in-time: each butterfly (u, v) → " +
+      "(u + ω·v, u − ω·v) mod 17, with ω = ψ² = 4. Two butterflies per " +
+      "stage; input is read in bit-reversed order.",
+  },
+  {
+    mode: "bfly", sym: "f", stage: fwdF.stages[3], evalPts: true,
+    topLbl: "stage 1", botLbl: "f̂",
+    title: "Forward NTT of f — butterfly stage 2  → f̂",
+    note:
+      "f̂ = <b>[15, 13, 11, 16]</b> = ( f(ψ¹), f(ψ³), f(ψ⁵), f(ψ⁷) ) = f " +
+      "at {2, 8, 15, 9}. This is the chapter's verified fhat.",
+  },
+  {
+    mode: "twist", sym: "g", stage: fwdG.stages[1],
+    topLbl: "g", botLbl: "a = g ∘ ψ",
+    factor: (i) => `×ψ^${i}`, factVal: (i) => modPow(psi, i, q),
+    title: "Forward NTT of g — pre-twist  aᵢ = gᵢ · ψ^i",
+    note: "The same pre-twist applied to g = 5 + 6x.",
+  },
+  {
+    mode: "bfly", sym: "g", stage: fwdG.stages[2],
+    topLbl: "a, bit-reversed", botLbl: "stage 1",
+    title: "Forward NTT of g — butterfly stage 1",
+    note: "Two butterflies, ω = 4, bit-reversed input order.",
+  },
+  {
+    mode: "bfly", sym: "g", stage: fwdG.stages[3],
+    topLbl: "stage 1", botLbl: "ĝ",
+    title: "Forward NTT of g — butterfly stage 2  → ĝ",
+    note: "ĝ = <b>[0, 2, 10, 8]</b>. This is the chapter's verified ghat.",
+  },
+  {
+    mode: "pointwise",
+    title: "Pointwise product  ĥ_k = f̂_k · ĝ_k mod 17",
+    note:
+      "The convolution theorem: ring multiplication becomes coordinate-" +
+      "wise multiplication on the spectra. ĥ = <b>[0, 9, 8, 9]</b>.",
+  },
+  {
+    mode: "bfly", sym: "ĥ", stage: inv.stages[1],
+    topLbl: "ĥ, bit-reversed", botLbl: "stage 1",
+    title: "Inverse NTT of ĥ — butterfly stage 1",
+    note:
+      "The same butterfly network, run with the inverse root " +
+      "ω⁻¹ = 13. This is the unnormalized inverse DFT.",
+  },
+  {
+    mode: "bfly", sym: "ĥ", stage: inv.stages[2],
+    topLbl: "stage 1", botLbl: "b",
+    title: "Inverse NTT of ĥ — butterfly stage 2",
+    note: "b = <b>[9, 9, 7, 9]</b>, before the post-twist and scale.",
+  },
+  {
+    mode: "twist", sym: "h", stage: inv.stages[3],
+    topLbl: "b", botLbl: "h",
+    factor: (j) => `×n⁻¹ψ⁻${j}`,
+    factVal: (j) => mod(nInv * modPow(psiInv, j, q), q),
+    title: "Inverse NTT — post-twist ψ⁻ʲ, scale by n⁻¹  → h",
+    note:
+      "h_j = n⁻¹ · ψ⁻ʲ · b_j mod 17, with n⁻¹ = 13 and ψ⁻¹ = 9. " +
+      "h = <b>[15, 16, 10, 4]</b>.",
+  },
+  {
+    mode: "compare",
+    title: "Result vs schoolbook negacyclic product",
+    rows: [
+      { lbl: "h via NTT", vals: inv.final },
+      { lbl: "f·g schoolbook", vals: school },
+    ],
+    note: "",
+  },
+];
+
+const evalAnnot = ["f(ψ¹)=f(2)", "f(ψ³)=f(8)", "f(ψ⁵)=f(15)", "f(ψ⁷)=f(9)"];
+let cur = 0;
+
+function el(tag, attrs, parent) {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const k in attrs) node.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(node);
+  return node;
+}
+function txt(s, attrs, parent) {
+  const node = el("text", attrs, parent);
+  node.textContent = s;
+  return node;
+}
+
+// Slot geometry: four 72px slots centred across the 760px viewBox.
+const SLOT_W = 72, SLOT_H = 46, GAP = 34;
+const X0 = (760 - (4 * SLOT_W + 3 * GAP)) / 2;
+const cx = (i) => X0 + i * (SLOT_W + GAP) + SLOT_W / 2;
+
+function drawRow(vals, cy, opt = {}) {
+  const g = el("g", {}, svg);
+  if (opt.lbl) {
+    txt(opt.lbl + " =", {
+      x: X0 - 16, y: cy + 5, "text-anchor": "end", class: "rowlbl",
+      "font-family": "var(--mono)", "font-size": "12",
+      fill: "var(--text-dim)",
+    }, g);
+  }
+  vals.forEach((v, i) => {
+    const sg = el("g", { class: "slot" }, g);
+    const matched = opt.match && v === opt.match[i];
+    el("rect", {
+      x: cx(i) - SLOT_W / 2, y: cy - SLOT_H / 2,
+      width: SLOT_W, height: SLOT_H, rx: 6,
+      fill: "var(--node)",
+      stroke: matched ? "var(--safe)" : "var(--node-stroke)",
+      "stroke-width": matched ? 2 : 1,
+    }, sg);
+    txt(String(v), {
+      x: cx(i), y: cy + 6, "text-anchor": "middle", class: "slotval",
+      "font-family": "var(--mono)", "font-size": "18", fill: "var(--text)",
+    }, sg);
+    if (matched) {
+      txt("✓", {
+        x: cx(i) + SLOT_W / 2 - 9, y: cy - SLOT_H / 2 + 13,
+        "text-anchor": "middle", "font-family": "var(--mono)",
+        "font-size": "12", fill: "var(--safe)",
+      }, sg);
+    }
+    if (opt.ix) {
+      txt(String(i), {
+        x: cx(i), y: cy + SLOT_H / 2 + 16, "text-anchor": "middle",
+        class: "ix", "font-family": "var(--mono)", "font-size": "11",
+        fill: "var(--text-dim)",
+      }, g);
+    }
+  });
+  return g;
+}
+
+function render() {
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+  el("rect",
+    { x: 0, y: 0, width: 760, height: 420, fill: "var(--bg)" }, svg);
+  const st = states[cur];
+
+  txt(st.title, {
+    x: 380, y: 30, "text-anchor": "middle", class: "ttl",
+    "font-family": "var(--mono)", "font-size": "14",
+    "font-weight": "600", fill: "var(--text)",
+  }, svg);
+
+  if (st.mode === "intro") {
+    drawRow(st.rows[0].vals, 175, { lbl: st.rows[0].lbl, ix: true });
+    drawRow(st.rows[1].vals, 285, { lbl: st.rows[1].lbl, ix: true });
+  } else if (st.mode === "compare") {
+    const ok = st.rows[0].vals.every((v, i) => v === st.rows[1].vals[i]);
+    drawRow(st.rows[0].vals, 165,
+      { lbl: st.rows[0].lbl, ix: true, match: st.rows[1].vals });
+    drawRow(st.rows[1].vals, 280, { lbl: st.rows[1].lbl, ix: true });
+    txt(ok ? "✓ matches the schoolbook product" : "✗ mismatch", {
+      x: 380, y: 360, "text-anchor": "middle", "font-family": "var(--mono)",
+      "font-size": "15", "font-weight": "600",
+      fill: ok ? "var(--safe)" : "var(--vuln)",
+    }, svg);
+  } else if (st.mode === "pointwise") {
+    drawRow(fhat, 105, { lbl: "f̂", ix: false });
+    drawRow(ghat, 200, { lbl: "ĝ", ix: false });
+    drawRow(hhat, 320, { lbl: "ĥ", ix: true, match: hhat });
+    for (let i = 0; i < 4; i++) {
+      txt("⊙", {
+        x: cx(i), y: 152, "text-anchor": "middle",
+        "font-family": "var(--mono)", "font-size": "13",
+        fill: "var(--text-dim)",
+      }, svg);
+      txt("=", {
+        x: cx(i), y: 262, "text-anchor": "middle",
+        "font-family": "var(--mono)", "font-size": "13",
+        fill: "var(--accent)",
+      }, svg);
+    }
+  } else {
+    // twist / bfly: top "before" row, bottom "after" row, edges between.
+    const top = st.stage.inputValues, bot = st.stage.values;
+    const topCy = 120, botCy = 320;
+    drawRow(top, topCy, { lbl: st.topLbl });
+    drawRow(bot, botCy, { lbl: st.botLbl, ix: true });
+    const yTop = topCy + SLOT_H / 2, yBot = botCy - SLOT_H / 2;
+
+    if (st.mode === "twist") {
+      for (let i = 0; i < 4; i++) {
+        el("line", {
+          x1: cx(i), y1: yTop, x2: cx(i), y2: yBot,
+          class: "edge act", stroke: "var(--accent)", "stroke-width": 1.5,
+        }, svg);
+        txt(st.factor(i), {
+          x: cx(i) + 4, y: (yTop + yBot) / 2, "text-anchor": "start",
+          class: "twlbl", "font-family": "var(--mono)", "font-size": "11",
+          fill: "var(--accent)",
+        }, svg);
+      }
+    } else {
+      st.stage.pairs.forEach(([lo, hi], pi) => {
+        const w = st.stage.twiddles[pi];
+        for (const [a, b] of [[lo, lo], [lo, hi], [hi, lo], [hi, hi]]) {
+          el("line", {
+            x1: cx(a), y1: yTop, x2: cx(b), y2: yBot,
+            class: "edge act", stroke: "var(--accent)",
+            "stroke-width": 1.5, "stroke-opacity": 0.7,
+          }, svg);
+        }
+        txt("×" + w, {
+          x: (cx(hi) + cx(lo)) / 2, y: (yTop + yBot) / 2 - 6,
+          "text-anchor": "middle", class: "twlbl",
+          "font-family": "var(--mono)", "font-size": "11",
+          fill: "var(--accent)",
+        }, svg);
+      });
+    }
+    if (st.evalPts) {
+      for (let i = 0; i < 4; i++) {
+        txt(evalAnnot[i], {
+          x: cx(i), y: botCy + SLOT_H / 2 + 34, "text-anchor": "middle",
+          class: "ann", "font-family": "var(--mono)", "font-size": "10",
+          fill: "var(--accent)",
+        }, svg);
+      }
+    }
+  }
+
+  paint();
+}
+
+function opsLine() {
+  // The O(n log n) payoff the chapter states in prose (line 169).
+  return (
+    `One n=${n} NTT = log₂n = ${Math.log2(n)} butterfly stages × ` +
+    `n/2 = ${n / 2} butterflies = <b>${n * Math.log2(n)}</b> modular ` +
+    `mults, vs the direct definition's n² = <b>${n * n}</b>.`
+  );
+}
+
+function paint() {
+  const st = states[cur];
+  stageNum.textContent = String(cur);
+  let html = `<div>${st.note}</div>`;
+  if (st.mode === "bfly" || st.mode === "twist") {
+    html += `<div class="l2">${opsLine()}</div>`;
+  }
+  if (st.mode === "compare") {
+    const ok = states[cur].rows[0].vals.every(
+      (v, i) => v === states[cur].rows[1].vals[i]);
+    html += `<div class="l2 ${ok ? "ok" : ""}">` +
+      (ok
+        ? "The NTT path and the schoolbook negacyclic convolution " +
+          "agree exactly — the chapter's verified product."
+        : "mismatch") + `</div>`;
+  }
+  readout.innerHTML = html;
+  stepBtn.disabled = cur === states.length - 1;
+  backBtn.disabled = cur === 0;
+  resetBtn.disabled = cur === 0;
+  setAria();
+}
+
+function setAria() {
+  const st = states[cur];
+  let parts = [`Stage ${cur} of 11. ${st.title.replace(/[—→]/g, ", ")}.`];
+  if (st.mode === "intro" || st.mode === "compare") {
+    st.rows.forEach((r) =>
+      parts.push(`${r.lbl} equals ${r.vals.join(", ")}.`));
+  } else if (st.mode === "pointwise") {
+    parts.push(`f hat ${fhat.join(", ")}, g hat ${ghat.join(", ")}, ` +
+      `pointwise product h hat ${hhat.join(", ")}.`);
+  } else {
+    parts.push(`Input ${st.stage.inputValues.join(", ")}, ` +
+      `output ${st.stage.values.join(", ")}.`);
+    if (st.mode === "bfly") {
+      const tw = st.stage.twiddles.join(" and ");
+      parts.push(`Two butterflies with twiddle factors ${tw}.`);
+    }
+  }
+  if (st.mode === "compare") {
+    const ok = st.rows[0].vals.every((v, i) => v === st.rows[1].vals[i]);
+    parts.push(ok
+      ? "The NTT result matches the schoolbook product."
+      : "Mismatch.");
+  }
+  svg.setAttribute("aria-label", parts.join(" "));
+}
+
+stepBtn.addEventListener("click", () => {
+  if (cur < states.length - 1) { cur++; render(); }
+});
+backBtn.addEventListener("click", () => {
+  if (cur > 0) { cur--; render(); }
+});
+resetBtn.addEventListener("click", () => { cur = 0; render(); });
+
+render();
+</script>
+</body>
+</html>

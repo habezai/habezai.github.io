@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="ch17-fig1-desc" aria-labelledby="ch17-fig1-title" height="520" role="img" viewBox="0 0 680 520" width="680" xmlns="http://www.w3.org/2000/svg">
+<title id="ch17-fig1-title">SLH-DSA signature components.</title>
+<desc id="ch17-fig1-desc">
+A vertical flow diagram showing the SLH-DSA signing process.
+The message at the top flows through H_msg to produce a digest.
+The digest splits into idx_tree, idx_leaf, and FORS message md.
+FORS signs md producing SIG_FORS and PK_FORS.
+PK_FORS enters the hypertree where d layers of WOTS+ sign it upward.
+The signature components R, SIG_FORS, and SIG_HT are collected on the right.
+</desc>
+<defs>
+<style>
+.slh-bg { fill: #0c1220; }
+.slh-box { fill: #1e293b; stroke: #475569; stroke-width: 1.5; rx: 6; }
+.slh-fors { fill: #1a3a2a; stroke: #4ade80; stroke-width: 2; rx: 6; }
+.slh-ht { fill: #2a1a3a; stroke: #a78bfa; stroke-width: 2; rx: 6; }
+.slh-sig { fill: #3a2a1a; stroke: #f59e0b; stroke-width: 2; rx: 6; }
+.slh-text { fill: #e2e8f0; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+.slh-label { fill: #94a3b8; font-family: 'JetBrains Mono', monospace; font-size: 10px; }
+.slh-arrow { stroke: #64748b; stroke-width: 1.5; fill: none; marker-end: url(index.html); }
+.slh-adrs { fill: #0d4f4f; stroke: #2dd4bf; stroke-width: 1; rx: 3; }
+.slh-adrs-text { fill: #2dd4bf; font-family: 'JetBrains Mono', monospace; font-size: 9px; }
+    .prose { font-family: Inter, system-ui, sans-serif; }
+  </style>
+<marker id="slh-arrowhead" markerHeight="6" markerWidth="8" orient="auto" refX="8" refY="3">
+<path d="M0,0 L8,3 L0,6 Z" fill="#64748b"></path>
+</marker>
+</defs>
+<rect class="slh-bg" height="520" width="680"></rect>
+<rect class="slh-box" height="32" width="200" x="220" y="15"></rect>
+<text class="slh-text prose" text-anchor="middle" x="320" y="36">Message M</text>
+<line class="slh-arrow" x1="320" x2="320" y1="47" y2="65"></line>
+<rect class="slh-box" height="32" width="228" x="206" y="65"></rect>
+<text class="slh-text" text-anchor="middle" x="320" y="86">H_msg(R, PK.seed, PK.root, M)</text>
+<line class="slh-arrow" x1="320" x2="320" y1="97" y2="120"></line>
+<rect class="slh-box" height="28" width="90" x="140" y="120"></rect>
+<text class="slh-text" text-anchor="middle" x="185" y="139">idx_tree</text>
+<rect class="slh-box" height="28" width="90" x="245" y="120"></rect>
+<text class="slh-text" text-anchor="middle" x="290" y="139">idx_leaf</text>
+<rect class="slh-box" height="28" width="90" x="350" y="120"></rect>
+<text class="slh-text" text-anchor="middle" x="395" y="139">md</text>
+<line class="slh-arrow" x1="395" x2="320" y1="148" y2="175"></line>
+<rect class="slh-fors" height="50" width="200" x="220" y="175"></rect>
+<text class="slh-text prose" text-anchor="middle" x="320" y="196">FORS sign(md)</text>
+<text class="slh-label prose" text-anchor="middle" x="320" y="213">k trees, depth a</text>
+<rect class="slh-adrs" height="20" width="112" x="430" y="180"></rect>
+<text class="slh-adrs-text" text-anchor="middle" x="486" y="194">FORS_TREE / FORS_PRF</text>
+<rect class="slh-sig" height="32" width="120" x="545" y="175"></rect>
+<text class="slh-text" text-anchor="middle" x="605" y="196">SIG_FORS</text>
+<line class="slh-arrow" x1="320" x2="320" y1="225" y2="255"></line>
+<rect class="slh-box" height="28" width="150" x="245" y="240"></rect>
+<text class="slh-text" text-anchor="middle" x="320" y="259">PK_FORS</text>
+<line class="slh-arrow" x1="320" x2="320" y1="268" y2="295"></line>
+<rect class="slh-ht" height="50" width="280" x="180" y="295"></rect>
+<text class="slh-text prose" text-anchor="middle" x="320" y="316">HT layer 0: WOTS+ sign PK_FORS</text>
+<text class="slh-label prose" text-anchor="middle" x="320" y="333">XMSS tree at idx_tree, leaf idx_leaf</text>
+<rect class="slh-adrs" height="20" width="90" x="475" y="300"></rect>
+<text class="slh-adrs-text" text-anchor="middle" x="520" y="314">WOTS_HASH</text>
+<line class="slh-arrow" x1="320" x2="320" y1="345" y2="370"></line>
+<rect class="slh-ht" height="40" width="280" x="180" y="370"></rect>
+<text class="slh-text prose" text-anchor="middle" x="320" y="395">HT layers 1..d-1: sign roots upward</text>
+<rect class="slh-adrs" height="20" width="60" x="475" y="375"></rect>
+<text class="slh-adrs-text" text-anchor="middle" x="505" y="389">TREE</text>
+<rect class="slh-sig" height="32" width="120" x="545" y="320"></rect>
+<text class="slh-text" text-anchor="middle" x="605" y="341">SIG_HT</text>
+<line class="slh-arrow" x1="320" x2="320" y1="410" y2="440"></line>
+<rect class="slh-box" height="28" width="150" x="245" y="440"></rect>
+<text class="slh-text prose" text-anchor="middle" x="320" y="459">PK.root (verify)</text>
+<rect class="slh-sig" height="32" width="120" x="545" y="60"></rect>
+<text class="slh-text prose" text-anchor="middle" x="605" y="81">R (n bytes)</text>
+<line class="slh-arrow" x1="544" x2="421" y1="76" y2="80"></line>
+<text class="slh-label" text-anchor="middle" x="588" y="140">SIG = R || SIG_FORS || SIG_HT</text>
+</svg>

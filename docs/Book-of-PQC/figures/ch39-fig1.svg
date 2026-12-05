@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="fig39-1-desc" aria-labelledby="fig39-1-title" height="420" role="img" viewBox="0 0 720 420" width="720" xmlns="http://www.w3.org/2000/svg">
+<title id="fig39-1-title">BLS aggregation versus post-quantum non-aggregation at one million validators</title>
+<desc id="fig39-1-desc">Two columns side by side, each a vertical stack of labeled boxes joined by a downward arrow. The left column, titled BLS-BLS12-381 (aggregating), starts at N partial signatures of 96 bytes each (N times 96 equals 96,000,000 bytes at one million validators), passes through a solid green arrow labeled G2 group product, and reaches a 96-byte aggregate box followed by a 125,000-byte participation bitmap box, with an on-chain per-set total of 125,096 bytes. The right column, titled post-quantum candidates (non-aggregating), starts at the same N partial signatures, passes through a dashed red arrow labeled no group homomorphism, and reaches a dashed box listing ML-DSA-65 at 3.3 GB, SLH-DSA-128s at 7.86 GB and FN-DSA-512 at 666 MB, annotated N times sig_bytes per primitive, with an on-chain per-set total reading linear in N. The two columns are drawn at the same size: the contrast is carried by the box contents, the arrow style and the color, not by the shape of the pipeline.</desc>
+<rect fill="#0c1220" height="420" width="720" x="0" y="0"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="middle" x="180" y="28">BLS-BLS12-381 (aggregating)</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="middle" x="540" y="28">post-quantum candidates (non-aggregating)</text>
+<!-- Left column: BLS funnel -->
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="180" y="60">N partial signatures (96 bytes each)</text>
+<rect fill="#14532d" height="36" stroke="#2fb88a" stroke-width="1.5" width="200" x="80" y="74"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="180" y="96">N x 96 = 96000000 bytes</text>
+<line stroke="#2fb88a" stroke-width="1.2" x1="180" x2="180" y1="110" y2="140"></line>
+<polygon fill="#2fb88a" points="170,140 190,140 180,150"></polygon>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="180" y="170">G2 group product</text>
+<rect fill="#14532d" height="36" stroke="#2fb88a" stroke-width="1.5" width="160" x="100" y="184"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="180" y="206">96-byte aggregate</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="180" y="240">+ ceil(N / 8) bitmap</text>
+<rect fill="#14532d" height="36" stroke="#2fb88a" stroke-width="1.5" width="160" x="100" y="254"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="180" y="276">125000 bytes</text>
+<rect fill="#1f2937" height="40" stroke="#94a3b8" stroke-width="1.2" width="200" x="80" y="320"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="180" y="338">on-chain per-set total</text>
+<text fill="#2fb88a" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="180" y="354">125096 bytes</text>
+<!-- Right column: PQ fan-out -->
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="540" y="60">N partial signatures</text>
+<rect fill="#7f1d1d" height="36" stroke="#e05555" stroke-width="1.5" width="200" x="440" y="74"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="540" y="96">N independent signatures</text>
+<line stroke="#e05555" stroke-dasharray="4 3" stroke-width="1.2" x1="540" x2="540" y1="110" y2="140"></line>
+<polygon fill="#e05555" points="530,140 550,140 540,150"></polygon>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="540" y="170">no group homomorphism</text>
+<rect fill="#7f1d1d" height="106" stroke="#e05555" stroke-dasharray="4 3" stroke-width="1.5" width="200" x="440" y="184"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="540" y="206">ML-DSA-65: 3.3 GB</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="540" y="226">SLH-DSA-128s: 7.86 GB</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="540" y="246">FN-DSA-512: 666 MB</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="540" y="270">(N x sig_bytes per primitive)</text>
+<rect fill="#1f2937" height="40" stroke="#94a3b8" stroke-width="1.2" width="200" x="440" y="320"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="540" y="338">on-chain per-set total</text>
+<text fill="#e05555" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="540" y="354">linear in N</text>
+<!-- Legend -->
+<rect fill="#14532d" height="14" stroke="#2fb88a" stroke-width="1.2" width="14" x="40" y="385"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" x="60" y="397">aggregating: signature constant in N; bitmap linear in N</text>
+<rect fill="#7f1d1d" height="14" stroke="#e05555" stroke-dasharray="4 3" stroke-width="1.2" width="14" x="380" y="385"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" x="400" y="397">non-aggregating: per-set bytes scale linearly in N</text>
+</svg>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="fig36-1-desc" aria-labelledby="fig36-1-title" height="320" role="img" viewBox="0 0 720 320" width="720" xmlns="http://www.w3.org/2000/svg">
+<title id="fig36-1-title">Mosca's inequality for the Strand running example: X plus Y against Z</title>
+<desc id="fig36-1-desc">A horizontal-bar chart with five rows (transaction, consensus, wallet, on-chain verifier, governance) on a years-from-2026 axis drawn at a single scale of 8.67 pixels per year and ticked at 2026, 2035, 2040 and 2076. Each bar runs from year zero to that surface's X plus Y and is annotated with the value: 55, 3, 14, 5 and 7 years respectively. Two dashed vertical lines mark the planning scenarios, one at year 9 carrying both 2035 dates (NCSC and NSM-10) and one at year 14 (mid-2040). The transaction bar ends well past year 14 and is red. The wallet bar ends exactly on the year-14 line, so X plus Y equals Z there and the strict inequality is not breached, though it breaches by five years at year 9; it is amber. The consensus, on-chain verifier and governance bars all end before year 9 and are green.</desc>
+<rect fill="#0c1220" height="320" width="720" x="0" y="0"></rect>
+<!-- Axis: x=160 maps to year 0 (2026); x=680 maps to year 60. Scale = 8.667 px/year. -->
+<line stroke="#888" stroke-width="1.5" x1="160" x2="680" y1="280" y2="280"></line>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="160" y="300">2026</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="238" y="300">2035 (Z=9)</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="281" y="313">2040 (Z=14)</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="593" y="300">2076 (+50y)</text>
+<!-- Z markers -->
+<line stroke="#d4940a" stroke-dasharray="4 3" stroke-width="1.5" x1="238" x2="238" y1="40" y2="280"></line>
+<line stroke="#cbd5e1" stroke-dasharray="2 4" stroke-width="1" x1="281" x2="281" y1="40" y2="280"></line>
+<!-- Surface row labels -->
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="end" x="150" y="65">transaction</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="end" x="150" y="105">consensus</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="end" x="150" y="145">wallet</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="end" x="150" y="185">on-chain verifier</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="end" x="150" y="225">governance</text>
+<!-- Bars: scale = 8.667 px/year. Widths: 55y=477, 3y=26, 14y=121, 5y=43, 7y=61. -->
+<rect fill="#7f1d1d" height="20" stroke="#e05555" stroke-width="1.5" width="477" x="160" y="55"></rect>
+<rect fill="#14532d" height="20" stroke="#2fb88a" stroke-width="1.5" width="26" x="160" y="95"></rect>
+<rect fill="#92400e" height="20" stroke="#d4940a" stroke-width="1.5" width="121" x="160" y="135"></rect>
+<rect fill="#14532d" height="20" stroke="#2fb88a" stroke-width="1.5" width="43" x="160" y="175"></rect>
+<rect fill="#14532d" height="20" stroke="#2fb88a" stroke-width="1.5" width="61" x="160" y="215"></rect>
+<!-- X+Y annotations on bars (placed near the end of each bar) -->
+<text fill="#e05555" font-family="Inter, sans-serif" font-size="11" x="643" y="69">X+Y = 55</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" x="192" y="109">X+Y = 3</text>
+<text fill="#d4940a" font-family="Inter, sans-serif" font-size="11" x="287" y="149">X+Y = 14</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" x="209" y="189">X+Y = 5</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" x="227" y="229">X+Y = 7</text>
+</svg>

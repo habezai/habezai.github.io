@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="ch17-fig2-desc" aria-labelledby="ch17-fig2-title" height="300" role="img" viewBox="0 0 720 300" width="720" xmlns="http://www.w3.org/2000/svg">
+<title id="ch17-fig2-title">ADRS field layout.</title>
+<desc id="ch17-fig2-desc">
+A horizontal bar showing the 32-byte ADRS structure.
+Bytes 0 to 3 are the layer address.
+Bytes 4 to 15 are the tree address (12 bytes).
+Bytes 16 to 19 are the type field.
+Bytes 20 to 31 change interpretation based on type.
+Three rows below show the type-dependent fields for WOTS_HASH, TREE, and FORS_TREE.
+</desc>
+<defs>
+<style>
+.adrs-bg { fill: #0c1220; }
+.adrs-cell { stroke: #475569; stroke-width: 1.5; rx: 2; }
+.adrs-layer { fill: #1a3a2a; }
+.adrs-tree { fill: #2a1a3a; }
+.adrs-type { fill: #3a2a1a; }
+.adrs-ctx { fill: #1e293b; }
+.adrs-text { fill: #e2e8f0; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+.adrs-off { fill: #75849a; font-family: 'JetBrains Mono', monospace; font-size: 9px; }
+.adrs-hdr { fill: #94a3b8; font-family: 'JetBrains Mono', monospace; font-size: 10px; }
+</style>
+</defs>
+<rect class="adrs-bg" height="300" width="720"></rect>
+<text class="adrs-hdr" text-anchor="middle" x="360" y="20">ADRS (32 bytes, big-endian)</text>
+<rect class="adrs-cell adrs-layer" height="40" width="80" x="20" y="35"></rect>
+<text class="adrs-text" text-anchor="middle" x="60" y="58">layer</text>
+<text class="adrs-off" text-anchor="middle" x="60" y="90">0-3</text>
+<rect class="adrs-cell adrs-tree" height="40" width="240" x="105" y="35"></rect>
+<text class="adrs-text" text-anchor="middle" x="225" y="58">tree address (12 bytes)</text>
+<text class="adrs-off" text-anchor="middle" x="225" y="90">4-15</text>
+<rect class="adrs-cell adrs-type" height="40" width="80" x="350" y="35"></rect>
+<text class="adrs-text" text-anchor="middle" x="390" y="58">type</text>
+<text class="adrs-off" text-anchor="middle" x="390" y="90">16-19</text>
+<rect class="adrs-cell adrs-ctx" height="40" width="265" x="435" y="35"></rect>
+<text class="adrs-text" text-anchor="middle" x="567" y="58">context-dependent (12 bytes)</text>
+<text class="adrs-off" text-anchor="middle" x="567" y="90">20-31</text>
+<text class="adrs-hdr" x="20" y="125">Type-dependent fields (bytes 20-31):</text>
+<text class="adrs-off" x="20" y="152">WOTS_HASH (0):</text>
+<rect class="adrs-cell adrs-ctx" height="28" width="120" x="150" y="138"></rect>
+<text class="adrs-text" text-anchor="middle" x="210" y="157">keypair</text>
+<text class="adrs-off" text-anchor="middle" x="210" y="177">20-23</text>
+<rect class="adrs-cell adrs-ctx" height="28" width="120" x="280" y="138"></rect>
+<text class="adrs-text" text-anchor="middle" x="340" y="157">chain</text>
+<text class="adrs-off" text-anchor="middle" x="340" y="177">24-27</text>
+<rect class="adrs-cell adrs-ctx" height="28" width="120" x="410" y="138"></rect>
+<text class="adrs-text" text-anchor="middle" x="470" y="157">hash addr</text>
+<text class="adrs-off" text-anchor="middle" x="470" y="177">28-31</text>
+<text class="adrs-off" x="20" y="207">TREE (2):</text>
+<rect class="adrs-cell adrs-ctx" height="28" width="120" x="150" y="193"></rect>
+<text class="adrs-text" text-anchor="middle" x="210" y="212">padding (0)</text>
+<text class="adrs-off" text-anchor="middle" x="210" y="232">20-23</text>
+<rect class="adrs-cell adrs-ctx" height="28" width="120" x="280" y="193"></rect>
+<text class="adrs-text" text-anchor="middle" x="340" y="212">tree height</text>
+<text class="adrs-off" text-anchor="middle" x="340" y="232">24-27</text>
+<rect class="adrs-cell adrs-ctx" height="28" width="120" x="410" y="193"></rect>
+<text class="adrs-text" text-anchor="middle" x="470" y="212">tree index</text>
+<text class="adrs-off" text-anchor="middle" x="470" y="232">28-31</text>
+<text class="adrs-off" x="20" y="262">FORS_TREE (3):</text>
+<rect class="adrs-cell adrs-ctx" height="28" width="120" x="150" y="248"></rect>
+<text class="adrs-text" text-anchor="middle" x="210" y="267">keypair</text>
+<text class="adrs-off" text-anchor="middle" x="210" y="287">20-23</text>
+<rect class="adrs-cell adrs-ctx" height="28" width="120" x="280" y="248"></rect>
+<text class="adrs-text" text-anchor="middle" x="340" y="267">tree height</text>
+<text class="adrs-off" text-anchor="middle" x="340" y="287">24-27</text>
+<rect class="adrs-cell adrs-ctx" height="28" width="120" x="410" y="248"></rect>
+<text class="adrs-text" text-anchor="middle" x="470" y="267">tree index</text>
+<text class="adrs-off" text-anchor="middle" x="470" y="287">28-31</text>
+</svg>

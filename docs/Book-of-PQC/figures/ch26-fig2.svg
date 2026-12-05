@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="ch26-fig2-desc" aria-labelledby="ch26-fig2-title" height="360" role="img" viewBox="0 0 720 360" width="720" xmlns="http://www.w3.org/2000/svg">
+<title id="ch26-fig2-title">Six architectural areas by Ch 25 touchpoint.</title>
+<desc id="ch26-fig2-desc">A six-by-four matrix. Rows are the six architectural areas introduced earlier in the chapter. Columns are the four application-layer Ch 25 touchpoints. Six dark-blue cells mark the areas that most shape the agility posture of each touchpoint: observability and protocol adaptability for tls_endpoint_api, operational tooling for jwt_signing, governance and lifecycle management for password_hashing, and modular architecture for webhook_hmac. Seventeen slate cells mark an area that is present but not dominant. One cell is left empty at the background color: protocol adaptability against password_hashing, which negotiates no protocol.</desc>
+<rect fill="#0c1220" height="360" width="720" x="0" y="0"></rect>
+<text fill="#e2e8f0" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" text-anchor="middle" x="260" y="24">tls_endpoint_api</text>
+<text fill="#e2e8f0" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" text-anchor="middle" x="380" y="24">jwt_signing</text>
+<text fill="#e2e8f0" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" text-anchor="middle" x="500" y="24">password_hashing</text>
+<text fill="#e2e8f0" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" text-anchor="middle" x="620" y="24">webhook_hmac</text>
+<g fill="#e2e8f0" font-family="sans-serif" font-size="12" text-anchor="end">
+<text font-family="Inter, system-ui, sans-serif" x="190" y="62">observability</text>
+<text font-family="Inter, system-ui, sans-serif" x="190" y="112">governance</text>
+<text font-family="Inter, system-ui, sans-serif" x="190" y="162">modular architecture</text>
+<text font-family="Inter, system-ui, sans-serif" x="190" y="212">protocol adaptability</text>
+<text font-family="Inter, system-ui, sans-serif" x="190" y="262">operational tooling</text>
+<text font-family="Inter, system-ui, sans-serif" x="190" y="312">lifecycle management</text>
+</g>
+<g stroke="#475569" stroke-width="1">
+<rect fill="#1e3a8a" height="40" width="120" x="200" y="40"></rect>
+<rect fill="#1e293b" height="40" width="120" x="320" y="40"></rect>
+<rect fill="#1e293b" height="40" width="120" x="440" y="40"></rect>
+<rect fill="#1e293b" height="40" width="120" x="560" y="40"></rect>
+<rect fill="#1e293b" height="40" width="120" x="200" y="90"></rect>
+<rect fill="#1e293b" height="40" width="120" x="320" y="90"></rect>
+<rect fill="#1e3a8a" height="40" width="120" x="440" y="90"></rect>
+<rect fill="#1e293b" height="40" width="120" x="560" y="90"></rect>
+<rect fill="#1e293b" height="40" width="120" x="200" y="140"></rect>
+<rect fill="#1e293b" height="40" width="120" x="320" y="140"></rect>
+<rect fill="#1e293b" height="40" width="120" x="440" y="140"></rect>
+<rect fill="#1e3a8a" height="40" width="120" x="560" y="140"></rect>
+<rect fill="#1e3a8a" height="40" width="120" x="200" y="190"></rect>
+<rect fill="#1e293b" height="40" width="120" x="320" y="190"></rect>
+<rect fill="#0c1220" height="40" width="120" x="440" y="190"></rect>
+<rect fill="#1e293b" height="40" width="120" x="560" y="190"></rect>
+<rect fill="#1e293b" height="40" width="120" x="200" y="240"></rect>
+<rect fill="#1e3a8a" height="40" width="120" x="320" y="240"></rect>
+<rect fill="#1e293b" height="40" width="120" x="440" y="240"></rect>
+<rect fill="#1e293b" height="40" width="120" x="560" y="240"></rect>
+<rect fill="#1e293b" height="40" width="120" x="200" y="290"></rect>
+<rect fill="#1e293b" height="40" width="120" x="320" y="290"></rect>
+<rect fill="#1e3a8a" height="40" width="120" x="440" y="290"></rect>
+<rect fill="#1e293b" height="40" width="120" x="560" y="290"></rect>
+</g>
+<g fill="#cbd5e1" font-family="sans-serif" font-size="11">
+<text font-family="Inter, system-ui, sans-serif" text-anchor="middle" x="420" y="350">dark blue = area dominates the touchpoint; slate = area is present but not dominant; empty = rarely an issue</text>
+</g>
+</svg>

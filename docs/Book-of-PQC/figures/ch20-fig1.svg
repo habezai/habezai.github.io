@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="ch20-trapdoor-desc" aria-labelledby="ch20-trapdoor-title" height="400" role="img" viewBox="0 0 680 400" width="680" xmlns="http://www.w3.org/2000/svg">
+<title id="ch20-trapdoor-title">Two paths from the same original-McEliece ciphertext at mceliece348864 parameters, with and without the private key.</title>
+<desc id="ch20-trapdoor-desc">
+A single ciphertext, hiding a weight-64 error, branches into two paths.
+The upper path belongs to a receiver holding the Goppa polynomial, the support, and the disguise matrices S and P.
+It runs Patterson's five steps in sequence: the syndrome polynomial S of x, the key transform T equals S inverse plus x, the square root tau of T modulo g, the error locator sigma from a partial greatest common divisor, and finally root-finding, which flips the error bits.
+Its cost is polynomial, about n times t, or 2 to the 17.8 field operations at this parameter set, dominated by the last step.
+The lower path belongs to an attacker holding only the public matrix G-pub.
+Without the Goppa polynomial, the attacker cannot perform Patterson's first step directly. This path shows generic information-set decoding: guess an information set, invert, test, repeat.
+Its cost is 2 to the 140.8 operations, and only under the free-memory model; charging for memory access raises it to 2 to the 158.6.
+The two paths differ in one input, the Goppa polynomial and its support, and against generic decoding that one input is worth more than 110 bits of work.
+</desc>
+<defs>
+<style>
+.c20-bg { fill: #0c1220; }
+.c20-key { fill: none; stroke: #2fb88a; stroke-width: 1.5; }
+.c20-keyfill { fill: #12261f; stroke: #2fb88a; stroke-width: 1.5; }
+.c20-atk { fill: #241a08; stroke: #f59e0b; stroke-width: 1.5; stroke-dasharray: 6 4; }
+.c20-start { fill: #131d2e; stroke: #8a9ab0; stroke-width: 1.5; }
+.c20-flow { stroke: #475569; stroke-width: 1.5; fill: none; }
+.c20-lbl { fill: #e8edf4; font-family: Inter, system-ui, sans-serif; font-size: 12px; }
+.c20-sub { fill: #8a9ab0; font-family: Inter, system-ui, sans-serif; font-size: 9px; }
+.c20-hdrk { fill: #2fb88a; font-family: Inter, system-ui, sans-serif; font-size: 11px; }
+.c20-hdra { fill: #f59e0b; font-family: Inter, system-ui, sans-serif; font-size: 11px; }
+.c20-cost { fill: #e8edf4; font-family: Inter, system-ui, sans-serif; font-size: 11px; }
+</style>
+</defs>
+<rect class="c20-bg" height="400" width="680" x="0" y="0"></rect>
+<rect class="c20-start" height="52" rx="4" width="122" x="16" y="176"></rect>
+<text class="c20-lbl" text-anchor="middle" x="77" y="199">ciphertext</text>
+<text class="c20-sub" text-anchor="middle" x="77" y="215">hides a weight-64 e</text>
+<path class="c20-flow" d="M138 194 L164 194 L164 112 L190 112"></path>
+<path class="c20-flow" d="M138 210 L164 210 L164 262 L190 262"></path>
+<text class="c20-hdrk" x="190" y="70">receiver: holds g(x), the support, S and P</text>
+<rect class="c20-keyfill" height="52" rx="4" width="82" x="190" y="86"></rect>
+<text class="c20-lbl" text-anchor="middle" x="231" y="108">S(x)</text>
+<text class="c20-sub" text-anchor="middle" x="231" y="124">syndrome</text>
+<path class="c20-flow" d="M272 112 L286 112"></path>
+<rect class="c20-keyfill" height="52" rx="4" width="82" x="286" y="86"></rect>
+<text class="c20-lbl" text-anchor="middle" x="327" y="108">T(x)</text>
+<text class="c20-sub" text-anchor="middle" x="327" y="124">S(x) inv + x</text>
+<path class="c20-flow" d="M368 112 L382 112"></path>
+<rect class="c20-keyfill" height="52" rx="4" width="82" x="382" y="86"></rect>
+<text class="c20-lbl" text-anchor="middle" x="423" y="108">tau(x)</text>
+<text class="c20-sub" text-anchor="middle" x="423" y="124">sqrt T mod g</text>
+<path class="c20-flow" d="M464 112 L478 112"></path>
+<rect class="c20-keyfill" height="52" rx="4" width="82" x="478" y="86"></rect>
+<text class="c20-lbl" text-anchor="middle" x="519" y="108">sigma(x)</text>
+<text class="c20-sub" text-anchor="middle" x="519" y="124">partial GCD</text>
+<path class="c20-flow" d="M560 112 L574 112"></path>
+<rect class="c20-keyfill" height="52" rx="4" width="82" x="574" y="86"></rect>
+<text class="c20-lbl" text-anchor="middle" x="615" y="108">roots</text>
+<text class="c20-sub" text-anchor="middle" x="615" y="124">flip the bits</text>
+<text class="c20-cost" x="190" y="158">polynomial: about n*t = 2^17.8 field operations</text>
+<text class="c20-hdra" x="190" y="220">attacker: holds only G_pub</text>
+<rect class="c20-atk" height="52" rx="4" width="274" x="190" y="236"></rect>
+<text class="c20-lbl" text-anchor="middle" x="327" y="258">no g(x), so no S(x)</text>
+<text class="c20-sub" text-anchor="middle" x="327" y="274">Patterson has nothing to start from</text>
+<path class="c20-flow" d="M464 262 L478 262"></path>
+<rect class="c20-atk" height="52" rx="4" width="178" x="478" y="236"></rect>
+<text class="c20-lbl" text-anchor="middle" x="567" y="258">information-set</text>
+<text class="c20-sub" text-anchor="middle" x="567" y="274">guess, invert, test, repeat</text>
+<path class="c20-flow" d="M534 288 C534 306 600 306 600 288" stroke-dasharray="6 4"></path>
+<text class="c20-sub" text-anchor="middle" x="567" y="322">repeat</text>
+<text class="c20-cost" x="190" y="308">exponential: 2^140.8 free-memory, 2^158.6 with memory priced</text>
+<text class="c20-sub" x="190" y="352">The two paths take the same ciphertext and differ in one input: g(x) and its support.</text>
+<text class="c20-sub" x="190" y="368">That one input is the whole trapdoor, worth over 110 bits of work against generic decoding.</text>
+</svg>

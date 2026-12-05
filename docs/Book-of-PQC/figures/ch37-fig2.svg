@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="fig37-2-desc" aria-labelledby="fig37-2-title" height="420" role="img" viewBox="0 0 720 420" width="720" xmlns="http://www.w3.org/2000/svg">
+<title id="fig37-2-title">P2TR, P2MR, and future PQ-signature output shape comparison</title>
+<desc id="fig37-2-desc">Three columns side by side. Left column titled Legacy P2TR shows the output script line and the witness line: ScriptPubKey is OP_1 followed by 32-byte tweaked public key (34 bytes total), witness is one 64-byte Schnorr signature. Middle column titled BIP-360 P2MR shows: ScriptPubKey is OP_2 followed by 32-byte script-tree Merkle root (34 bytes total), witness is the script-tree reveal (size depends on the chosen script; no key-path public key exposed at rest). Right column titled Future PQ-signature soft fork shows: ScriptPubKey is a SegWit-version opcode plus 32-byte hash of the post-quantum public key (34 bytes total), witness is one 1952-byte ML-DSA-65 public key plus one 3309-byte ML-DSA-65 signature. The right column's witness is drawn as two stacked boxes, one per item revealed on spend, where the other two columns carry a single box. Box height and fill mark row position rather than byte count or primitive family, so the byte magnitudes are the labels and Figure 37.1, not the geometry here. Dashed arrows run left to right between the columns, labelled BIP-360 and future BIP.</desc>
+<rect fill="#0c1220" height="420" width="720" x="0" y="0"></rect>
+<!-- Column titles -->
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="125" y="32">Legacy P2TR</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="360" y="32">BIP-360 P2MR</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="595" y="32">Future PQ-sig soft fork</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="125" y="48">(deployed)</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="360" y="48">(Draft v0.12.1)</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="595" y="48">(not in BIP-360)</text>
+<!-- Row labels -->
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" x="22" y="70">ScriptPubKey</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" x="22" y="182">Witness</text>
+<!-- Left column: P2TR ScriptPubKey -->
+<rect fill="#1e3a8a" height="44" stroke="#60a5fa" stroke-width="1.5" width="140" x="55" y="78"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="125" y="96">OP_1 + 32-byte</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="125" y="108">tweaked pk</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" x="125" y="120">34 bytes</text>
+<!-- Left column: P2TR witness -->
+<rect fill="#14532d" height="44" stroke="#2fb88a" stroke-width="1.5" width="140" x="55" y="190"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="125" y="208">BIP-340 Schnorr</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="125" y="220">signature</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" x="125" y="232">64 bytes</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="125" y="270">Witness total:</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="125" y="284">64 bytes</text>
+<!-- Middle column: P2MR ScriptPubKey -->
+<rect fill="#1e3a8a" height="44" stroke="#60a5fa" stroke-width="1.5" width="140" x="290" y="78"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="360" y="96">OP_2 + 32-byte</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="360" y="108">script-tree root</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" x="360" y="120">34 bytes</text>
+<!-- Middle column: P2MR witness (script reveal) -->
+<rect fill="#14532d" height="44" stroke="#2fb88a" stroke-width="1.5" width="140" x="290" y="190"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="360" y="208">Script-tree reveal</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="360" y="220">(no exposed key path)</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" x="360" y="232">script-dependent</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="360" y="270">Long-exposure</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="360" y="284">mitigation only</text>
+<!-- Right column: Future PQ-sig ScriptPubKey -->
+<rect fill="#1e3a8a" height="44" stroke="#60a5fa" stroke-width="1.5" width="140" x="525" y="78"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="595" y="96">SegWit op +</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="595" y="108">32-byte hash(pk)</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" x="595" y="120">34 bytes</text>
+<!-- Right column: Future PQ-sig witness (pk + sig) -->
+<rect fill="#92400e" height="56" stroke="#d4940a" stroke-width="1.5" width="140" x="525" y="170"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="595" y="190">ML-DSA-65 pk</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" x="595" y="204">1952 bytes</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" x="595" y="218">(revealed at spend)</text>
+<rect fill="#7f1d1d" height="56" stroke="#e05555" stroke-width="1.5" width="140" x="525" y="234"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="595" y="254">ML-DSA-65 signature</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" x="595" y="268">3309 bytes</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="595" y="320">Witness total:</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="595" y="334">5261 bytes</text>
+<!-- Connectors -->
+<line stroke="#475569" stroke-dasharray="4 3" stroke-width="1.5" x1="195" x2="290" y1="100" y2="100"></line>
+<polygon fill="#475569" points="290,100 282,96 282,104"></polygon>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="242" y="93">BIP-360</text>
+<line stroke="#475569" stroke-dasharray="4 3" stroke-width="1.5" x1="430" x2="525" y1="100" y2="100"></line>
+<polygon fill="#475569" points="525,100 517,96 517,104"></polygon>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="477" y="93">future BIP</text>
+<!-- Layered-soft-fork annotation -->
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" font-style="italic" text-anchor="middle" x="360" y="385">P2MR mitigates long-exposure key-path risk; a separate future soft fork is needed for ML-DSA spends.</text>
+</svg>

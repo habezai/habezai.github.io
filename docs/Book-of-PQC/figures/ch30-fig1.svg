@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="ch30-fig1-desc" aria-labelledby="ch30-fig1-title" height="380" role="img" viewBox="0 0 810 380" width="810" xmlns="http://www.w3.org/2000/svg">
+<title id="ch30-fig1-title">Program phases on the NCSC 2025 / CNSA 2.0 anchors.</title>
+<desc id="ch30-fig1-desc">A timeline diagram with year ticks from 2025 to 2036 along the bottom. Four horizontal phase bars stack vertically: Discovery, First-wave, Broad rollout, End-of-migration, each spanning its window. Vertical dashed guidelines mark 2028, 2030, 2031, 2033, and 2035, each labeled with its source: NCSC at 2028, 2031 and 2035, and the CNSA 2.0 advisory at 2030 and 2033. A diamond on the axis at 2031, labeled CNSSP 15 mandatory use, marks the separate CNSSP 15 date of 31 December 2031. Three sample touchpoint rows (tls_endpoint_api, jwt_signing, password_hashing) mark entry and exit markers against the phase bars.</desc>
+<rect fill="#0f172a" height="380" width="810" x="0" y="0"></rect>
+<line stroke="#64748b" stroke-width="1.5" x1="130" x2="770" y1="320" y2="320"></line>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="14" text-anchor="middle" x="450" y="355">calendar year</text>
+<g fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">
+<text x="130" y="340">2025</text>
+<text x="188" y="340">2026</text>
+<text x="246" y="340">2027</text>
+<text x="304" y="340">2028</text>
+<text x="362" y="340">2029</text>
+<text x="420" y="340">2030</text>
+<text x="478" y="340">2031</text>
+<text x="536" y="340">2032</text>
+<text x="594" y="340">2033</text>
+<text x="652" y="340">2034</text>
+<text x="710" y="340">2035</text>
+<text x="768" y="340">2036</text>
+</g>
+<line stroke="#f59e0b" stroke-dasharray="5 4" stroke-width="1" x1="304" x2="304" y1="50" y2="320"></line>
+<line stroke="#a78bfa" stroke-dasharray="5 4" stroke-width="1" x1="420" x2="420" y1="50" y2="320"></line>
+<line stroke="#f59e0b" stroke-dasharray="5 4" stroke-width="1" x1="478" x2="478" y1="50" y2="320"></line>
+<line stroke="#a78bfa" stroke-dasharray="5 4" stroke-width="1" x1="594" x2="594" y1="50" y2="320"></line>
+<line stroke="#f59e0b" stroke-dasharray="5 4" stroke-width="1" x1="710" x2="710" y1="50" y2="320"></line>
+<text fill="#f59e0b" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="304" y="45">NCSC 2028</text>
+<text fill="#a78bfa" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="420" y="45">CNSA 2030</text>
+<text fill="#f59e0b" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="478" y="45">NCSC 2031</text>
+<text fill="#a78bfa" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="594" y="45">CNSA 2033</text>
+<text fill="#f59e0b" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="710" y="45">NCSC 2035</text>
+<rect fill="#1e40af" height="28" opacity="0.75" rx="4" stroke="#60a5fa" stroke-width="1.5" width="174" x="130" y="60"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="217" y="79">Discovery</text>
+<rect fill="#78350f" height="28" opacity="0.75" rx="4" stroke="#f59e0b" stroke-width="1.5" width="174" x="304" y="100"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="391" y="119">First-wave</text>
+<rect fill="#065f46" height="28" opacity="0.75" rx="4" stroke="#34d399" stroke-width="1.5" width="232" x="478" y="140"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="594" y="159">Broad rollout</text>
+<rect fill="#3730a3" height="28" opacity="0.75" rx="4" stroke="#a78bfa" stroke-width="1.5" width="60" x="710" y="180"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="740" y="199">End</text>
+<text fill="#fde68a" font-family="Inter, sans-serif" font-size="11" text-anchor="end" x="120" y="240">tls_endpoint_api</text>
+<circle cx="130" cy="240" fill="#fde68a" r="5" stroke="#0f172a" stroke-width="1.5"></circle>
+<circle cx="430" cy="240" fill="#4ade80" r="5" stroke="#0f172a" stroke-width="1.5"></circle>
+<line stroke="#fde68a" stroke-dasharray="3 3" stroke-width="1" x1="130" x2="430" y1="240" y2="240"></line>
+<text fill="#fde68a" font-family="Inter, sans-serif" font-size="11" text-anchor="end" x="120" y="265">jwt_signing</text>
+<circle cx="130" cy="265" fill="#fde68a" r="5" stroke="#0f172a" stroke-width="1.5"></circle>
+<circle cx="460" cy="265" fill="#4ade80" r="5" stroke="#0f172a" stroke-width="1.5"></circle>
+<line stroke="#fde68a" stroke-dasharray="3 3" stroke-width="1" x1="130" x2="460" y1="265" y2="265"></line>
+<text fill="#bae6fd" font-family="Inter, sans-serif" font-size="11" text-anchor="end" x="120" y="290">password_hashing</text>
+<circle cx="130" cy="290" fill="#bae6fd" r="5" stroke="#0f172a" stroke-width="1.5"></circle>
+<circle cx="650" cy="290" fill="#4ade80" r="5" stroke="#0f172a" stroke-width="1.5"></circle>
+<line stroke="#bae6fd" stroke-dasharray="3 3" stroke-width="1" x1="130" x2="650" y1="290" y2="290"></line>
+<polygon fill="#a78bfa" points="478,314 484,320 478,326 472,320" stroke="#0f172a" stroke-width="1"></polygon>
+<text fill="#a78bfa" font-family="Inter, sans-serif" font-size="10" text-anchor="start" x="490" y="303">CNSSP 15</text>
+<text fill="#a78bfa" font-family="Inter, sans-serif" font-size="10" text-anchor="start" x="490" y="314">mandatory use</text>
+</svg>

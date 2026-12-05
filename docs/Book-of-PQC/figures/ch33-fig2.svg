@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="fig33-2-desc" aria-labelledby="fig33-2-title" height="260" role="img" viewBox="0 0 680 260" width="680" xmlns="http://www.w3.org/2000/svg">
+<title id="fig33-2-title">Measure-and-reprogram reduction path</title>
+<desc id="fig33-2-desc">Reduction flow diagram. Top: a quantum adversary issues q queries to the QROM, receiving superposition responses. Middle: the reduction picks one of the q+1 queries (the final output counted) together with a branch, each actual query with probability 2/(2q+1) and the output with 1/(2q+1), measures the input register to yield a classical x*, and reprograms the oracle at x* to a fresh Theta; the internal hybrid contributes the (2q+1)^2 factor. Bottom: the reduction outputs x* and the adversary's own output z in a single run, with total theorem loss (2q+1)^2.</desc>
+<rect fill="#0c1220" height="260" stroke="#475569" stroke-width="1" width="680" x="0" y="0"></rect>
+<rect fill="#1e293b" height="50" stroke="#475569" stroke-width="1" width="140" x="20" y="30"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="90" y="55">Quantum adversary</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="90" y="70">issues q queries</text>
+<rect fill="#1e293b" height="50" stroke="#475569" stroke-width="1" width="140" x="190" y="30"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="260" y="55">QROM</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="260" y="70">superposition responses</text>
+<line marker-end="url(#arrow33b)" stroke="#475569" stroke-width="1" x1="160" x2="190" y1="55" y2="55"></line>
+<rect fill="#78350f" height="50" stroke="#475569" stroke-width="1" width="310" x="20" y="110"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="175" y="135">Pick a query and a branch: 2q+1 choices</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="175" y="150">measure input register; yields x*</text>
+<line marker-end="url(#arrow33b)" stroke="#475569" stroke-width="1" x1="175" x2="175" y1="80" y2="110"></line>
+<rect fill="#78350f" height="50" stroke="#475569" stroke-width="1" width="300" x="360" y="110"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="510" y="135">Reprogram H at x* to fresh Theta; continue A</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="510" y="150">internal hybrid, (2q+1)^2 factor</text>
+<line marker-end="url(#arrow33b)" stroke="#475569" stroke-width="1" x1="330" x2="360" y1="135" y2="135"></line>
+<rect fill="#14532d" height="50" stroke="#475569" stroke-width="1" width="310" x="190" y="190"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="345" y="215">x* and A's own output z, in a single run</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="345" y="230">total lemma loss (2q + 1)^2</text>
+<line marker-end="url(#arrow33b)" stroke="#475569" stroke-width="1" x1="345" x2="345" y1="160" y2="190"></line>
+<defs>
+<marker id="arrow33b" markerHeight="6" markerWidth="6" orient="auto" refX="8" refY="5" viewBox="0 0 10 10">
+<path d="M0,0 L10,5 L0,10 z" fill="#e2e8f0"></path>
+</marker>
+</defs>
+</svg>

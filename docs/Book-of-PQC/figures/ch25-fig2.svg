@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="ch25-fig2-desc" aria-labelledby="ch25-fig2-title" height="260" role="img" viewBox="0 0 840 260" width="840" xmlns="http://www.w3.org/2000/svg">
+<title id="ch25-fig2-title">The source-to-roadmap pipeline.</title>
+<desc id="ch25-fig2-desc">A horizontal flow diagram. Box one, source code and configuration. Arrow to box two, CBOM JSON. Arrow to box three, risk-and-priority score. Arrow to box four, migration roadmap. Arrow to box five, progress tracking. A dashed feedback arrow runs from progress tracking back to the source-code box, representing the cycle that regenerates the CBOM after each migration step.</desc>
+<rect fill="#0f172a" height="260" width="840" x="0" y="0"></rect>
+<rect fill="#1e293b" height="80" rx="6" stroke="#60a5fa" stroke-width="1.5" width="140" x="20" y="90"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="90" y="120">source code</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="90" y="138">+ deploy config</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="90" y="155">+ HSM catalogue</text>
+<rect fill="#1e293b" height="80" rx="6" stroke="#a78bfa" stroke-width="1.5" width="140" x="190" y="90"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="260" y="120">CBOM JSON</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="260" y="138">CycloneDX 1.6</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="260" y="155">cryptographic-asset</text>
+<rect fill="#1e293b" height="80" rx="6" stroke="#f59e0b" stroke-width="1.5" width="140" x="360" y="90"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="430" y="120">risk score</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="430" y="138">quantum-status</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="430" y="155">+ exposure</text>
+<rect fill="#1e293b" height="80" rx="6" stroke="#4ade80" stroke-width="1.5" width="140" x="530" y="90"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="600" y="120">roadmap</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="600" y="138">priority-ordered</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="600" y="155">per-entry plan</text>
+<rect fill="#1e293b" height="80" rx="6" stroke="#fde68a" stroke-width="1.5" width="120" x="700" y="90"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="760" y="120">tracking</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="760" y="138">before / after</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="760" y="155">CBOM diff</text>
+<line stroke="#cbd5e1" stroke-width="1.5" x1="160" x2="190" y1="130" y2="130"></line>
+<polygon fill="#cbd5e1" points="190,130 184,127 184,133"></polygon>
+<line stroke="#cbd5e1" stroke-width="1.5" x1="330" x2="360" y1="130" y2="130"></line>
+<polygon fill="#cbd5e1" points="360,130 354,127 354,133"></polygon>
+<line stroke="#cbd5e1" stroke-width="1.5" x1="500" x2="530" y1="130" y2="130"></line>
+<polygon fill="#cbd5e1" points="530,130 524,127 524,133"></polygon>
+<line stroke="#cbd5e1" stroke-width="1.5" x1="670" x2="700" y1="130" y2="130"></line>
+<polygon fill="#cbd5e1" points="700,130 694,127 694,133"></polygon>
+<path d="M 760 170 Q 760 220 430 220 Q 90 220 90 170" fill="none" stroke="#94a3b8" stroke-dasharray="6 4" stroke-width="1.25"></path>
+<polygon fill="#94a3b8" points="90,170 87,176 93,176"></polygon>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="425" y="240">regenerate after each migration step</text>
+</svg>

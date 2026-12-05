@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="fig41-1-desc" aria-labelledby="fig41-1-title" height="460" role="img" viewBox="0 0 720 460" width="720" xmlns="http://www.w3.org/2000/svg">
+<title id="fig41-1-title">Stakeholder-by-action governance decomposition with per-cell coordination tempo</title>
+<desc id="fig41-1-desc">A three-by-three matrix of nine equal cells, 160 by 60 units each. Rows top to bottom are protocol-developer (owner core-development-team), validator-operator (owner validator-coordinator), and infrastructure-service-provider (owner rpc-provider-and-indexer). Columns left to right are propose, audit, deploy. Each cell names its coordination role in text and carries a one-line description; four of the nine also carry a week count. Four cells are primary and are drawn with a darker fill and a solid amber outline: protocol-developer on propose (drafts BIP / EIP, 16 BIP-cycle weeks) and on audit (integrates audit fixes, audit-firm window), validator-operator on deploy (consensus-rule rollout, 4 validator-set weeks), and infrastructure-service-provider on deploy (read-side swap, 8 infra weeks in parallel). Three cells are co-owner and are drawn with a lighter fill and a solid gray outline: protocol-developer on deploy (ships reference release, 8 Ethereum client-team weeks), validator-operator on audit (runs proposal on testnet), and infrastructure-service-provider on audit (tests end-user breakage). Two cells are downstream-consumer and share the co-owner fill but carry a dashed gray outline, both on the propose column, for the validator-operator (signals support on forum) and the infrastructure-service-provider (signals breakage); both read no fixed cadence. Bitcoin's 26-week economic-actor lead time is quantified in Figure 41.2 rather than annotated here. An amber arrow runs left to right beneath the matrix, labelled propose, audit, and deploy (consensus plus read-side), marking the critical path. A small amber triangle sits in the top-left corner of each of the three deploy cells: it flags the cells where the legacy Schnorr-secp256k1 verifier opcode that the activation removes is still live, and that opcode is broken by Shor's algorithm on the underlying discrete-log problem.</desc>
+<rect fill="#0c1220" height="460" width="720" x="0" y="0"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="middle" x="360" y="28">Stakeholder-by-action governance decomposition</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="360" y="48">Three stakeholders (rows) by three actions (columns); per-cell coordination tempo in weeks</text>
+<!-- Column headers -->
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="270" y="80">propose</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="430" y="80">audit</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="590" y="80">deploy</text>
+<!-- Row 1: protocol-developer -->
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11" font-weight="600" x="60" y="130">protocol-developer</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="9" x="60" y="146">core-development-team</text>
+<rect fill="#0f172a" height="60" stroke="#d4940a" stroke-width="1.5" width="160" x="190" y="100"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="270" y="125">primary</text>
+<text fill="#d4940a" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" x="270" y="142">drafts BIP / EIP</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" x="270" y="155">16 BIP-cycle weeks</text>
+<rect fill="#0f172a" height="60" stroke="#d4940a" stroke-width="1.5" width="160" x="350" y="100"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="430" y="125">primary</text>
+<text fill="#d4940a" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" x="430" y="142">integrates audit fixes</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" x="430" y="155">audit-firm window</text>
+<rect fill="#1f2937" height="60" stroke="#94a3b8" stroke-width="1.2" width="160" x="510" y="100"></rect>
+<polygon fill="#d4940a" points="516,110 524,110 520,102"></polygon>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="590" y="125">co-owner</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" x="590" y="142">ships reference release</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" x="590" y="155">Eth: 8 client-team wk</text>
+<!-- Row 2: validator-operator -->
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11" font-weight="600" x="60" y="200">validator-operator</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="9" x="60" y="216">validator-coordinator</text>
+<rect fill="#1f2937" height="60" stroke="#64748b" stroke-dasharray="4 3" stroke-width="1" width="160" x="190" y="170"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="270" y="195">downstream-consumer</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" x="270" y="212">signals support on forum</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" x="270" y="225">no fixed cadence</text>
+<rect fill="#1f2937" height="60" stroke="#94a3b8" stroke-width="1.2" width="160" x="350" y="170"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="430" y="195">co-owner</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" x="430" y="212">runs proposal on testnet</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" x="430" y="225">testnet weeks</text>
+<rect fill="#0f172a" height="60" stroke="#d4940a" stroke-width="1.5" width="160" x="510" y="170"></rect>
+<polygon fill="#d4940a" points="516,180 524,180 520,172"></polygon>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="590" y="195">primary</text>
+<text fill="#d4940a" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" x="590" y="212">consensus-rule rollout</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" x="590" y="225">4 validator-set weeks</text>
+<!-- Row 3: infrastructure-service-provider -->
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="10" font-weight="600" x="60" y="270">infrastructure-</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="10" font-weight="600" x="60" y="284">service-provider</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="9" x="60" y="300">rpc-provider-and-indexer</text>
+<rect fill="#1f2937" height="60" stroke="#64748b" stroke-dasharray="4 3" stroke-width="1" width="160" x="190" y="240"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="270" y="265">downstream-consumer</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" x="270" y="282">signals breakage</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" x="270" y="295">no fixed cadence</text>
+<rect fill="#1f2937" height="60" stroke="#94a3b8" stroke-width="1.2" width="160" x="350" y="240"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="430" y="265">co-owner</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" x="430" y="282">tests end-user breakage</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" x="430" y="295">parallel weeks</text>
+<rect fill="#0f172a" height="60" stroke="#d4940a" stroke-width="1.5" width="160" x="510" y="240"></rect>
+<polygon fill="#d4940a" points="516,250 524,250 520,242"></polygon>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="590" y="265">primary</text>
+<text fill="#d4940a" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" x="590" y="282">read-side swap</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" x="590" y="295">8 infra weeks (parallel)</text>
+<!-- Critical-path arrow -->
+<text fill="#d4940a" font-family="Inter, sans-serif" font-size="11" font-weight="600" x="60" y="340">critical path</text>
+<line stroke="#d4940a" stroke-width="2" x1="190" x2="670" y1="340" y2="340"></line>
+<polygon fill="#d4940a" points="670,336 678,340 670,344"></polygon>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="270" y="360">propose</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="430" y="360">audit</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="590" y="360">deploy (consensus + read-side)</text>
+<!-- Off-critical-path note -->
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="10" font-style="italic" x="60" y="395">infrastructure-lead weeks run in parallel with the client-team release lead time</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="10" font-style="italic" x="60" y="410">and do not stack onto the critical path</text>
+<!-- Legend -->
+<rect fill="#0f172a" height="10" stroke="#d4940a" stroke-width="1.5" width="14" x="60" y="430"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10" x="80" y="439">primary</text>
+<rect fill="#1f2937" height="10" stroke="#94a3b8" stroke-width="1.2" width="14" x="150" y="430"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10" x="170" y="439">co-owner</text>
+<rect fill="#1f2937" height="10" stroke="#64748b" stroke-dasharray="3 2" stroke-width="1" width="14" x="240" y="430"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10" x="260" y="439">downstream-consumer</text>
+<line stroke="#d4940a" stroke-width="2" x1="394" x2="408" y1="435" y2="435"></line>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10" x="414" y="439">critical path</text>
+<polygon fill="#d4940a" points="490,432 498,432 494,424"></polygon>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10" x="506" y="439">Shor-vulnerable</text>
+</svg>

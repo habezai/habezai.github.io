@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="ch08-fig1-desc" aria-labelledby="ch08-fig1-title" height="480" role="img" viewBox="0 0 720 480" width="720" xmlns="http://www.w3.org/2000/svg">
+<title id="ch08-fig1-title">Search LWE as bounded-distance decoding on a q-ary lattice</title>
+<desc id="ch08-fig1-desc">A schematic two-dimensional drawing of the q-ary lattice Lambda q of A. Lattice points appear as small light circles in a regular 7-by-4 grid. One lattice point at the center column is drawn larger and amber, labeled A s, and represents the clean LWE vector. A faint translucent circle surrounds A s and represents the bounded-distance decoding ball of radius square root m times B. A short amber arrow points from A s to a nearby target point labeled b, and the arrow itself is labeled with the error vector e. The target point b sits inside the BDD ball. Faint horizontal and vertical reference lines mark the grid.</desc>
+<defs>
+<marker id="arrow-amber-ch08" markerHeight="7" markerWidth="7" orient="auto" refX="9" refY="5" viewBox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b"></path>
+</marker>
+</defs>
+<rect fill="#0c1220" height="480" width="720" x="0" y="0"></rect>
+<!-- Faint grid lines -->
+<line stroke="#1f2937" stroke-width="1" x1="80" x2="80" y1="60" y2="420"></line>
+<line stroke="#1f2937" stroke-width="1" x1="180" x2="180" y1="60" y2="420"></line>
+<line stroke="#1f2937" stroke-width="1" x1="280" x2="280" y1="60" y2="420"></line>
+<line stroke="#1f2937" stroke-width="1" x1="380" x2="380" y1="60" y2="420"></line>
+<line stroke="#1f2937" stroke-width="1" x1="480" x2="480" y1="60" y2="420"></line>
+<line stroke="#1f2937" stroke-width="1" x1="580" x2="580" y1="60" y2="420"></line>
+<line stroke="#1f2937" stroke-width="1" x1="680" x2="680" y1="60" y2="420"></line>
+<line stroke="#1f2937" stroke-width="1" x1="40" x2="700" y1="100" y2="100"></line>
+<line stroke="#1f2937" stroke-width="1" x1="40" x2="700" y1="200" y2="200"></line>
+<line stroke="#1f2937" stroke-width="1" x1="40" x2="700" y1="300" y2="300"></line>
+<line stroke="#1f2937" stroke-width="1" x1="40" x2="700" y1="400" y2="400"></line>
+<!-- Lattice points on a 7 by 4 grid -->
+<circle cx="80" cy="100" fill="#cbd5e1" r="4"></circle>
+<circle cx="180" cy="100" fill="#cbd5e1" r="4"></circle>
+<circle cx="280" cy="100" fill="#cbd5e1" r="4"></circle>
+<circle cx="380" cy="100" fill="#cbd5e1" r="4"></circle>
+<circle cx="480" cy="100" fill="#cbd5e1" r="4"></circle>
+<circle cx="580" cy="100" fill="#cbd5e1" r="4"></circle>
+<circle cx="680" cy="100" fill="#cbd5e1" r="4"></circle>
+<circle cx="80" cy="200" fill="#cbd5e1" r="4"></circle>
+<circle cx="180" cy="200" fill="#cbd5e1" r="4"></circle>
+<circle cx="280" cy="200" fill="#cbd5e1" r="4"></circle>
+<circle cx="480" cy="200" fill="#cbd5e1" r="4"></circle>
+<circle cx="580" cy="200" fill="#cbd5e1" r="4"></circle>
+<circle cx="680" cy="200" fill="#cbd5e1" r="4"></circle>
+<circle cx="80" cy="300" fill="#cbd5e1" r="4"></circle>
+<circle cx="180" cy="300" fill="#cbd5e1" r="4"></circle>
+<circle cx="280" cy="300" fill="#cbd5e1" r="4"></circle>
+<circle cx="380" cy="300" fill="#cbd5e1" r="4"></circle>
+<circle cx="480" cy="300" fill="#cbd5e1" r="4"></circle>
+<circle cx="580" cy="300" fill="#cbd5e1" r="4"></circle>
+<circle cx="680" cy="300" fill="#cbd5e1" r="4"></circle>
+<circle cx="80" cy="400" fill="#cbd5e1" r="4"></circle>
+<circle cx="180" cy="400" fill="#cbd5e1" r="4"></circle>
+<circle cx="280" cy="400" fill="#cbd5e1" r="4"></circle>
+<circle cx="380" cy="400" fill="#cbd5e1" r="4"></circle>
+<circle cx="480" cy="400" fill="#cbd5e1" r="4"></circle>
+<circle cx="580" cy="400" fill="#cbd5e1" r="4"></circle>
+<circle cx="680" cy="400" fill="#cbd5e1" r="4"></circle>
+<!-- BDD ball around A s -->
+<circle cx="380" cy="200" fill="#f59e0b" fill-opacity="0.12" r="45" stroke="#f59e0b" stroke-dasharray="3 3" stroke-width="1"></circle>
+<!-- A s lattice point -->
+<circle cx="380" cy="200" fill="#fcd34d" r="7"></circle>
+<text fill="#fcd34d" font-family="Inter, sans-serif" font-size="14" font-weight="600" x="355" y="175">A s</text>
+<!-- Error arrow from A s to b -->
+<line marker-end="url(#arrow-amber-ch08)" stroke="#f59e0b" stroke-width="2.5" x1="385" x2="406" y1="204" y2="222"></line>
+<text fill="#fcd34d" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="400" y="209">e</text>
+<!-- b target point -->
+<circle cx="410" cy="225" fill="#f97316" r="5"></circle>
+<text fill="#fdba74" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="418" y="238">b</text>
+<!-- Caption -->
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="360" y="455">Target b is inside the BDD ball of radius sqrt(m) times B around the lattice vector A s.</text>
+</svg>

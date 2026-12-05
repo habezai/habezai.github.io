@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="fig38-2-desc" aria-labelledby="fig38-2-title" height="380" role="img" viewBox="0 0 720 380" width="720" xmlns="http://www.w3.org/2000/svg">
+<title id="fig38-2-title">Custody shape by primitive fit matrix</title>
+<desc id="fig38-2-desc">A six by four matrix. Rows: ECDSA-secp256k1, ML-DSA-65, SLH-DSA-128s, Ed25519+ML-DSA-65, XMSS-MT, LMS. Columns: hot1 (single-device hot), hot+ (multi-device hot), cold-hw (hardware-only cold), msig (multisig cold). Each cell carries one of four labels (legacy, fit, marginal, unfit) with a corner marker, in the legend's left-to-right order: circle for legacy, square for fit, triangle for marginal, X for unfit. The ECDSA row is uniformly legacy. The ML-DSA-65 and Ed25519+ML-DSA-65 rows are uniformly fit. The SLH-DSA-128s row is marginal on hot1 and hot+, fit on cold-hw and msig. The XMSS-MT and LMS rows are marginal on hot1, unfit on hot+, and fit on cold-hw and msig.</desc>
+<rect fill="#0c1220" height="380" width="720" x="0" y="0"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="middle" x="360" y="28">Custody shape by primitive fit</text>
+<!-- Column headers -->
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="280" y="60">hot1</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="380" y="60">hot+</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="480" y="60">cold-hw</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="580" y="60">msig</text>
+<!-- Row labels and cells -->
+<!-- ECDSA-secp256k1 (legacy in every column) -->
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11" text-anchor="end" x="220" y="92">ECDSA-secp256k1</text>
+<rect fill="#1f2937" height="36" stroke="#94a3b8" stroke-width="1.2" width="80" x="240" y="74"></rect>
+<circle cx="248" cy="82" fill="#94a3b8" r="3"></circle>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="280" y="96">legacy</text>
+<rect fill="#1f2937" height="36" stroke="#94a3b8" stroke-width="1.2" width="80" x="340" y="74"></rect>
+<circle cx="348" cy="82" fill="#94a3b8" r="3"></circle>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="380" y="96">legacy</text>
+<rect fill="#1f2937" height="36" stroke="#94a3b8" stroke-width="1.2" width="80" x="440" y="74"></rect>
+<circle cx="448" cy="82" fill="#94a3b8" r="3"></circle>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="480" y="96">legacy</text>
+<rect fill="#1f2937" height="36" stroke="#94a3b8" stroke-width="1.2" width="80" x="540" y="74"></rect>
+<circle cx="548" cy="82" fill="#94a3b8" r="3"></circle>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="580" y="96">legacy</text>
+<!-- ML-DSA-65 (fit in every column) -->
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11" text-anchor="end" x="220" y="132">ML-DSA-65</text>
+<rect fill="#14532d" height="36" stroke="#2fb88a" stroke-width="1.2" width="80" x="240" y="114"></rect>
+<rect fill="#2fb88a" height="6" width="6" x="244" y="118"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="280" y="136">fit</text>
+<rect fill="#14532d" height="36" stroke="#2fb88a" stroke-width="1.2" width="80" x="340" y="114"></rect>
+<rect fill="#2fb88a" height="6" width="6" x="344" y="118"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="380" y="136">fit</text>
+<rect fill="#14532d" height="36" stroke="#2fb88a" stroke-width="1.2" width="80" x="440" y="114"></rect>
+<rect fill="#2fb88a" height="6" width="6" x="444" y="118"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="480" y="136">fit</text>
+<rect fill="#14532d" height="36" stroke="#2fb88a" stroke-width="1.2" width="80" x="540" y="114"></rect>
+<rect fill="#2fb88a" height="6" width="6" x="544" y="118"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="580" y="136">fit</text>
+<!-- SLH-DSA-128s (marginal hot1 + hot+, fit cold-hw + msig) -->
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11" text-anchor="end" x="220" y="172">SLH-DSA-128s</text>
+<rect fill="#92400e" height="36" stroke="#d4940a" stroke-width="1.2" width="80" x="240" y="154"></rect>
+<polygon fill="#d4940a" points="244,160 250,160 247,154"></polygon>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="280" y="176">marginal</text>
+<rect fill="#92400e" height="36" stroke="#d4940a" stroke-width="1.2" width="80" x="340" y="154"></rect>
+<polygon fill="#d4940a" points="344,160 350,160 347,154"></polygon>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="380" y="176">marginal</text>
+<rect fill="#14532d" height="36" stroke="#2fb88a" stroke-width="1.2" width="80" x="440" y="154"></rect>
+<rect fill="#2fb88a" height="6" width="6" x="444" y="158"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="480" y="176">fit</text>
+<rect fill="#14532d" height="36" stroke="#2fb88a" stroke-width="1.2" width="80" x="540" y="154"></rect>
+<rect fill="#2fb88a" height="6" width="6" x="544" y="158"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="580" y="176">fit</text>
+<!-- Ed25519+ML-DSA-65 (fit in every column) -->
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11" text-anchor="end" x="220" y="212">Ed25519+ML-DSA-65</text>
+<rect fill="#14532d" height="36" stroke="#2fb88a" stroke-width="1.2" width="80" x="240" y="194"></rect>
+<rect fill="#2fb88a" height="6" width="6" x="244" y="198"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="280" y="216">fit</text>
+<rect fill="#14532d" height="36" stroke="#2fb88a" stroke-width="1.2" width="80" x="340" y="194"></rect>
+<rect fill="#2fb88a" height="6" width="6" x="344" y="198"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="380" y="216">fit</text>
+<rect fill="#14532d" height="36" stroke="#2fb88a" stroke-width="1.2" width="80" x="440" y="194"></rect>
+<rect fill="#2fb88a" height="6" width="6" x="444" y="198"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="480" y="216">fit</text>
+<rect fill="#14532d" height="36" stroke="#2fb88a" stroke-width="1.2" width="80" x="540" y="194"></rect>
+<rect fill="#2fb88a" height="6" width="6" x="544" y="198"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="580" y="216">fit</text>
+<!-- XMSS-MT (marginal hot1, unfit hot+, fit cold-hw, fit msig) -->
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11" text-anchor="end" x="220" y="252">XMSS-MT</text>
+<rect fill="#92400e" height="36" stroke="#d4940a" stroke-width="1.2" width="80" x="240" y="234"></rect>
+<polygon fill="#d4940a" points="244,240 250,240 247,234"></polygon>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="280" y="256">marginal</text>
+<rect fill="#7f1d1d" height="36" stroke="#e05555" stroke-width="1.2" width="80" x="340" y="234"></rect>
+<line stroke="#e05555" stroke-width="1.5" x1="344" x2="350" y1="238" y2="244"></line>
+<line stroke="#e05555" stroke-width="1.5" x1="350" x2="344" y1="238" y2="244"></line>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="380" y="256">unfit</text>
+<rect fill="#14532d" height="36" stroke="#2fb88a" stroke-width="1.2" width="80" x="440" y="234"></rect>
+<rect fill="#2fb88a" height="6" width="6" x="444" y="238"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="480" y="256">fit</text>
+<rect fill="#14532d" height="36" stroke="#2fb88a" stroke-width="1.2" width="80" x="540" y="234"></rect>
+<rect fill="#2fb88a" height="6" width="6" x="544" y="238"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="580" y="256">fit</text>
+<!-- LMS (same as XMSS-MT: marginal hot1, unfit hot+, fit cold-hw, fit msig) -->
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11" text-anchor="end" x="220" y="292">LMS</text>
+<rect fill="#92400e" height="36" stroke="#d4940a" stroke-width="1.2" width="80" x="240" y="274"></rect>
+<polygon fill="#d4940a" points="244,280 250,280 247,274"></polygon>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="280" y="296">marginal</text>
+<rect fill="#7f1d1d" height="36" stroke="#e05555" stroke-width="1.2" width="80" x="340" y="274"></rect>
+<line stroke="#e05555" stroke-width="1.5" x1="344" x2="350" y1="278" y2="284"></line>
+<line stroke="#e05555" stroke-width="1.5" x1="350" x2="344" y1="278" y2="284"></line>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="380" y="296">unfit</text>
+<rect fill="#14532d" height="36" stroke="#2fb88a" stroke-width="1.2" width="80" x="440" y="274"></rect>
+<rect fill="#2fb88a" height="6" width="6" x="444" y="278"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="480" y="296">fit</text>
+<rect fill="#14532d" height="36" stroke="#2fb88a" stroke-width="1.2" width="80" x="540" y="274"></rect>
+<rect fill="#2fb88a" height="6" width="6" x="544" y="278"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="580" y="296">fit</text>
+<!-- Legend -->
+<circle cx="48" cy="338" fill="#94a3b8" r="3"></circle>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" x="60" y="342">legacy</text>
+<rect fill="#2fb88a" height="6" width="6" x="124" y="335"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" x="140" y="342">fit</text>
+<polygon fill="#d4940a" points="184,341 190,341 187,335"></polygon>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" x="200" y="342">marginal</text>
+<line stroke="#e05555" stroke-width="1.5" x1="284" x2="290" y1="335" y2="341"></line>
+<line stroke="#e05555" stroke-width="1.5" x1="290" x2="284" y1="335" y2="341"></line>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" x="304" y="342">unfit</text>
+</svg>

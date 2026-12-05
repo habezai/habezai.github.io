@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="ch30-fig2-desc" aria-labelledby="ch30-fig2-title" height="420" role="img" viewBox="0 0 760 420" width="760" xmlns="http://www.w3.org/2000/svg">
+<title id="ch30-fig2-title">Governance flow for the migration program.</title>
+<desc id="ch30-fig2-desc">A three-layer governance diagram. Top: a single CISO box. Middle: a single program lead box. Bottom: six work-stream lead boxes labeled with Ch 26's six architectural areas (cryptographic observability, governance and policy, modular cryptographic architecture, protocol-level adaptability, operational tooling, lifecycle management). Six plain lines, labeled once as 'quarterly report', connect the work-streams up to the program lead. A single arrow labeled 'phase-gate request' runs from the program lead to the CISO. A dashed arrow labeled 'gate decision' returns from the CISO to the program lead.</desc>
+<rect fill="#0f172a" height="420" width="760" x="0" y="0"></rect>
+<rect fill="#3730a3" height="46" rx="8" stroke="#a78bfa" stroke-width="1.5" width="120" x="320" y="30"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="14" font-weight="700" text-anchor="middle" x="380" y="52">CISO</text>
+<text fill="#c7d2fe" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="380" y="68">phase-gate approver</text>
+<rect fill="#78350f" height="46" rx="8" stroke="#f59e0b" stroke-width="1.5" width="160" x="300" y="140"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="14" font-weight="700" text-anchor="middle" x="380" y="162">program lead</text>
+<text fill="#fed7aa" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="380" y="178">phases, risks, metrics</text>
+<g fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">
+<g>
+<rect fill="#065f46" height="46" rx="6" stroke="#34d399" stroke-width="1.25" width="110" x="20" y="290"></rect>
+<text font-weight="600" x="75" y="311">cryptographic</text>
+<text fill="#a7f3d0" x="75" y="326">observability</text>
+</g>
+<g>
+<rect fill="#065f46" height="46" rx="6" stroke="#34d399" stroke-width="1.25" width="110" x="140" y="290"></rect>
+<text font-weight="600" x="195" y="311">governance</text>
+<text fill="#a7f3d0" x="195" y="326">and policy</text>
+</g>
+<g>
+<rect fill="#065f46" height="46" rx="6" stroke="#34d399" stroke-width="1.25" width="110" x="260" y="290"></rect>
+<text font-weight="600" x="315" y="311">modular crypto</text>
+<text fill="#a7f3d0" x="315" y="326">architecture</text>
+</g>
+<g>
+<rect fill="#065f46" height="46" rx="6" stroke="#34d399" stroke-width="1.25" width="110" x="380" y="290"></rect>
+<text font-weight="600" x="435" y="311">protocol-level</text>
+<text fill="#a7f3d0" x="435" y="326">adaptability</text>
+</g>
+<g>
+<rect fill="#065f46" height="46" rx="6" stroke="#34d399" stroke-width="1.25" width="110" x="500" y="290"></rect>
+<text font-weight="600" x="555" y="311">operational</text>
+<text fill="#a7f3d0" x="555" y="326">tooling</text>
+</g>
+<g>
+<rect fill="#065f46" height="46" rx="6" stroke="#34d399" stroke-width="1.25" width="110" x="620" y="290"></rect>
+<text font-weight="600" x="675" y="311">lifecycle</text>
+<text fill="#a7f3d0" x="675" y="326">management</text>
+</g>
+</g>
+<g fill="none" stroke="#94a3b8" stroke-width="1">
+<line x1="75" x2="340" y1="290" y2="190"></line>
+<line x1="195" x2="355" y1="290" y2="190"></line>
+<line x1="315" x2="370" y1="290" y2="190"></line>
+<line x1="435" x2="390" y1="290" y2="190"></line>
+<line x1="555" x2="405" y1="290" y2="190"></line>
+<line x1="675" x2="420" y1="290" y2="190"></line>
+</g>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="380" y="240">quarterly report</text>
+<line stroke="#cbd5e1" stroke-width="1.5" x1="380" x2="380" y1="140" y2="80"></line>
+<polygon fill="#cbd5e1" points="380,80 376,88 384,88"></polygon>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="start" x="460" y="115">phase-gate request</text>
+<path d="M 420 76 Q 520 110 440 140" fill="none" stroke="#94a3b8" stroke-dasharray="5 4" stroke-width="1"></path>
+<polygon fill="#94a3b8" points="440,140 435,133 445,133"></polygon>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="start" x="550" y="95">gate decision</text>
+</svg>

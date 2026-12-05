@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="fig34-2-desc" aria-labelledby="fig34-2-title" height="260" role="img" viewBox="0 0 680 260" width="680" xmlns="http://www.w3.org/2000/svg">
+<title id="fig34-2-title">Trace to Reed-Solomon codeword via Lagrange interpolation</title>
+<desc id="fig34-2-desc">Two-panel transformation. Left: trace of length L = 8 evaluated on the order-8 trace subgroup, showing values t(omega^0)=1, t(omega^1)=1, t(omega^2)=2, t(omega^3)=3, ..., t(omega^7)=21. Lagrange interpolation produces a polynomial t(x) of degree less than L. Right: t(x) evaluated on a size-32 LDE coset starting at 5, producing a Reed-Solomon codeword c[0]..c[31] at rate rho = 1/4.</desc>
+<rect fill="#0c1220" height="260" stroke="#475569" stroke-width="1" width="680" x="0" y="0"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" x="170" y="30">Trace (L = 8)</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" x="510" y="30">LDE codeword (N = 32)</text>
+<rect fill="#1e293b" height="150" stroke="#475569" stroke-width="1" width="260" x="40" y="50"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" x="55" y="80">t(omega^0) = 1</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" x="55" y="100">t(omega^1) = 1</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" x="55" y="120">t(omega^2) = 2</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" x="55" y="140">t(omega^3) = 3</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" x="55" y="160">...</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" x="55" y="180">t(omega^7) = 21</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" x="180" y="110">Lagrange:</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" x="180" y="130">t(x) of degree</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" x="180" y="150">less than L</text>
+<rect fill="#1e293b" height="150" stroke="#475569" stroke-width="1" width="260" x="380" y="50"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" x="395" y="80">c[0] = t(5)</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" x="395" y="100">c[1] = t(5 * 28)</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" x="395" y="120">c[2] = t(5 * 28^2)</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" x="395" y="140">...</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" x="395" y="160">c[31] = t(5 * 28^31)</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" x="520" y="185">LDE coset, size 32</text>
+<line marker-end="url(#arrow34b)" stroke="#475569" stroke-width="1" x1="300" x2="380" y1="125" y2="125"></line>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="340" y="115">evaluate</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="340" y="140">on LDE</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="340" y="220">rate rho = 1/4</text>
+<defs>
+<marker id="arrow34b" markerHeight="6" markerWidth="6" orient="auto" refX="8" refY="5" viewBox="0 0 10 10">
+<path d="M0,0 L10,5 L0,10 z" fill="#e2e8f0"></path>
+</marker>
+</defs>
+</svg>

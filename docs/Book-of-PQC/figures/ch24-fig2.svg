@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="ch24-fig2-desc" aria-labelledby="ch24-fig2-title" height="520" role="img" viewBox="0 0 760 520" width="760" xmlns="http://www.w3.org/2000/svg">
+<title id="ch24-fig2-title">Four-family decision tree for post-quantum signature selection</title>
+<desc id="ch24-fig2-desc">A flowchart with three hexagonal decision nodes and four rectangular leaf nodes, one of which names two alternative schemes, so four leaves carry five scheme names between them. The root hexagon reads "NIST-standardized required?" Its yes branch goes to a second hexagon "Need a hash-only security assumption?" whose yes branch leads to SLH-DSA-128s and whose no branch leads to ML-DSA-44. Its no branch goes to a third hexagon "Public key under 2 kB?" whose yes branch leads to the single leaf "SQIsign-I or MAYO-one" and whose no branch leads to UOV-Is. Arrows are labeled yes and no. A note at the bottom says the tree covers three constraints only and should be read alongside the tradeoffs table.</desc>
+<rect fill="#0c1220" height="520" width="760" x="0" y="0"></rect>
+<polygon fill="#1e3a8a" points="300,40 460,40 500,80 460,120 300,120 260,80" stroke="#60a5fa" stroke-width="1.5"></polygon>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="380" y="76">NIST-standardized required?</text>
+<line stroke="#cbd5e1" stroke-width="1.5" x1="260" x2="160" y1="100" y2="180"></line>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="195" y="140">yes</text>
+<line stroke="#cbd5e1" stroke-width="1.5" x1="500" x2="600" y1="100" y2="180"></line>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="565" y="140">no</text>
+<polygon fill="#065f46" points="70,180 230,180 270,220 230,260 70,260 30,220" stroke="#4ade80" stroke-width="1.5"></polygon>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="150" y="210">Need hash-only</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="150" y="228">assumption?</text>
+<polygon fill="#78350f" points="520,180 680,180 720,220 680,260 520,260 480,220" stroke="#f59e0b" stroke-width="1.5"></polygon>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="600" y="210">Public key under 2 kB?</text>
+<line stroke="#cbd5e1" stroke-width="1.5" x1="30" x2="80" y1="240" y2="320"></line>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="35" y="290">no</text>
+<line stroke="#cbd5e1" stroke-width="1.5" x1="270" x2="220" y1="240" y2="320"></line>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="265" y="290">yes</text>
+<line stroke="#cbd5e1" stroke-width="1.5" x1="480" x2="450" y1="240" y2="320"></line>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="455" y="290">yes</text>
+<line stroke="#cbd5e1" stroke-width="1.5" x1="720" x2="700" y1="240" y2="320"></line>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="720" y="290">no</text>
+<rect fill="#14532d" height="60" rx="6" stroke="#4ade80" stroke-width="1.5" width="140" x="30" y="320"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="100" y="347">ML-DSA-44</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="100" y="366">(FIPS 204)</text>
+<rect fill="#14532d" height="60" rx="6" stroke="#4ade80" stroke-width="1.5" width="140" x="180" y="320"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="250" y="347">SLH-DSA-128s</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="250" y="366">(FIPS 205)</text>
+<rect fill="#4c1d95" height="60" rx="6" stroke="#a78bfa" stroke-width="1.5" width="160" x="400" y="320"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="480" y="347">SQIsign-I or MAYO-one</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="480" y="366">(additional signatures)</text>
+<rect fill="#78350f" height="60" rx="6" stroke="#f59e0b" stroke-width="1.5" width="140" x="600" y="320"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="670" y="347">UOV-Is</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="670" y="366">(small signature)</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="380" y="430">Branches only summarize the main tradeoffs.</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="380" y="450">Read with the tradeoffs table, and with the assumption-maturity axis above.</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="380" y="470">Sizes are low-end or size-relevant parameter sets; categories not perfectly aligned.</text>
+</svg>

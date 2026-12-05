@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="fig4-1-desc" aria-labelledby="fig4-1-title" height="385" role="img" viewBox="0 0 720 385" width="720" xmlns="http://www.w3.org/2000/svg">
+<title id="fig4-1-title">Shor's algorithm splits into a quantum step and a classical step, for both factoring and discrete logarithm</title>
+<desc id="fig4-1-desc">Two rows, each showing an attack as a left box feeding a right box through an arrow. The top row is RSA. Its left box, drawn with a thin dashed outline, is order finding of the base a modulo the RSA modulus n, via the quantum Fourier transform. The arrow carries the recovered order r, from which x is defined as a raised to the power r over 2, modulo n. Its right box, drawn with a thick solid outline, computes the greatest common divisor of x minus 1 with n and of x plus 1 with n, yielding a non-trivial factor of n, and is labelled as built in this chapter. The bottom row is the elliptic-curve discrete logarithm. Its left box, again thin and dashed, is a hidden subgroup procedure on pairs of integers modulo the curve group order N, via the quantum Fourier transform. The arrow carries congruences on the private scalar d. Its right box, drawn with a thin solid outline, solves those congruences for d and is labelled as sketched rather than built. The dashed outline marks the two steps that need fault-tolerant quantum hardware; the thick solid outline marks the one step this chapter implements in full. Notes below state that the left boxes are quantum steps whose small instances can be simulated classically but whose cryptographic scale needs fault-tolerant hardware, that both right boxes are elementary arithmetic, and that the classical step can fail, since an odd order r or an x equal to n minus 1 sends the attacker back for a fresh base a.</desc>
+<defs>
+<marker id="ch04-arrow" markerHeight="6" markerWidth="6" orient="auto" refX="9" refY="5" viewBox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"></path>
+</marker>
+</defs>
+<rect fill="#0c1220" height="385" width="720" x="0" y="0"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="14" font-weight="600" x="28" y="30">Both attacks split the same way, and only the right-hand step runs here</text>
+<text fill="#75849a" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="235" y="60">QUANTUM STEP</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="580" y="60">CLASSICAL STEP</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="28" y="114">RSA</text>
+<rect fill="none" height="68" rx="4" stroke="#64748b" stroke-dasharray="6 4" stroke-width="1.5" width="250" x="110" y="76"></rect>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="235" y="104">order finding of the base a modulo n</text>
+<text fill="#75849a" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="235" y="124">via the quantum Fourier transform</text>
+<line marker-end="url(#ch04-arrow)" stroke="#94a3b8" stroke-width="1.6" x1="368" x2="462" y1="110" y2="110"></line>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="413" y="102">the order r</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="413" y="126">x = a^(r/2) mod n</text>
+<rect fill="none" height="68" rx="4" stroke="#4ade80" stroke-width="3" width="220" x="470" y="76"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="580" y="100">gcd(x − 1, n) and gcd(x + 1, n)</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="580" y="119">a non-trivial factor of n</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="580" y="136">built in this chapter</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="28" y="218">ECDLP</text>
+<rect fill="none" height="68" rx="4" stroke="#64748b" stroke-dasharray="6 4" stroke-width="1.5" width="250" x="110" y="180"></rect>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="235" y="208">hidden subgroup on (Z/NZ)<tspan dy="-5" font-size="9">2</tspan></text>
+<text fill="#75849a" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="235" y="228">via the quantum Fourier transform</text>
+<line marker-end="url(#ch04-arrow)" stroke="#94a3b8" stroke-width="1.6" x1="368" x2="462" y1="214" y2="214"></line>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="413" y="206">congruences on d</text>
+<rect fill="none" height="68" rx="4" stroke="#94a3b8" stroke-width="1.5" width="220" x="470" y="180"></rect>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="580" y="204">solve the modular congruences</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="580" y="223">the private scalar d</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="580" y="240">sketched, not built</text>
+<line stroke="#1e293b" stroke-width="1" x1="28" x2="690" y1="286" y2="286"></line>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" x="28" y="310">Dashed: quantum. Small instances simulate classically; cryptographic scale needs fault-tolerant hardware.</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" x="28" y="330">Solid: elementary arithmetic. Thick marks the one step this chapter implements in full and runs on a laptop.</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" x="28" y="350">The classical step can fail: an odd r, or x equal to n minus 1, sends the attacker back for a fresh base a.</text>
+</svg>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="ch16-fig2-desc" aria-labelledby="ch16-fig2-title" height="520" role="img" viewBox="0 0 700 520" width="700" xmlns="http://www.w3.org/2000/svg">
+<title id="ch16-fig2-title">Two-layer hypertree</title>
+<desc id="ch16-fig2-desc">
+A two-layer tree structure.
+The top section shows a single subtree with 16 WOTS+ leaves, drawn as a triangle.
+One leaf is expanded downward into a full bottom subtree, also with 16 leaves.
+WOTS+ signatures are marked at the connection between layers.
+The signing path from a bottom leaf up through both layers is highlighted in teal.
+The top-layer root is labeled as the public key.
+</desc>
+<defs>
+<style>
+  .ht-bg { fill: #0c1220; }
+  .ht-box { fill: #1e293b; stroke: #475569; stroke-width: 1.5; }
+  .ht-active { fill: #0d4f4f; stroke: #2dd4bf; stroke-width: 2; }
+  .ht-root { fill: #1a3a2a; stroke: #4ade80; stroke-width: 2.5; }
+  .ht-wots { fill: #3b1764; stroke: #a78bfa; stroke-width: 2; }
+  .ht-label { fill: #e2e8f0; font-family: 'JetBrains Mono', monospace; font-size: 10px; text-anchor: middle; dominant-baseline: central; }
+  .ht-note { fill: #94a3b8; font-family: 'JetBrains Mono', monospace; font-size: 9px; text-anchor: middle; dominant-baseline: central; }
+  .ht-note-l { fill: #94a3b8; font-family: 'JetBrains Mono', monospace; font-size: 9px; text-anchor: start; dominant-baseline: central; }
+  .ht-title { fill: #e2e8f0; font-family: 'JetBrains Mono', monospace; font-size: 12px; text-anchor: middle; dominant-baseline: central; font-weight: bold; }
+  .ht-edge { stroke: #475569; stroke-width: 1.2; }
+  .ht-edge-active { stroke: #2dd4bf; stroke-width: 2; }
+  .ht-tri { fill: #1e293b; stroke: #475569; stroke-width: 1.5; }
+  .ht-tri-active { fill: #0d4f4f; stroke: #2dd4bf; stroke-width: 2; }
+  .ht-arrow { stroke: #a78bfa; stroke-width: 1.5; stroke-dasharray: 5,3; }
+    .prose { font-family: Inter, system-ui, sans-serif; }
+  </style>
+</defs>
+<rect class="ht-bg" height="520" rx="8" width="700"></rect>
+<text class="ht-title prose" x="350" y="20">Hypertree: d=2, h'=4</text>
+<text class="ht-note-l prose" x="610" y="50">Layer 1 (top)</text>
+<rect class="ht-root" height="26" rx="5" width="80" x="310" y="45"></rect>
+<text class="ht-label" x="350" y="58">pk (root)</text>
+<polygon class="ht-tri" points="350,80 220,170 480,170"></polygon>
+<text class="ht-label prose" x="350" y="140">Top subtree</text>
+<text class="ht-note prose" x="350" y="155">16 WOTS+ leaves</text>
+<rect class="ht-box" height="20" rx="3" width="30" x="195" y="175"></rect>
+<rect class="ht-box" height="20" rx="3" width="30" x="230" y="175"></rect>
+<rect class="ht-active" height="20" rx="3" width="30" x="265" y="175"></rect>
+<text class="ht-label" x="280" y="185">j</text>
+<rect class="ht-box" height="20" rx="3" width="30" x="300" y="175"></rect>
+<rect class="ht-box" height="20" rx="3" width="30" x="335" y="175"></rect>
+<text class="ht-label" x="390" y="188">...</text>
+<rect class="ht-box" height="20" rx="3" width="30" x="430" y="175"></rect>
+<text class="ht-note prose" x="350" y="218">16 leaves total, one per bottom subtree</text>
+<rect class="ht-wots" height="22" rx="4" width="80" x="240" y="228"></rect>
+<text class="ht-label prose" x="280" y="239">WOTS+ sig</text>
+<line class="ht-arrow" x1="280" x2="280" y1="195" y2="228"></line>
+<text class="ht-note-l prose" x="610" y="260">Layer 0 (bottom)</text>
+<line class="ht-edge-active" x1="280" x2="280" y1="250" y2="270"></line>
+<polygon class="ht-tri-active" points="280,275 150,365 410,365"></polygon>
+<text class="ht-label prose" x="280" y="330">Bottom subtree j</text>
+<text class="ht-note prose" x="280" y="345">16 WOTS+ leaves</text>
+<rect class="ht-box" height="20" rx="3" width="30" x="125" y="370"></rect>
+<rect class="ht-box" height="20" rx="3" width="30" x="160" y="370"></rect>
+<rect class="ht-box" height="20" rx="3" width="30" x="195" y="370"></rect>
+<rect class="ht-active" height="20" rx="3" width="30" x="230" y="370"></rect>
+<text class="ht-label" x="245" y="380">i</text>
+<rect class="ht-box" height="20" rx="3" width="30" x="265" y="370"></rect>
+<text class="ht-label" x="320" y="383">...</text>
+<rect class="ht-box" height="20" rx="3" width="30" x="370" y="370"></rect>
+<text class="ht-note prose" x="280" y="412">16 leaves total</text>
+<rect class="ht-wots" height="22" rx="4" width="80" x="205" y="418"></rect>
+<text class="ht-label prose" x="245" y="429">WOTS+ sig</text>
+<line class="ht-arrow" x1="245" x2="245" y1="390" y2="418"></line>
+<rect class="ht-active" height="26" rx="5" width="90" x="200" y="455"></rect>
+<text class="ht-label prose" x="245" y="468">message m</text>
+<line class="ht-edge-active" x1="245" x2="245" y1="440" y2="455"></line>
+<text class="ht-note prose" x="350" y="500">leaf index = (subtree j) || (leaf i) = j * 16 + i</text>
+</svg>

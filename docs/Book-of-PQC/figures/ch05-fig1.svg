@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="ch05-fig1-desc" aria-labelledby="ch05-fig1-title" height="320" role="img" viewBox="0 0 720 320" width="720" xmlns="http://www.w3.org/2000/svg">
+<title id="ch05-fig1-title">The KEM/DEM flow</title>
+<desc id="ch05-fig1-desc">Two columns labeled Alice and Bob, separated by a dashed wire. In Alice's column a box labeled encap of pk outputs a ciphertext ct and a symmetric key K. The ciphertext ct flows right across the wire into Bob's column. In Bob's column a box labeled decap of sk ct receives ct and outputs the same symmetric key K. Below both columns a second row shows K feeding a symmetric cipher on each side. Alice runs DEM dot Enc of K and the message, producing a symmetric ciphertext. The symmetric ciphertext flows right across a second wire into Bob. Bob runs DEM dot Dec of K and the symmetric ciphertext, recovering the original message.</desc>
+<defs>
+<marker id="arrow-amber" markerHeight="6" markerWidth="6" orient="auto" refX="9" refY="5" viewBox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b"></path>
+</marker>
+<marker id="arrow-violet" markerHeight="6" markerWidth="6" orient="auto" refX="9" refY="5" viewBox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#a78bfa"></path>
+</marker>
+</defs>
+<rect fill="#0c1220" height="320" width="720" x="0" y="0"></rect>
+<!-- Column labels -->
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="middle" x="140" y="28">Alice</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="middle" x="580" y="28">Bob</text>
+<!-- dashed wire axis -->
+<line stroke="#888" stroke-dasharray="3 4" stroke-width="1" x1="40" x2="680" y1="50" y2="50"></line>
+<!-- Row 1: KEM -->
+<rect fill="#1e3a8a" height="56" stroke="#60a5fa" stroke-width="1.5" width="160" x="60" y="70"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="140" y="94">encap(pk)</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="140" y="114">outputs (ct, K)</text>
+<line marker-end="url(#arrow-amber)" stroke="#f59e0b" stroke-width="2" x1="220" x2="500" y1="98" y2="98"></line>
+<text fill="#fcd34d" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="360" y="90">ct</text>
+<rect fill="#1e3a8a" height="56" stroke="#60a5fa" stroke-width="1.5" width="160" x="500" y="70"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="580" y="94">decap(sk, ct)</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="580" y="114">outputs K</text>
+<!-- Shared K badges -->
+<rect fill="#14532d" height="28" stroke="#4ade80" stroke-width="1.5" width="120" x="80" y="150"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="140" y="169">K (shared)</text>
+<rect fill="#14532d" height="28" stroke="#4ade80" stroke-width="1.5" width="120" x="520" y="150"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="580" y="169">K (shared)</text>
+<!-- Row 2: DEM -->
+<rect fill="#4c1d95" height="56" stroke="#a78bfa" stroke-width="1.5" width="160" x="60" y="200"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="140" y="224">DEM.Enc(K, msg)</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="140" y="244">outputs sym-ct</text>
+<line marker-end="url(#arrow-violet)" stroke="#a78bfa" stroke-width="2" x1="220" x2="500" y1="228" y2="228"></line>
+<text fill="#ddd6fe" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="360" y="220">sym-ct</text>
+<rect fill="#4c1d95" height="56" stroke="#a78bfa" stroke-width="1.5" width="160" x="500" y="200"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="580" y="224">DEM.Dec(K, sym-ct)</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="580" y="244">recovers msg</text>
+<!-- Caption line -->
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12" font-style="italic" text-anchor="middle" x="360" y="290">KEM handles key establishment; DEM handles message confidentiality.</text>
+</svg>

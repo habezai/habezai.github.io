@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="fig35-3-desc" aria-labelledby="fig35-3-title" height="360" role="img" viewBox="0 0 760 360" width="760" xmlns="http://www.w3.org/2000/svg">
+<title id="fig35-3-title">ZKsync Era Boojum composite: inner FRI-STARK plus outer pairing wrapper</title>
+<desc id="fig35-3-desc">Two parallel four-layer stacks composed end-to-end. Inner FRI-STARK left: L1 PLONKish plus lookups (neutral), L2 Merkle plus FRI on Goldilocks (amber), L3 PLONKish IOP (neutral), L4 FS Tier 3 with QROM pending (amber). Outer pairing wrapper right: L1 PLONKish for PLONK or Fflonk (neutral), L2 pairing SNARK wrapper (red), L3 polynomial identities for PLONK or Fflonk (neutral), L4 FS over a KZG transcript (red). Inner proof feeds into the outer wrapper, which the on-chain verifier reads. The outer-wrapper architecture is documented in the July 2023 Boojum announcement; the V27 EVM-emulation upgrade added Fflonk verifier support, so the concrete wrapper instance varies across versions.</desc>
+<rect fill="#0c1220" height="360" stroke="#475569" stroke-width="1" width="760" x="0" y="0"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" x="180" y="30">Inner: FRI-STARK</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="14" text-anchor="middle" x="560" y="30">Outer: pairing wrapper</text>
+<rect fill="#1e293b" height="50" stroke="#475569" stroke-width="1" width="240" x="60" y="50"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="180" y="80">L1: PLONKish + lookups</text>
+<rect fill="#78350f" height="50" stroke="#475569" stroke-width="1" width="240" x="60" y="110"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="180" y="140">L2: Merkle + FRI (Goldilocks)</text>
+<rect fill="#1e293b" height="50" stroke="#475569" stroke-width="1" width="240" x="60" y="170"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="180" y="200">L3: PLONKish IOP</text>
+<rect fill="#78350f" height="50" stroke="#475569" stroke-width="1" width="240" x="60" y="230"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="180" y="260">L4: FS (Tier 3, QROM pending)</text>
+<rect fill="#1e293b" height="50" stroke="#475569" stroke-width="1" width="240" x="440" y="50"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="560" y="80">L1: PLONKish (PLONK or Fflonk)</text>
+<rect fill="#7f1d1d" height="50" stroke="#475569" stroke-width="1" width="240" x="440" y="110"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="560" y="140">L2: pairing (SNARK wrapper)</text>
+<rect fill="#1e293b" height="50" stroke="#475569" stroke-width="1" width="240" x="440" y="170"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="560" y="192">L3: polynomial identities</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="560" y="207">(PLONK or Fflonk)</text>
+<rect fill="#7f1d1d" height="50" stroke="#475569" stroke-width="1" width="240" x="440" y="230"></rect>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" x="560" y="260">L4: FS over a KZG transcript (wrapper)</text>
+<line stroke="#475569" stroke-dasharray="4 4" stroke-width="1" x1="300" x2="440" y1="155" y2="155"></line>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="370" y="148">inner proof fed</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="370" y="162">into wrapper</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="380" y="310">Outer wrapper dominates the deployed posture; replacement closes the red cell first.</text>
+<text fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" x="380" y="330">Wrapper architecture documented in Boojum 2023; concrete instance varies (V27 adds Fflonk).</text>
+</svg>

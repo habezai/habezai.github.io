@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="fig40-2-desc" aria-labelledby="fig40-2-title" height="360" role="img" viewBox="0 0 720 360" width="720" xmlns="http://www.w3.org/2000/svg">
+<title id="fig40-2-title">Per-proof gas across candidate verifier configurations</title>
+<desc id="fig40-2-desc">Three horizontal bars on a shared axis running from zero to sixty million gas, ticked at zero, twenty million and forty million, drawn at a single scale of 7.67 pixels per million gas. All three per-proof values are illustrative anchors rather than measured benchmarks, and the sixty-million ceiling is a block-budget scenario matching the execution-layer client default EIP-7935 recommends. Bar 1, legacy SHA-256 STARK, is drawn to scale at five million gas per proof and annotated twelve proofs per block. Bar 2, wider-hash STARK at the multi-pass Keccak construction, is drawn to scale at six and a half million gas per proof and annotated nine per block and factor 1.30 against legacy. Bar 3, recursive STARK wrapper, is seventy thousand gas per effective proof after amortization across an inner-proof batch of one hundred; at this scale that is roughly half a pixel, so the bar is drawn at a minimum visible width of one pixel with the figures annotated alongside as eight hundred effective proofs per block and factor 0.014. The first two bars carry the grover-weakened triangle and the third the amortized-wrapper square. A dashed vertical line at the right edge marks the sixty-million block gas limit.</desc>
+<rect fill="#0c1220" height="360" width="720" x="0" y="0"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="middle" x="360" y="28">Per-proof gas across candidate verifier configurations</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="360" y="48">Ethereum L1 chain-tip 2026; bar lengths proportional to gas per effective proof</text>
+<!-- X axis -->
+<line stroke="#94a3b8" stroke-width="1" x1="200" x2="660" y1="280" y2="280"></line>
+<line stroke="#94a3b8" stroke-width="1" x1="200" x2="200" y1="278" y2="282"></line>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="200" y="298">0</text>
+<line stroke="#94a3b8" stroke-width="1" x1="353" x2="353" y1="278" y2="282"></line>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="353" y="298">20M</text>
+<line stroke="#94a3b8" stroke-width="1" x1="507" x2="507" y1="278" y2="282"></line>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="507" y="298">40M</text>
+<line stroke="#94a3b8" stroke-width="1" x1="660" x2="660" y1="278" y2="282"></line>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="430" y="318">gas per effective proof</text>
+<!-- Block gas limit at 60M (EIP-7935 EL-client default, Fusaka cycle) -->
+<line stroke="#d4940a" stroke-dasharray="4 3" stroke-width="1.5" x1="660" x2="660" y1="80" y2="280"></line>
+<text fill="#d4940a" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="660" y="74">60M</text>
+<text fill="#d4940a" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="660" y="62">block</text>
+<text fill="#d4940a" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" x="660" y="50">limit</text>
+<!-- Bar 1: legacy at 5M, rescaled to 7.667 px/M against 60M -->
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="end" x="190" y="115">legacy SHA-256 STARK</text>
+<rect fill="#92400e" height="30" stroke="#d4940a" stroke-width="1.2" width="38" x="200" y="100"></rect>
+<polygon fill="#d4940a" points="204,106 210,106 207,100"></polygon>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" x="245" y="120">5,000,000 gas/proof | 12 per block</text>
+<!-- Bar 2: wider-hash at 6.5M -->
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="end" x="190" y="159">wider-hash STARK</text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="end" x="190" y="173">(multi-pass Keccak)</text>
+<rect fill="#92400e" height="30" stroke="#d4940a" stroke-width="1.2" width="50" x="200" y="150"></rect>
+<polygon fill="#d4940a" points="204,156 210,156 207,150"></polygon>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" x="257" y="170">6,500,000 gas/proof | 9 per block | factor 1.30</text>
+<!-- Bar 3: recursive at 70K (effective): minimum visible width because 70K is below 1px at this scale -->
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" text-anchor="end" x="190" y="215">recursive STARK wrapper</text>
+<rect fill="#14532d" height="30" stroke="#2fb88a" stroke-width="1.2" width="1" x="200" y="200"></rect>
+<rect fill="#2fb88a" height="4" width="4" x="206" y="206"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" x="216" y="220">70,000 gas/effective-proof | 800 per block | factor 0.014</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="9" x="216" y="234">(7M outer / 100 inner = 70K amortized; bar at min width)</text>
+<!-- Legend -->
+<polygon fill="#d4940a" points="60,335 66,335 63,329"></polygon>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10" x="76" y="340">grover-weakened</text>
+<rect fill="#2fb88a" height="4" width="4" x="350" y="333"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10" x="366" y="340">amortized recursive wrapper</text>
+</svg>

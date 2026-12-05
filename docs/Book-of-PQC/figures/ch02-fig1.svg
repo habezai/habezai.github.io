@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="ch02-fig1-desc" aria-labelledby="ch02-fig1-title" height="285" role="img" viewBox="0 0 720 285" width="720" xmlns="http://www.w3.org/2000/svg">
+<title id="ch02-fig1-title">Reduction modulo x^4 + 1</title>
+<desc id="ch02-fig1-desc">A row of seven boxes labeled x^0 through x^6, the coefficient slots of a product of two degree-3 polynomials. A dashed vertical divider sits between the x^3 and x^4 boxes; the four boxes to its left are green and marked "kept", the three to its right are outlined in dashed amber and marked "out of range". Four dashed vertical lines carry slots 0 through 3 straight down to a lower row of four green boxes labeled x^0 through x^3. Three amber curved arrows carry slot 4 to slot 0, slot 5 to slot 1 and slot 6 to slot 2, each passing through a small circled minus sign. Text at the right states that x^4 is congruent to -1, so x^(4+i) is congruent to minus x^i, that every term of degree 4 or more folds onto degree i with its sign flipped, and that nothing is discarded.</desc>
+<defs>
+<marker id="ch02-arrow-amber" markerHeight="6" markerWidth="6" orient="auto" refX="9" refY="5" viewBox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b"></path>
+</marker>
+</defs>
+<rect fill="#0c1220" height="285" width="720" x="0" y="0"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="14" font-weight="600" x="36" y="30">Reduction modulo x<tspan dy="-5" font-size="10">4</tspan><tspan dx="3" dy="5">+ 1</tspan></text>
+<text fill="#4ade80" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="130" y="54">kept</text>
+<text fill="#d4940a" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="298" y="54">out of range</text>
+<rect fill="#14532d" height="40" stroke="#4ade80" stroke-width="1.5" width="44" x="36" y="62"></rect>
+<rect fill="#14532d" height="40" stroke="#4ade80" stroke-width="1.5" width="44" x="84" y="62"></rect>
+<rect fill="#14532d" height="40" stroke="#4ade80" stroke-width="1.5" width="44" x="132" y="62"></rect>
+<rect fill="#14532d" height="40" stroke="#4ade80" stroke-width="1.5" width="44" x="180" y="62"></rect>
+<rect fill="#1e293b" height="40" stroke="#d4940a" stroke-dasharray="5 3" stroke-width="1.5" width="44" x="228" y="62"></rect>
+<rect fill="#1e293b" height="40" stroke="#d4940a" stroke-dasharray="5 3" stroke-width="1.5" width="44" x="276" y="62"></rect>
+<rect fill="#1e293b" height="40" stroke="#d4940a" stroke-dasharray="5 3" stroke-width="1.5" width="44" x="324" y="62"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" text-anchor="middle" x="58" y="87">x<tspan dy="-4" font-size="9">0</tspan></text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" text-anchor="middle" x="106" y="87">x<tspan dy="-4" font-size="9">1</tspan></text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" text-anchor="middle" x="154" y="87">x<tspan dy="-4" font-size="9">2</tspan></text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" text-anchor="middle" x="202" y="87">x<tspan dy="-4" font-size="9">3</tspan></text>
+<text fill="#fcd34d" font-family="Inter, sans-serif" font-size="13" text-anchor="middle" x="250" y="87">x<tspan dy="-4" font-size="9">4</tspan></text>
+<text fill="#fcd34d" font-family="Inter, sans-serif" font-size="13" text-anchor="middle" x="298" y="87">x<tspan dy="-4" font-size="9">5</tspan></text>
+<text fill="#fcd34d" font-family="Inter, sans-serif" font-size="13" text-anchor="middle" x="346" y="87">x<tspan dy="-4" font-size="9">6</tspan></text>
+<line stroke="#475569" stroke-dasharray="3 3" stroke-width="1" x1="226" x2="226" y1="60" y2="110"></line>
+<line stroke="#475569" stroke-dasharray="4 4" stroke-width="1" x1="58" x2="58" y1="104" y2="196"></line>
+<line stroke="#475569" stroke-dasharray="4 4" stroke-width="1" x1="106" x2="106" y1="104" y2="196"></line>
+<line stroke="#475569" stroke-dasharray="4 4" stroke-width="1" x1="154" x2="154" y1="104" y2="196"></line>
+<line stroke="#475569" stroke-dasharray="4 4" stroke-width="1" x1="202" x2="202" y1="104" y2="196"></line>
+<path d="M 250 104 C 250 143, 58 168, 58 196" fill="none" marker-end="url(#ch02-arrow-amber)" stroke="#f59e0b" stroke-width="2"></path>
+<path d="M 298 104 C 298 143, 106 168, 106 196" fill="none" marker-end="url(#ch02-arrow-amber)" stroke="#f59e0b" stroke-width="2"></path>
+<path d="M 346 104 C 346 143, 154 168, 154 196" fill="none" marker-end="url(#ch02-arrow-amber)" stroke="#f59e0b" stroke-width="2"></path>
+<circle cx="88" cy="175" fill="#0c1220" r="9" stroke="#f59e0b" stroke-width="1.5"></circle>
+<text fill="#fcd34d" font-family="Inter, sans-serif" font-size="14" text-anchor="middle" x="88" y="180">−</text>
+<circle cx="136" cy="175" fill="#0c1220" r="9" stroke="#f59e0b" stroke-width="1.5"></circle>
+<text fill="#fcd34d" font-family="Inter, sans-serif" font-size="14" text-anchor="middle" x="136" y="180">−</text>
+<circle cx="184" cy="175" fill="#0c1220" r="9" stroke="#f59e0b" stroke-width="1.5"></circle>
+<text fill="#fcd34d" font-family="Inter, sans-serif" font-size="14" text-anchor="middle" x="184" y="180">−</text>
+<rect fill="#14532d" height="40" stroke="#4ade80" stroke-width="1.5" width="44" x="36" y="198"></rect>
+<rect fill="#14532d" height="40" stroke="#4ade80" stroke-width="1.5" width="44" x="84" y="198"></rect>
+<rect fill="#14532d" height="40" stroke="#4ade80" stroke-width="1.5" width="44" x="132" y="198"></rect>
+<rect fill="#14532d" height="40" stroke="#4ade80" stroke-width="1.5" width="44" x="180" y="198"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" text-anchor="middle" x="58" y="223">x<tspan dy="-4" font-size="9">0</tspan></text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" text-anchor="middle" x="106" y="223">x<tspan dy="-4" font-size="9">1</tspan></text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" text-anchor="middle" x="154" y="223">x<tspan dy="-4" font-size="9">2</tspan></text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" text-anchor="middle" x="202" y="223">x<tspan dy="-4" font-size="9">3</tspan></text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12" x="36" y="258">Seven coefficient slots in, four out: the canonical representative has degree at most 3.</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="16" font-weight="600" x="404" y="76">x<tspan dy="-6" font-size="11">4</tspan><tspan dx="4" dy="6">≡ −1</tspan></text>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13" x="404" y="102">so x<tspan dy="-5" font-size="9">4+i</tspan><tspan dx="3" dy="5">≡ −x</tspan><tspan dy="-5" font-size="9">i</tspan></text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="12" x="404" y="136">Every term of degree 4 or more folds</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="12" x="404" y="154">onto degree i with its sign flipped.</text>
+<text fill="#94a3b8" font-family="Inter, sans-serif" font-size="12" x="404" y="172">Nothing is discarded.</text>
+</svg>

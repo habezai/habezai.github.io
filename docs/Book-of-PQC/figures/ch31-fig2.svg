@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="ch31-fig2-desc" aria-labelledby="ch31-fig2-title" height="380" role="img" viewBox="0 0 760 380" width="760" xmlns="http://www.w3.org/2000/svg">
+<title id="ch31-fig2-title">Per-layer quantum-safety classification.</title>
+<desc id="ch31-fig2-desc">A 4-by-4 grid with the four layers as rows and four attack models as columns: classical, Shor, Grover and BHT, QROM Fiat-Shamir. Cells are colored green (no action needed), amber (parameter bump or pending concrete-parameter accounting), red (structural replacement needed), or gray (inherits the posture of the L2 cell above). L1 is uniformly green. L2 is green classically, red for pairing and DLP commitments under Shor, amber for hash-based commitments under Grover and BHT, and amber for FRI where formal Fiat-Shamir results exist and concrete-parameter accounting is system-specific. L3 cells inherit L2's posture, and read safe under the classical column. L4 is green and reads ROM safe classically, red under Shor for the CRS case because Groth16's non-interactivity is the structured reference string and its trapdoor is a set of discrete logarithms Shor recovers, with the cell noting that Shor is not applicable to Fiat-Shamir over a hash-based commitment, amber at the grinding margin under Grover and Brassard-Høyer-Tapp, and amber under Fiat-Shamir in the QROM where the available reduction depends on the protocol shape.</desc>
+<rect fill="#0f172a" height="380" width="760" x="0" y="0"></rect>
+<g fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13" text-anchor="middle">
+<text font-weight="600" x="235" y="44">Classical</text>
+<text font-weight="600" x="380" y="44">Shor</text>
+<text font-weight="600" x="525" y="44">Grover / BHT</text>
+<text font-weight="600" x="670" y="44">QROM FS</text>
+</g>
+<g fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13" text-anchor="end">
+<text font-weight="600" x="140" y="96">L1 Arithmetization</text>
+<text font-weight="600" x="140" y="166">L2 Commitment</text>
+<text font-weight="600" x="140" y="236">L3 Protocol logic</text>
+<text font-weight="600" x="140" y="306">L4 Non-interactivity</text>
+</g>
+<!-- L1 row: safe across -->
+<rect fill="#14532d" height="44" stroke="#22c55e" width="150" x="160" y="74"></rect><text fill="#bbf7d0" font-family="Inter" font-size="12" text-anchor="middle" x="235" y="102">safe</text>
+<rect fill="#14532d" height="44" stroke="#22c55e" width="140" x="310" y="74"></rect><text fill="#bbf7d0" font-family="Inter" font-size="12" text-anchor="middle" x="380" y="102">safe</text>
+<rect fill="#14532d" height="44" stroke="#22c55e" width="150" x="450" y="74"></rect><text fill="#bbf7d0" font-family="Inter" font-size="12" text-anchor="middle" x="525" y="102">safe</text>
+<rect fill="#14532d" height="44" stroke="#22c55e" width="140" x="600" y="74"></rect><text fill="#bbf7d0" font-family="Inter" font-size="12" text-anchor="middle" x="670" y="102">safe</text>
+<!-- L2 row -->
+<rect fill="#14532d" height="44" stroke="#22c55e" width="150" x="160" y="144"></rect><text fill="#bbf7d0" font-family="Inter" font-size="12" text-anchor="middle" x="235" y="172">safe</text>
+<rect fill="#7f1d1d" height="44" stroke="#b91c1c" width="140" x="310" y="144"></rect><text fill="#fecaca" font-family="Inter" font-size="12" text-anchor="middle" x="380" y="172">pairing / DLP broken</text>
+<rect fill="#78350f" height="44" stroke="#b45309" width="150" x="450" y="144"></rect><text fill="#fed7aa" font-family="Inter" font-size="12" text-anchor="middle" x="525" y="172">hash-based weakened</text>
+<rect fill="#78350f" height="44" stroke="#b45309" width="140" x="600" y="144"></rect><text fill="#fed7aa" font-family="Inter" font-size="11" text-anchor="middle" x="670" y="166">FRI: formal FS results;</text><text fill="#fed7aa" font-family="Inter" font-size="11" text-anchor="middle" x="670" y="180">concrete params pending</text>
+<!-- L3 row: inherits L2 -->
+<rect fill="#14532d" height="44" stroke="#22c55e" width="150" x="160" y="214"></rect><text fill="#bbf7d0" font-family="Inter" font-size="12" text-anchor="middle" x="235" y="242">safe</text>
+<rect fill="#334155" height="44" stroke="#64748b" width="140" x="310" y="214"></rect><text fill="#cbd5e1" font-family="Inter" font-size="12" text-anchor="middle" x="380" y="242">inherits L2</text>
+<rect fill="#334155" height="44" stroke="#64748b" width="150" x="450" y="214"></rect><text fill="#cbd5e1" font-family="Inter" font-size="12" text-anchor="middle" x="525" y="242">inherits L2</text>
+<rect fill="#334155" height="44" stroke="#64748b" width="140" x="600" y="214"></rect><text fill="#cbd5e1" font-family="Inter" font-size="12" text-anchor="middle" x="670" y="242">inherits L2</text>
+<!-- L4 row -->
+<rect fill="#14532d" height="44" stroke="#22c55e" width="150" x="160" y="284"></rect><text fill="#bbf7d0" font-family="Inter" font-size="12" text-anchor="middle" x="235" y="312">ROM safe</text>
+<rect fill="#7f1d1d" height="44" stroke="#b91c1c" width="140" x="310" y="284"></rect><text fill="#fecaca" font-family="Inter" font-size="11" text-anchor="middle" x="380" y="306">CRS trapdoor (Groth16)</text><text fill="#fecaca" font-family="Inter" font-size="11" text-anchor="middle" x="380" y="320">n/a for hash-based FS</text>
+<rect fill="#78350f" height="44" stroke="#b45309" width="150" x="450" y="284"></rect><text fill="#fed7aa" font-family="Inter" font-size="12" text-anchor="middle" x="525" y="312">grinding margin</text>
+<rect fill="#78350f" height="44" stroke="#b45309" width="140" x="600" y="284"></rect><text fill="#fed7aa" font-family="Inter" font-size="11" text-anchor="middle" x="670" y="306">QROM proof</text><text fill="#fed7aa" font-family="Inter" font-size="11" text-anchor="middle" x="670" y="320">shape-dependent</text>
+</svg>

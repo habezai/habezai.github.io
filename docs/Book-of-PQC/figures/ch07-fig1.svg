@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="ch07-fig1-desc" aria-labelledby="ch07-fig1-title" height="480" role="img" viewBox="0 0 720 480" width="720" xmlns="http://www.w3.org/2000/svg">
+<title id="ch07-fig1-title">A 2D lattice with basis vectors and fundamental parallelepiped</title>
+<desc id="ch07-fig1-desc">A two-dimensional integer lattice is drawn with the origin at the center of the figure. Lattice points appear as small light circles at several integer combinations of the two basis vectors b1 equal to (3, 1) and b2 equal to (1, 2). Two arrows from the origin show the basis vectors. A shaded parallelogram with vertices at the origin, b1, b1 plus b2 equal to (4, 3), and b2 is the fundamental parallelepiped of the basis; its area is 5 and no lattice point lies strictly inside it. The four shortest nonzero lattice vectors are plus or minus (1, 2) and plus or minus (2, negative 1), all of length square root of 5. Faint axis lines mark the x and y axes as a reference grid.</desc>
+<defs>
+<marker id="arrow-amber-ch07" markerHeight="7" markerWidth="7" orient="auto" refX="9" refY="5" viewBox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b"></path>
+</marker>
+</defs>
+<rect fill="#0c1220" height="480" width="720" x="0" y="0"></rect>
+<!-- Axes -->
+<line stroke="#1f2937" stroke-width="1" x1="40" x2="680" y1="240" y2="240"></line>
+<line stroke="#1f2937" stroke-width="1" x1="360" x2="360" y1="40" y2="440"></line>
+<!-- Lattice points at integer combinations B1 @ (i, j) for i, j in -2..2 -->
+<!-- Screen coordinates: (360 + 50*(3 i + j), 240 - 50*(i + 2 j)). -->
+<circle cx="60" cy="340" fill="#cbd5e1" r="4"></circle>
+<circle cx="110" cy="240" fill="#cbd5e1" r="4"></circle>
+<circle cx="160" cy="140" fill="#cbd5e1" r="4"></circle>
+<circle cx="160" cy="390" fill="#cbd5e1" r="4"></circle>
+<circle cx="210" cy="290" fill="#cbd5e1" r="4"></circle>
+<circle cx="260" cy="190" fill="#cbd5e1" r="4"></circle>
+<circle cx="310" cy="90" fill="#cbd5e1" r="4"></circle>
+<circle cx="260" cy="440" fill="#cbd5e1" r="4"></circle>
+<circle cx="310" cy="340" fill="#cbd5e1" r="4"></circle>
+<circle cx="410" cy="140" fill="#cbd5e1" r="4"></circle>
+<circle cx="460" cy="40" fill="#cbd5e1" r="4"></circle>
+<circle cx="410" cy="390" fill="#cbd5e1" r="4"></circle>
+<circle cx="460" cy="290" fill="#cbd5e1" r="4"></circle>
+<circle cx="510" cy="190" fill="#cbd5e1" r="4"></circle>
+<circle cx="560" cy="90" fill="#cbd5e1" r="4"></circle>
+<circle cx="560" cy="340" fill="#cbd5e1" r="4"></circle>
+<circle cx="610" cy="240" fill="#cbd5e1" r="4"></circle>
+<circle cx="660" cy="140" fill="#cbd5e1" r="4"></circle>
+<!-- Origin -->
+<circle cx="360" cy="240" fill="#fcd34d" r="5"></circle>
+<!-- Fundamental parallelepiped with vertices (0,0), b1, b1+b2, b2 -->
+<!-- Screen: (360, 240), (510, 190), (560, 90), (410, 140) -->
+<polygon fill="#f59e0b" fill-opacity="0.18" points="360,240 510,190 560,90 410,140" stroke="#f59e0b" stroke-width="1.5"></polygon>
+<!-- Basis arrows and labels -->
+<line marker-end="url(#arrow-amber-ch07)" stroke="#f59e0b" stroke-width="2.5" x1="360" x2="510" y1="240" y2="190"></line>
+<text fill="#fcd34d" font-family="Inter, sans-serif" font-size="14" font-weight="600" x="540" y="210">b_1 = (3, 1)</text>
+<line marker-end="url(#arrow-amber-ch07)" stroke="#f59e0b" stroke-width="2.5" x1="360" x2="410" y1="240" y2="140"></line>
+<text fill="#fcd34d" font-family="Inter, sans-serif" font-size="14" font-weight="600" x="418" y="128">b_2 = (1, 2)</text>
+<!-- Caption -->
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" x="360" y="460">Lattice L with basis (b_1, b_2) and shaded fundamental parallelepiped of area 5.</text>
+</svg>

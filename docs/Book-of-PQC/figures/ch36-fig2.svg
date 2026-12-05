@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-describedby="fig36-2-desc" aria-labelledby="fig36-2-title" height="360" role="img" viewBox="0 0 720 360" width="720" xmlns="http://www.w3.org/2000/svg">
+<title id="fig36-2-title">Blockchain cryptographic-surface map</title>
+<desc id="fig36-2-desc">Five surface boxes connected to a central box labelled chain-tip block: transaction at top left (ECDSA-secp256k1), consensus at top right (BLS-BLS12-381), wallet at bottom left (ECDSA-secp256k1 under BIP-32 derivation), on-chain verifier at bottom right (SHA-256 in FRI STARK), and governance below center (Schnorr-secp256k1 at 5-of-9). Each box names its surface and its deployed primitive. Four boxes are red, the legend's Shor-vulnerable class: transaction, consensus, wallet and governance. One box is amber, the legend's hash-quantum-degraded class: the on-chain verifier.</desc>
+<rect fill="#0c1220" height="360" width="720" x="0" y="0"></rect>
+<!-- Center block -->
+<rect fill="#1e3a8a" height="50" stroke="#60a5fa" stroke-width="1.5" width="110" x="305" y="155"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="360" y="186">chain-tip block</text>
+<!-- Connectors (drawn first so the boxes overlay them) -->
+<line stroke="#475569" stroke-width="1" x1="180" x2="305" y1="80" y2="155"></line>
+<line stroke="#475569" stroke-width="1" x1="540" x2="415" y1="80" y2="155"></line>
+<line stroke="#475569" stroke-width="1" x1="180" x2="305" y1="280" y2="205"></line>
+<line stroke="#475569" stroke-width="1" x1="540" x2="415" y1="280" y2="205"></line>
+<line stroke="#475569" stroke-width="1" x1="360" x2="360" y1="320" y2="205"></line>
+<!-- transaction (top-left) -->
+<rect fill="#7f1d1d" height="50" stroke="#e05555" stroke-width="1.5" width="200" x="80" y="55"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="180" y="80">transaction</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="180" y="96">ECDSA-secp256k1</text>
+<!-- consensus (top-right) -->
+<rect fill="#7f1d1d" height="50" stroke="#e05555" stroke-width="1.5" width="200" x="440" y="55"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="540" y="80">consensus</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="540" y="96">BLS-BLS12-381</text>
+<!-- wallet (bottom-left) -->
+<rect fill="#7f1d1d" height="50" stroke="#e05555" stroke-width="1.5" width="200" x="80" y="255"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="180" y="280">wallet</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="180" y="296">ECDSA-secp256k1 (BIP-32)</text>
+<!-- on-chain-verifier (bottom-right) -->
+<rect fill="#92400e" height="50" stroke="#d4940a" stroke-width="1.5" width="200" x="440" y="255"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="540" y="280">on-chain verifier</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="540" y="296">SHA-256 in FRI STARK</text>
+<!-- governance (bottom center) -->
+<rect fill="#7f1d1d" height="40" stroke="#e05555" stroke-width="1.5" width="200" x="260" y="320"></rect>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="360" y="338">governance</text>
+<text fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="360" y="354">Schnorr-secp256k1 (5-of-9)</text>
+<!-- Legend -->
+<rect fill="#7f1d1d" height="14" stroke="#e05555" stroke-width="1" width="14" x="545" y="15"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" x="563" y="27">Shor-vulnerable</text>
+<rect fill="#92400e" height="14" stroke="#d4940a" stroke-width="1" width="14" x="545" y="33"></rect>
+<text fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" x="563" y="45">hash-quantum-degraded</text>
+</svg>
