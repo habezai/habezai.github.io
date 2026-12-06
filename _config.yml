@@ -79,3 +79,7 @@ defaults:
       type: "pages"
     values:
       layout: "default"
+  - scope:
+      path: "docs/Book-of-PQC"
+    values:
+      math: katex
