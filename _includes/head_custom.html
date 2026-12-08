@@ -9,3 +9,20 @@
   {% when "mathjax" %}
     {% include mathjax.html %}
 {% endcase %}
+
+{% comment %}
+  交互式 Python 代码块：可编辑 / 可运行 / 输出可打印。
+  页面加载时只引入约 12 KB 的脚本，Pyodide 运行时要等第一次点“运行”才下载。
+  整页关闭：front matter 写 interactive_code: false
+{% endcomment %}
+{% assign interactive_code = site.interactive_code.enabled %}
+{% if page.interactive_code == false %}
+  {% assign interactive_code = false %}
+{% endif %}
+{% if interactive_code %}
+  {% assign pyodide_index_url = site.interactive_code.pyodide_index_url | default: "https://cdn.jsdelivr.net/pyodide/v0.29.5/full/" %}
+  <script defer
+          src="{{ '/assets/js/interactive-code.js' | relative_url }}"
+          data-worker-url="{{ '/assets/js/interactive-code-worker.js' | relative_url }}"
+          data-pyodide-index-url="{{ pyodide_index_url }}"></script>
+{% endif %}

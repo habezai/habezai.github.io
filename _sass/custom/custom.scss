@@ -65,3 +65,222 @@ html {
     display: none;
   }
 }
+
+// ==========================================================================
+// 交互式 Python 代码块（可编辑 / 可运行 / 输出可打印）
+// 结构、状态与文案见 assets/js/interactive-code.js
+// ==========================================================================
+.ic-block {
+  border: $border $border-color;
+  border-radius: $border-radius;
+  overflow: hidden;
+
+  // 主题自带的复制按钮由工具栏统一替代，避免两个按钮叠在同一角
+  > button {
+    display: none !important;
+  }
+
+  // 外框交给 .ic-block，代码区只保留内边距
+  > .highlight {
+    border: 0;
+    border-radius: 0;
+  }
+
+  // 编辑态交给 textarea 自己滚动，避免出现双向滚动条
+  &.ic-editing > .highlight {
+    overflow: hidden;
+  }
+
+  // ------------------------------------------------------------------ 工具栏
+  .ic-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $sp-1;
+    padding: $sp-1 $sp-2;
+    border-bottom: $border $border-color;
+    background-color: $grey-lt-000;
+  }
+
+  .ic-lang {
+    margin-right: auto;
+    color: $grey-dk-000;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    user-select: none;
+  }
+
+  .ic-badge {
+    padding: 0 $sp-1;
+    border-radius: 2px;
+    background-color: $yellow-100;
+    color: $grey-dk-200;
+    font-size: 0.7rem;
+    line-height: 1.6;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .ic-btn {
+    padding: 0 $sp-2;
+    border: $border $border-color;
+    border-radius: $border-radius;
+    background-color: $white;
+    color: $body-text-color;
+    font-family: inherit;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    cursor: pointer;
+
+    &:hover:not([disabled]) {
+      border-color: $link-color;
+      color: $link-color;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $link-color;
+      outline-offset: 1px;
+    }
+
+    &[disabled] {
+      opacity: 0.45;
+      cursor: default;
+    }
+  }
+
+  .ic-btn--primary {
+    border-color: $link-color;
+    background-color: $link-color;
+    color: $white;
+
+    &:hover:not([disabled]) {
+      color: $white;
+      filter: brightness(1.12);
+    }
+  }
+
+  .ic-btn--stop {
+    border-color: $red-200;
+    background-color: $red-200;
+    color: $white;
+
+    &:hover:not([disabled]) {
+      border-color: $red-300;
+      color: $white;
+    }
+  }
+
+  // -------------------------------------------------------------------- 编辑器
+  .ic-editor {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 8em;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    resize: vertical;
+    background-color: transparent;
+    color: $body-text-color;
+    font-family: $mono-font-family;
+    font-size: 1em;
+    line-height: 1.6;
+    tab-size: 4;
+    -moz-tab-size: 4;
+    overflow: auto;
+  }
+
+  // -------------------------------------------------------------------- 输出
+  .ic-output {
+    border-top: $border $border-color;
+    background-color: $grey-lt-000;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .ic-output-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 $sp-1;
+    padding: 1px $sp-2;
+    border-bottom: $border $border-color;
+    color: $grey-dk-100;
+    font-size: 0.8rem;
+  }
+
+  .ic-output-title {
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .ic-output-status {
+    flex: 0 1 auto;
+    min-width: 0;
+    margin-left: auto;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+
+    &.is-pending {
+      color: $grey-dk-000;
+    }
+
+    &.is-ok {
+      color: $green-200;
+    }
+
+    &.is-error {
+      color: $red-300;
+    }
+  }
+
+  .ic-output-body {
+    max-height: 26em;
+    margin: 0;
+    padding: $sp-2;
+    overflow: auto;
+    border: 0;
+    background-color: transparent;
+    color: $body-text-color;
+    font-family: $mono-font-family;
+    font-size: 0.9em;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .ic-out-err {
+    color: $red-300;
+  }
+
+  .ic-out-hint {
+    color: $grey-dk-000;
+    font-style: italic;
+  }
+}
+
+// 打印：去掉工具栏，把输出完整展开，一次 Ctrl+P 就能拿到「代码 + 结果」
+@media print {
+  .ic-block {
+    .ic-bar {
+      display: none !important;
+    }
+
+    .ic-editor {
+      min-height: 0;
+      resize: none;
+      overflow: visible;
+    }
+
+    .ic-output-body {
+      max-height: none;
+      overflow: visible;
+    }
+  }
+}

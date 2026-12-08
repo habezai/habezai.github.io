@@ -88,3 +88,59 @@ bundler -v
 
 ## 5.在不同的平台上发布你构建的网站
 只需要上传`_site`目录下的所有文件。
+
+## 6.交互式 Python 代码块
+
+正文里用 `python`（简写 `py` 也行）作为代码块的语言标记，就会自动升级成「可编辑 + 可运行 + 输出可打印」的互动块：
+
+- 代码块顶部是工具栏：左侧标示语言，右侧四个按钮 **运行 / 编辑 / 复制 / 重置**。
+- 点「运行」会真的在浏览器里执行这段 Python，下面弹出「输出」面板：`print` 的结果、异常的 traceback（已剔除 Pyodide 内部栈帧，只留你代码的行号）都显示在这里，右上角标注耗时。
+- 点「编辑」把高亮代码换成可直接改写的输入框：`Tab` 缩进 4 空格，`Shift + Tab` 退格，`Ctrl / ⌘ + Enter` 直接运行。
+- 改过的代码块会显示黄色「已修改」角标，内容按「页面路径 + 块序号」存进浏览器 localStorage，刷新还在；点「重置」恢复文章原文并清掉本地副本。
+- 按 `Ctrl + P` 打印时工具栏自动隐藏，代码与输出完整展开，可以直接打印或导出 PDF。
+
+运行机制有三个要点：
+
+| 要点 | 说明 |
+| --- | --- |
+| 按需加载 | 页面只多一个约 12 KB 的脚本；Python 运行时（Pyodide，约 10 MB）等第一次点「运行」才从 CDN 下载，之后走浏览器缓存。只读不跑，就零额外流量。 |
+| 隔离执行 | 代码跑在 Web Worker 里，写成 `while True:` 也只卡住后台线程，页面照常滚动；点「停止」立即终止，下一次运行会自动重建运行时。 |
+| 共享命名空间 | 同一页所有代码块共用一个 Python 全局命名空间：先运行前面的块，后面的块就能直接用它的函数和常量。 |
+
+单个代码块关闭互动 —— 在围栏结束之后单独写一行属性列表：
+
+````markdown
+```python
+print("这一块保持静态高亮")
+```
+{: .no-run }
+````
+
+整页关闭 —— front matter 里加一行：
+
+````markdown
+---
+title: 某个不想带交互的页面
+interactive_code: false
+---
+````
+
+换运行时来源 —— `_config.yml`：
+
+````yaml
+interactive_code:
+  enabled: true
+  pyodide_index_url: "https://cdn.jsdelivr.net/pyodide/v0.29.5/full/"
+````
+
+把 Pyodide 的整套文件（`pyodide.js`、`pyodide.asm.js`、`pyodide.asm.wasm`、`python_stdlib.zip`、`pyodide-lock.json`）放进站点目录，再把 `pyodide_index_url` 指向它（结尾必须带斜杠），就变成完全自托管，不依赖外部 CDN。
+
+实现位置：`assets/js/interactive-code.js`（界面与状态）、`assets/js/interactive-code-worker.js`（Pyodide Worker）、`_sass/custom/custom.scss` 里的「交互式 Python 代码块」一节。
+
+下面这一段可以直接试：
+
+```python
+print("改我一行，再点运行")
+for i in range(3):
+    print("第", i + 1, "次")
+```
