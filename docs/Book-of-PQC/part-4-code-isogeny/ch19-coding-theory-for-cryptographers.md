@@ -115,11 +115,11 @@ print("syndrome:", s)
 
 **生成矩阵。** 一个 $k \times n$ 的矩阵 $G$，其各行构成 $C$ 的一组基。每个码字都是各行唯一的线性组合：对某个 $m \in \mathrm{GF}(2)^k$ 有 $c = m \cdot G$。处于**系统形式**的生成矩阵 $G = [I_k \mid P]$ 把消息嵌入前 $k$ 个位置，并追加 $n - k$ 个校验位（MacWilliams &amp; Sloane, 1977, 第 1 章第 2 节）。
 
-**校验矩阵。** 一个 $(n - k) \times n$ 的矩阵 $H$，满足 $C = \ker(H) = \{v \in \mathrm{GF}(2)^n : H \cdot v^T = 0\}$。在系统形式下 $H = [A \mid I_{n-k}]$，其中 $A = P^T$。由于 $A^T = (P^T)^T = P$，乘积为 $\mathrm{GF}(2)$ 上的 $G \cdot H^T = I_k \cdot A^T + P \cdot I_{n-k} = P + P = 0$，因为特征 2 中 $x + x = 0$。关系式 $G \cdot H^T = 0$ 就是定义性约束：$G$ 的每一行都满足所有校验式（MacWilliams &amp; Sloane, 1977, 第 1 章第 1 节和第 2 节）。
+**校验矩阵。** 一个 $(n - k) \times n$ 的矩阵 $H$，满足 $C = \ker(H) = \\{v \in \mathrm{GF}(2)^n : H \cdot v^T = 0\\}$。在系统形式下 $H = [A \mid I_{n-k}]$，其中 $A = P^T$。由于 $A^T = (P^T)^T = P$，乘积为 $\mathrm{GF}(2)$ 上的 $G \cdot H^T = I_k \cdot A^T + P \cdot I_{n-k} = P + P = 0$，因为特征 2 中 $x + x = 0$。关系式 $G \cdot H^T = 0$ 就是定义性约束：$G$ 的每一行都满足所有校验式（MacWilliams &amp; Sloane, 1977, 第 1 章第 1 节和第 2 节）。
 
 **伴随式。** 对接收字 $r = c + e$（其中 $c$ 是发送的码字，$e$ 是错误图样），伴随式为 $s = H \cdot r^T = H \cdot e^T$。伴随式只依赖于错误，而与发送的是哪个码字无关。两个具有相同伴随式的接收字相差一个码字。
 
-**最小距离。** 线性码的最小距离为 $d(C) = \min\{\mathrm{wt}(c) : c \in C,\, c \neq 0\}$，其中 $\mathrm{wt}(c)$ 是汉明重量（非零坐标的个数）。对线性码而言，最小距离等于某个非零码字的最小重量，因为 $\mathrm{dist}(c_1, c_2) = \mathrm{wt}(c_1 - c_2)$ 而 $c_1 - c_2$ 本身也是码字（MacWilliams &amp; Sloane, 1977, 第 1 章定理 1）。
+**最小距离。** 线性码的最小距离为 $d(C) = \min\\{\mathrm{wt}(c) : c \in C,\, c \neq 0\\}$，其中 $\mathrm{wt}(c)$ 是汉明重量（非零坐标的个数）。对线性码而言，最小距离等于某个非零码字的最小重量，因为 $\mathrm{dist}(c_1, c_2) = \mathrm{wt}(c_1 - c_2)$ 而 $c_1 - c_2$ 本身也是码字（MacWilliams &amp; Sloane, 1977, 第 1 章定理 1）。
 
 **纠错能力。** 一个 $[n, k, d]$ 码最多能纠正 $t = \lfloor(d-1)/2\rfloor$ 个错误。译码器寻找与接收字最接近的码字。如果至多翻转了 $t$ 位，最近的码字就是发送的那个。
 
@@ -287,7 +287,7 @@ print(f"mceliece6960119: 2^{exp_mce2:.1f} iterations")
 
 二元 Goppa 码是一类带有隐藏代数结构的码，该结构使知道结构的人能够高效译码，而校验矩阵在外人看来像是随机的。这正是 McEliece 1978 年密码系统背后的陷门（McEliece, 1978）。
 
-其构造使用扩域。固定 $m \geq 1$ 并在 $\mathrm{GF}(2^m)$ 中工作。选取 $\mathrm{GF}(2^m)$ 上一个 $t$ 次不可约多项式 $g(x)$，以及一个由 $\mathrm{GF}(2^m)$ 中 $n$ 个互不相同、且不是 $g$ 的根的元素组成的支撑集 $L = \{\alpha_0, \alpha_1, \ldots, \alpha_{n-1}\}$。二元 Goppa 码 $\Gamma(L, g)$ 定义为：
+其构造使用扩域。固定 $m \geq 1$ 并在 $\mathrm{GF}(2^m)$ 中工作。选取 $\mathrm{GF}(2^m)$ 上一个 $t$ 次不可约多项式 $g(x)$，以及一个由 $\mathrm{GF}(2^m)$ 中 $n$ 个互不相同、且不是 $g$ 的根的元素组成的支撑集 $L = \\{\alpha_0, \alpha_1, \ldots, \alpha_{n-1}\\}$。二元 Goppa 码 $\Gamma(L, g)$ 定义为：
 
 $$
 \Gamma(L, g) = \left\{c \in \mathrm{GF}(2)^n \;:\; \sum_{i=0}^{n-1} \frac{c_i}{x - \alpha_i} \equiv 0 \pmod{g(x)}\right\}.
@@ -295,7 +295,7 @@ $$
 
 该码的参数为 $[n,\, \geq n - mt,\, \geq 2t + 1]$，最多纠正 $t$ 个错误（MacWilliams &amp; Sloane, 1977, 第 12 章第 3 节）。在给定 $g(x)$ 和 $L$ 的前提下，Patterson 算法可在多项式时间内译码 $\Gamma(L, g)$（Patterson, 1975）。在没有 $g(x)$ 和支撑集 $L$ 的情况下，二元校验矩阵被设计得看起来像一个随机的 $(mt) \times n$ 二元矩阵，而通用的伴随式译码（它是指数级的）构成了攻击的基准。攻击者也可能利用隐藏的 Goppa 结构。因此安全性建立在两条腿之上：随机外观码译码的平均情形困难性，以及不存在能恢复或利用隐藏 Goppa 结构的有效攻击。第 20 章将探讨 Classic McEliece 的结构性方面。
 
-最小的具体例子使用 $m = 3$（因此 $\mathrm{GF}(2^3) = \mathrm{GF}(8)$）和 $t = 1$。域 $\mathrm{GF}(8) = \mathrm{GF}(2)[x]/(x^3 + x + 1)$ 有 8 个元素（0 到 7）。取 $g(x) = x - \alpha$，其中 $\alpha$ 为某个根，并令 $L$ 为 $\mathrm{GF}(8)$ 中排除 $\alpha$ 的 7 个元素。取 $\alpha = 3$、$L = \{0, 1, 2, 4, 5, 6, 7\}$，支撑集有 $n = 7$ 个元素，码的参数为 $[7,\, \geq 7 - 3,\, \geq 3] = [7,\, \geq 4,\, \geq 3]$。校验矩阵为 $3 \times 7$，元素为 $H_j = 1/(\alpha_j \oplus \alpha)$ 展开为二进制：
+最小的具体例子使用 $m = 3$（因此 $\mathrm{GF}(2^3) = \mathrm{GF}(8)$）和 $t = 1$。域 $\mathrm{GF}(8) = \mathrm{GF}(2)[x]/(x^3 + x + 1)$ 有 8 个元素（0 到 7）。取 $g(x) = x - \alpha$，其中 $\alpha$ 为某个根，并令 $L$ 为 $\mathrm{GF}(8)$ 中排除 $\alpha$ 的 7 个元素。取 $\alpha = 3$、$L = \\{0, 1, 2, 4, 5, 6, 7\\}$，支撑集有 $n = 7$ 个元素，码的参数为 $[7,\, \geq 7 - 3,\, \geq 3] = [7,\, \geq 4,\, \geq 3]$。校验矩阵为 $3 \times 7$，元素为 $H_j = 1/(\alpha_j \oplus \alpha)$ 展开为二进制：
 
 ```python
 def gf8_mul(a, b):

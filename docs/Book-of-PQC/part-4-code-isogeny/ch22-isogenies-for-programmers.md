@@ -42,7 +42,7 @@ SIDH（Supersingular Isogeny Diffie-Hellman）于 2011 年在这一困难假设�
 
 ## <a id="a-first-isogeny"></a>第一个同源
 
-$\mathbb{F}_{431}$ 上的曲线 $E_0: y^2 = x^3 + x$ 有 $432 = 2^4 \cdot 3^3$ 个有理点。点 $T = (0, 0)$ 满足 $2T = \mathcal{O}$（它是一个 2-挠点，因为 $y_T = 0$ 迫使切线垂直）。核为 $H = \{\mathcal{O}, T\}$，因此 Velu 求和只有一个非平凡项。
+$\mathbb{F}_{431}$ 上的曲线 $E_0: y^2 = x^3 + x$ 有 $432 = 2^4 \cdot 3^3$ 个有理点。点 $T = (0, 0)$ 满足 $2T = \mathcal{O}$（它是一个 2-挠点，因为 $y_T = 0$ 迫使切线垂直）。核为 $H = \\{\mathcal{O}, T\\}$，因此 Velu 求和只有一个非平凡项。
 
 该公式等价于 Velu 的原始公式（Vélu, 1971）。另见（Silverman, 2009 注记 III.4.13.3）。对于核 $S$ 和一个点 $Q \notin S$，
 
@@ -217,7 +217,7 @@ print(f"j(E_0/<P3>) = {j_inv(a3, b3, p)}")
 
 同源 $\phi: E_1 \to E_2$ 是椭圆曲线之间的非常值有理映射，且把单位元送到单位元。由于它是满足 $\phi(\mathcal{O}) = \mathcal{O}$ 的有理映射，它自动是群同态：对所有 $P, Q \in E_1$ 有 $\phi(P + Q) = \phi(P) + \phi(Q)$（Silverman, 2009 定理 III.4.8）。
 
-核 $\ker(\phi) = \{P \in E_1 : \phi(P) = \mathcal{O}\}$ 是 $E_1$ 的有限子群。逆命题成立：对每个有限子群 $H \subseteq E$，存在唯一的（在目标曲线同构意义下）可分同源 $\phi: E \to E/H$，满足 $\ker(\phi) = H$（Silverman, 2009 命题 III.4.12）。子群决定了同源。
+核 $\ker(\phi) = \\{P \in E_1 : \phi(P) = \mathcal{O}\\}$ 是 $E_1$ 的有限子群。逆命题成立：对每个有限子群 $H \subseteq E$，存在唯一的（在目标曲线同构意义下）可分同源 $\phi: E \to E/H$，满足 $\ker(\phi) = H$（Silverman, 2009 命题 III.4.12）。子群决定了同源。
 
 ### <a id="degree-and-the-dual"></a>次数与对偶
 
@@ -241,13 +241,13 @@ $$
 \phi(Q) = \Bigl(x_Q + \sum_{R \in H^*} [x_{Q+R} - x_R],\; y_Q + \sum_{R \in H^*} [y_{Q+R} - y_R]\Bigr)
 $$
 
-其中 $H^* = H \setminus \{\mathcal{O}\}$。这需要在源曲线上进行 $|H| - 1$ 次点加法。对于阶为 $\ell$ 的核，代价是 $O(\ell)$ 次域运算。
+其中 $H^{\ast} = H \setminus \\{\mathcal{O}\\}$。这需要在源曲线上进行 $|H| - 1$ 次点加法。对于阶为 $\ell$ 的核，代价是 $O(\ell)$ 次域运算。
 
 ### <a id="supersingular-curves-and-their-graph"></a>超奇异曲线及其图
 
 当 $p > 3$ 时，$\mathbb{F}_p$ 上的椭圆曲线 $E$ 是超奇异的，当且仅当 Frobenius 迹为零，等价地 $\#E(\mathbb{F}_p) = p + 1$（Silverman, 2009 练习 V.5.10a 和 V.5.10b）（见第 3 章）。本章在 $p = 431 > 3$ 下工作，因此该判据直接适用。
 
-在 $\mathbb{F}_{p^2}$ 上，超奇异 j 不变量的数量为 $\lfloor p/12 \rfloor + \varepsilon$，其中 $\varepsilon \in \{0, 1, 2\}$ 取决于 $p \bmod 12$（Silverman, 2009 定理 V.4.1c）。对于 $p = 431 \equiv 11 \pmod{12}$，$\lfloor 431/12 \rfloor = 35$ 且 $\varepsilon = 2$，总数为 37。
+在 $\mathbb{F}_{p^2}$ 上，超奇异 j 不变量的数量为 $\lfloor p/12 \rfloor + \varepsilon$，其中 $\varepsilon \in \\{0, 1, 2\\}$ 取决于 $p \bmod 12$（Silverman, 2009 定理 V.4.1c）。对于 $p = 431 \equiv 11 \pmod{12}$，$\lfloor 431/12 \rfloor = 35$ 且 $\varepsilon = 2$，总数为 37。
 
 固定一个素数 $\ell \neq p$。$\ell$-同源图以 $\mathbb{F}_{p^2}$ 上的超奇异 j 不变量为顶点、以 $\ell$-同源为边。挠子群 $E[\ell] \cong (\mathbb{Z}/\ell\mathbb{Z})^2$ 恰好有 $\ell + 1$ 个阶为 $\ell$ 的循环子群（每个对应 $\mathbb{P}^1(\mathbb{F}_\ell)$ 的一个点），因此每个顶点有 $\ell + 1$ 条出边（Silverman, 2009 推论 III.6.4）。对于 $\ell = 2$，该图是 3-正则的；对于 $\ell = 3$，它是 4-正则的。
 
@@ -267,7 +267,7 @@ $$
 
 ### <a id="why-fp2mathbbf_p2fp2"></a>为什么是 $\mathbb{F}_{p^2}$？
 
-曲线 $E_0: y^2 = x^3 + x$ 在 $\mathbb{F}_{431}$ 上有 $432 = 2^4 \cdot 3^3$ 个点。但完整的 $2^4$-挠子群 $E_0[16] \cong (\mathbb{Z}/16\mathbb{Z})^2$ 有 $256$ 个元素，其中大多数位于扩域 $\mathbb{F}_{431^2}$ 上。仅看在 $\mathbb{F}_{431}$ 上，2-挠是 ${% raw %}\{{\mathcal{O}, (0,0)}\}{% endraw %}$，阶为 2 的循环群（因为 $x^2 + 1$ 在模 431 下没有根，这是由于 $431 \equiv 3 \pmod{4}$）。
+曲线 $E_0: y^2 = x^3 + x$ 在 $\mathbb{F}_{431}$ 上有 $432 = 2^4 \cdot 3^3$ 个点。但完整的 $2^4$-挠子群 $E_0[16] \cong (\mathbb{Z}/16\mathbb{Z})^2$ 有 $256$ 个元素，其中大多数位于扩域 $\mathbb{F}_{431^2}$ 上。仅看在 $\mathbb{F}_{431}$ 上，2-挠是 ${% raw %}\\{{\mathcal{O}, (0,0)}\\}{% endraw %}$，阶为 2 的循环群（因为 $x^2 + 1$ 在模 431 下没有根，这是由于 $431 \equiv 3 \pmod{4}$）。
 
 SIDH 需要完整的 $\ell^e$-挠的独立生成元来定义密钥交换。这迫使算术进入 $\mathbb{F}_{p^2}$。我们将 $\mathbb{F}_{p^2} = \mathbb{F}_p[i]/(i^2+1)$ 表示为元素对 $(a, b)$，意为 $a + bi$。
 
@@ -303,7 +303,7 @@ print(fp2_mul(z, z_inv, p))
 
 ### <a id="endomorphism-rings-preview"></a>自同态环（预览）
 
-$\mathbb{F}_{p^2}$ 上超奇异曲线的自同态环是四元数代数 $B_{p,\infty}$ 中的一个极大序，该代数在 $p$ 和 $\infty$ 处分歧。Deuring 定理使反方向精确：$B_{p,\infty}$ 中极大序的共轭类对应于按 Galois 共轭取的超奇异 $j$ 不变量，即对应于数对 $\{j, j^p\}$，而非单个 $j$ 不变量（Deuring, 1941; Voight, 2021 引理 42.4.1）。第 23 章以 SQIsign 所需的形式陈述该定理，并在其上构建密钥生成与签名。
+$\mathbb{F}_{p^2}$ 上超奇异曲线的自同态环是四元数代数 $B_{p,\infty}$ 中的一个极大序，该代数在 $p$ 和 $\infty$ 处分歧。Deuring 定理使反方向精确：$B_{p,\infty}$ 中极大序的共轭类对应于按 Galois 共轭取的超奇异 $j$ 不变量，即对应于数对 $\\{j, j^p\\}$，而非单个 $j$ 不变量（Deuring, 1941; Voight, 2021 引理 42.4.1）。第 23 章以 SQIsign 所需的形式陈述该定理，并在其上构建密钥生成与签名。
 
 ## <a id="building-sidh-from-scratch"></a>从零构建 SIDH
 
@@ -451,9 +451,9 @@ print(velu_eval(P3, kernel_3, a0, p))
 SIDH（De Feo et al., 2014）是超奇异同源图上的一种 Diffie-Hellman 式密钥交换。设置如下：
 
 - 固定一个素数 $p = f \cdot 2^{e_A} \cdot 3^{e_B} - 1$，通常带一个小余因子 $f$（本章的玩具中 $f = 1$，因此 $p = 2^4 \cdot 3^3 - 1 = 431$），以及 $\mathbb{F}_{p^2}$ 上的一条超奇异曲线 $E_0$。
-- 固定分别生成 $E_0[2^{e_A}]$ 和 $E_0[3^{e_B}]$ 的挠基 $\{P_A, Q_A\}$ 与 $\{P_B, Q_B\}$。
+- 固定分别生成 $E_0[2^{e_A}]$ 和 $E_0[3^{e_B}]$ 的挠基 $\\{P_A, Q_A\\}$ 与 $\\{P_B, Q_B\\}$。
 
-Alice 选取秘密 $\alpha \in \{0, \ldots, 2^{e_A}-1\}$ 并计算：
+Alice 选取秘密 $\alpha \in \\{0, \ldots, 2^{e_A}-1\\}$ 并计算：
 
 1. 核生成元 $R_A = P_A + \alpha \cdot Q_A$（阶为 $2^{e_A}$）。
 2. 同源 $\phi_A: E_0 \to E_A = E_0/\langle R_A \rangle$。

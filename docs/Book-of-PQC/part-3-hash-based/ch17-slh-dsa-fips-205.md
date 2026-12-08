@@ -152,7 +152,7 @@ print(f"After set_type:  kp = {struct.unpack_from('>I', ad, 20)[0]}")
 
 ### ## <a id="tweakable-hash-functions"></a>可调哈希函数
 
-SLH-DSA 定义了六个哈希函数角色。其中四个——PRF、F、H 和 $\mathbf{T}_\ell$——把 ADRS 作为调节参数；$\mathbf{PRF}_{msg}$ 和 $\mathbf{H}_{msg}$ 则绑定随机化值、消息和公钥材料。FIPS 205 并未使用“可调（tweakable）”一词。F、H 和 $\mathbf{T}_\ell$ 的可调哈希形式来自 SPHINCS+ 框架（Aumasson et al., 2020）。对于 $n = 16$（安全类别 1）的 SHA2 参数集，六个角色都使用 SHA-256。对于 $n \in \{24, 32\}$（类别 3 和 5），F 和 PRF 使用 SHA-256，而 H、$\mathbf{T}_\ell$、$\mathbf{H}_{msg}$ 和 $\mathbf{PRF}_{msg}$ 改用 SHA-512（National Institute of Standards and Technology, 2024b）。
+SLH-DSA 定义了六个哈希函数角色。其中四个——PRF、F、H 和 $\mathbf{T}_\ell$——把 ADRS 作为调节参数；$\mathbf{PRF}_{msg}$ 和 $\mathbf{H}_{msg}$ 则绑定随机化值、消息和公钥材料。FIPS 205 并未使用“可调（tweakable）”一词。F、H 和 $\mathbf{T}_\ell$ 的可调哈希形式来自 SPHINCS+ 框架（Aumasson et al., 2020）。对于 $n = 16$（安全类别 1）的 SHA2 参数集，六个角色都使用 SHA-256。对于 $n \in \\{24, 32\\}$（类别 3 和 5），F 和 PRF 使用 SHA-256，而 H、$\mathbf{T}_\ell$、$\mathbf{H}_{msg}$ 和 $\mathbf{PRF}_{msg}$ 改用 SHA-512（National Institute of Standards and Technology, 2024b）。
 
 在 $n = 16$ 时，F 的构造为：
 

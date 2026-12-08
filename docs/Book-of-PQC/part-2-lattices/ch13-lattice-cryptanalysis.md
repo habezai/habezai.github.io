@@ -30,7 +30,7 @@ parent: Part-2-Lattices
 
 格归约获胜的参数区间极其微小。一个 $n = 4$ 个未知数、$q = 97$、$m = 8$ 个样本的扁平 LWE 实例能装入一个十三维格，LLL 在毫秒内恢复秘密。同一构造放大到 ML-KEM-768 参数集，得到的格维数为 $d = 1419$。在该格上，核心-SVP 模型给出约 $2^{182}$ 次经典运算的保守估计；Kyber 第三轮表 4 的核心-SVP 数字是 $2^{183}$（Avanzi et al., 2021）。
 
-固定一个具体实例。从一个带种子的 numpy 生成器采样矩阵 $A \in \mathbb{Z}_{97}^{8 \times 4}$、秘密 $\mathbf{s} \in \{-1, 0, 1\}^4$ 和误差 $\mathbf{e} \in \{-1, 0, 1\}^8$，并令 $\mathbf{b} = A \mathbf{s} + \mathbf{e} \bmod 97$。秘密分布是 ML-KEM 所用居中二项分布的最简单的可能小秘密类比（National Institute of Standards and Technology, 2024a）。下面的嵌入依赖这一选择：它植入的向量把 $-\mathbf{s}$ 与 $\mathbf{e}$ 并排放置，因此该向量只有在秘密和误差都短时才短。下一节中 LWE 的 BDD 形式只需要误差短。误差分布与第 8 章的玩具实例一致。具体的秘密和误差从 numpy 种子中得出：秘密是 $\mathbf{s} = (-1, 1, -1, 0)$，误差是 $\mathbf{e} = (-1, -1, 0, 0, 0, -1, -1, -1)$。
+固定一个具体实例。从一个带种子的 numpy 生成器采样矩阵 $A \in \mathbb{Z}_{97}^{8 \times 4}$、秘密 $\mathbf{s} \in \\{-1, 0, 1\\}^4$ 和误差 $\mathbf{e} \in \\{-1, 0, 1\\}^8$，并令 $\mathbf{b} = A \mathbf{s} + \mathbf{e} \bmod 97$。秘密分布是 ML-KEM 所用居中二项分布的最简单的可能小秘密类比（National Institute of Standards and Technology, 2024a）。下面的嵌入依赖这一选择：它植入的向量把 $-\mathbf{s}$ 与 $\mathbf{e}$ 并排放置，因此该向量只有在秘密和误差都短时才短。下一节中 LWE 的 BDD 形式只需要误差短。误差分布与第 8 章的玩具实例一致。具体的秘密和误差从 numpy 种子中得出：秘密是 $\mathbf{s} = (-1, 1, -1, 0)$，误差是 $\mathbf{e} = (-1, -1, 0, 0, 0, -1, -1, -1)$。
 
 原始嵌入把 LWE 样本提升到一个格中，该格以 $(\mathbf{e}, -\mathbf{s}, 1)$ 为其向量之一，这正是 Kyber 第三轮提交的原始攻击所构建的唯一-SVP 实例（Avanzi et al., 2021, sec. 5.1.2）。构造如下：在一个 $(m + n + 1) \times (m + n + 1)$ 整数矩阵中堆叠三个块行。其行是基向量，如同第 8 章的 $\Lambda_q^\perp(A)$ 块，只是第 7 章把它们放在列中。顶部 $m$ 行是 $q$ 倍的单位矩阵，强制前 $m$ 个坐标位于 $q \mathbb{Z}^m$ 中。中间 $n$ 行把 $A^{\top}$（在前 $m$ 列）与 $I_n$（在接下来的 $n$ 列）配对，告诉格秘密坐标的任何整数组合都会把相应的 $A$ 列组合贡献到第一个块。底部行把 $\mathbf{b}$ 放在前 $m$ 列，并把单个 $1$ 放在最后一列，从而植入目标。
 
@@ -211,7 +211,7 @@ print(f"primal succeeds at beta = 700 ? {primal_succeeds(700, d, q, m, sigma)}")
 
 ### <a id="the-dual-distinguisher"></a>对偶区分器
 
-对偶攻击在扩展对偶格中工作（第 7 章定义了对偶格）。该攻击的朴素 LWE 形式在 LWE 格的缩放对偶中找到短向量，并用它们来区分（Albrecht et al., 2015, sec. 5.3）。从 Module-LWE 样本 $(A, \mathbf{b})$ 开始，其中 $A \in \mathbb{Z}_q^{m \times k n}$ 且 $\mathbf{b} = A \mathbf{s} + \mathbf{e} \bmod q$。Kyber 第三轮提交使用整数对格 $\Lambda' = \{(\mathbf{x}, \mathbf{y}) \in \mathbb{Z}^m \times \mathbb{Z}^{kn} : A^{\top} \mathbf{x} \equiv \mathbf{y} \bmod q\}$，其维数 $d = m + kn$、体积 $q^{kn}$（Avanzi et al., 2021, sec. 5.1.3）。攻击者在 $\Lambda'$ 上运行 BKZ，找到一个长度为 $\ell = \|\mathbf{w}\|$ 的短向量 $\mathbf{w} = (\mathbf{x}, \mathbf{y})$，然后对每个新样本计算 $\mathbf{x}^{\top} \mathbf{b} \bmod q$。
+对偶攻击在扩展对偶格中工作（第 7 章定义了对偶格）。该攻击的朴素 LWE 形式在 LWE 格的缩放对偶中找到短向量，并用它们来区分（Albrecht et al., 2015, sec. 5.3）。从 Module-LWE 样本 $(A, \mathbf{b})$ 开始，其中 $A \in \mathbb{Z}_q^{m \times k n}$ 且 $\mathbf{b} = A \mathbf{s} + \mathbf{e} \bmod q$。Kyber 第三轮提交使用整数对格 $\Lambda' = \\{(\mathbf{x}, \mathbf{y}) \in \mathbb{Z}^m \times \mathbb{Z}^{kn} : A^{\top} \mathbf{x} \equiv \mathbf{y} \bmod q\\}$，其维数 $d = m + kn$、体积 $q^{kn}$（Avanzi et al., 2021, sec. 5.1.3）。攻击者在 $\Lambda'$ 上运行 BKZ，找到一个长度为 $\ell = \|\mathbf{w}\|$ 的短向量 $\mathbf{w} = (\mathbf{x}, \mathbf{y})$，然后对每个新样本计算 $\mathbf{x}^{\top} \mathbf{b} \bmod q$。
 
 如果 $\mathbf{b}$ 均匀随机，则 $\mathbf{x}^{\top} \mathbf{b}$ 在 $\mathbb{Z}_q$ 上均匀。如果 $\mathbf{b}$ 是 LWE 样本，则由于 $A^{\top} \mathbf{x} \equiv \mathbf{y}$，有 $\mathbf{x}^{\top} \mathbf{b} = \mathbf{y}^{\top} \mathbf{s} + \mathbf{x}^{\top} \mathbf{e} \bmod q$。由于 $(\mathbf{x}, \mathbf{y})$ 是短格向量且 $\mathbf{s}, \mathbf{e}$ 系数很小，$\mathbf{y}^{\top} \mathbf{s}$ 和 $\mathbf{x}^{\top} \mathbf{e}$ 都很小。所以 $\mathbf{x}^{\top} \mathbf{b}$ 近似分布为标准差为 $\ell \sigma$ 的居中高斯，其中 $\sigma$ 是秘密-误差系数标准差。区分器看到的就是该高斯与 $\mathbb{Z}_q$ 上均匀分布之间的差异。
 
@@ -308,7 +308,7 @@ for name, k, n, q, eta_1 in parameter_sets:
 
 > **提示 — 交互式演示**
 >
-> 该估计器的交互式版本位于 [核心-SVP 估计器演示](../demos/ch13-core-svp.html)。选择一个 ML-KEM 参数集，滑动块大小 $\beta$，并拖动样本数 $m$。原始成功不等式 $\sigma\sqrt{\beta} \le \delta(\beta)^{2\beta-d-1}\cdot q^{m/d}$ 在对数空间中求值，并在最优样本数下，当 $\beta$ 达到估计器报告的阈值 $\beta^{*}$ 时标志从红变绿。在任何其他 $m$ 处，该 $m$ 下的不等式起决定作用。
+> 该估计器的交互式版本位于 [核心-SVP 估计器演示](../demos/ch13-core-svp.html)。选择一个 ML-KEM 参数集，滑动块大小 $\beta$，并拖动样本数 $m$。原始成功不等式 $\sigma\sqrt{\beta} \le \delta(\beta)^{2\beta-d-1}\cdot q^{m/d}$ 在对数空间中求值，并在最优样本数下，当 $\beta$ 达到估计器报告的阈值 $\beta^{\ast}$ 时标志从红变绿。在任何其他 $m$ 处，该 $m$ 下的不等式起决定作用。
 
 与 CRYSTALS-Kyber 第三轮提交第 21 页表 4 比较（Avanzi et al., 2021）。对核心-SVP 方法学下的原始攻击，表 4 在格攻击维数 $d = 999$、$1419$ 和 $1885$ 报告块大小 $\beta = 406$、$626$ 和 $878$。估计器的自由搜索返回 $406$、$624$ 和 $874$，差异恰好分解为两个原因。
 
@@ -471,17 +471,17 @@ ML-DSA-65 落在 $\beta = 624$，与 ML-KEM-768 相同的块大小。两个具�
 
 ## <a id="decoder-boundary-key-recovery-in-the-small-secret-toy"></a>小秘密玩具中的译码器边界密钥恢复
 
-第 11 章承诺了一个 Fujisaki-Okamoto 包装器所封堵的具体解密预言机攻击。考虑第 10 章扁平 Regev PKE 的一个小秘密变体，位于第 10 章的玩具参数 $(n, q, m) = (4, 97, 8)$。第 10 章从 $\mathbb{Z}_q^n$ 均匀抽取 $\mathbf{s}$。这里改为从 $\{-1, 0, 1\}^n$ 抽取，这是 ML-KEM 居中二项秘密的玩具类比，也是本章开头原始攻击实例所做的同样改动。误差为 $\mathbf{e} \in \{-1, 0, 1\}^m$，在 $B = 1$ 时噪声预算不等式是 $2 m B < \lfloor q / 2 \rfloor$。在新鲜随机性 $\mathbf{r} \in \{0, 1\}^m$ 下，对消息位 $\mu$ 的加密产生密文 $(\mathbf{c}_1, c_2) = (A^{\top} \mathbf{r}, \mathbf{b}^{\top} \mathbf{r} + \lfloor q / 2 \rfloor \mu)$。解密计算 $c_2 - \mathbf{c}_1^{\top} \mathbf{s}$ 并舍入到 $0$ 或 $\lfloor q / 2 \rfloor$ 中较近者。
+第 11 章承诺了一个 Fujisaki-Okamoto 包装器所封堵的具体解密预言机攻击。考虑第 10 章扁平 Regev PKE 的一个小秘密变体，位于第 10 章的玩具参数 $(n, q, m) = (4, 97, 8)$。第 10 章从 $\mathbb{Z}_q^n$ 均匀抽取 $\mathbf{s}$。这里改为从 $\\{-1, 0, 1\\}^n$ 抽取，这是 ML-KEM 居中二项秘密的玩具类比，也是本章开头原始攻击实例所做的同样改动。误差为 $\mathbf{e} \in \\{-1, 0, 1\\}^m$，在 $B = 1$ 时噪声预算不等式是 $2 m B < \lfloor q / 2 \rfloor$。在新鲜随机性 $\mathbf{r} \in \\{0, 1\\}^m$ 下，对消息位 $\mu$ 的加密产生密文 $(\mathbf{c}_1, c_2) = (A^{\top} \mathbf{r}, \mathbf{b}^{\top} \mathbf{r} + \lfloor q / 2 \rfloor \mu)$。解密计算 $c_2 - \mathbf{c}_1^{\top} \mathbf{s}$ 并舍入到 $0$ 或 $\lfloor q / 2 \rfloor$ 中较近者。
 
-Fluhrer 表明，当一方重用其密钥份额时，若干带误差协调的 Ring-LWE 密钥交换可被攻破。被允许在每次交换后对共享秘密作一次猜测的攻击者，把协调步骤变成符号预言机，逐系数恢复被重用的秘密。Fluhrer 估计在环维数 $1024$、标准差约 $3$ 的离散高斯秘密下，大约需要 $4000$ 次查询（Fluhrer, 2016, sec. 4）。下面内容是本书对该攻击背后译码器边界思想的自行说明，而非 Fluhrer 的构造。它给攻击者一个更强的预言机：对上面三元秘密玩具，返回其提交的任何密文的解密明文字位。选一个索引 $j \in \{1, \ldots, n\}$ 和一个小正标量 $\tau \in \mathbb{Z}_q$。令 $\mathbf{c}_1 = \tau \cdot \mathbf{u}_j$，其中 $\mathbf{u}_j \in \mathbb{Z}_q^n$ 是第 $j$ 个标准基向量，并令 $c_2 = \lfloor q / 4 \rfloor$。解密值为
+Fluhrer 表明，当一方重用其密钥份额时，若干带误差协调的 Ring-LWE 密钥交换可被攻破。被允许在每次交换后对共享秘密作一次猜测的攻击者，把协调步骤变成符号预言机，逐系数恢复被重用的秘密。Fluhrer 估计在环维数 $1024$、标准差约 $3$ 的离散高斯秘密下，大约需要 $4000$ 次查询（Fluhrer, 2016, sec. 4）。下面内容是本书对该攻击背后译码器边界思想的自行说明，而非 Fluhrer 的构造。它给攻击者一个更强的预言机：对上面三元秘密玩具，返回其提交的任何密文的解密明文字位。选一个索引 $j \in \\{1, \ldots, n\\}$ 和一个小正标量 $\tau \in \mathbb{Z}_q$。令 $\mathbf{c}_1 = \tau \cdot \mathbf{u}_j$，其中 $\mathbf{u}_j \in \mathbb{Z}_q^n$ 是第 $j$ 个标准基向量，并令 $c_2 = \lfloor q / 4 \rfloor$。解密值为
 
 $$
 v = c_2 - \mathbf{c}_1^{\top} \mathbf{s} = \lfloor q / 4 \rfloor - \tau s_j \bmod q.
 $$
 
-译码器在 $v \in [-\lfloor q/4 \rfloor, \lfloor q/4 \rfloor]$ 时将 $v$ 舍入为位 $0$，否则为位 $1$。在 $q = 3329$，FIPS 203 的 `Compress_1` 规则给出 `dec(832) = 0` 和 `dec(833) = 1`，因此 $832$ 是最后一个位-$0$ 值，$833$ 是第一个位-$1$ 值（National Institute of Standards and Technology, 2024a）。第 10 章的 `decrypt` 公式 `((2 * v + half_q) // q) % 2` 产生与这里所用的相同的中点归向位 $0$ 的打破平局规则，与第 11 章的 K-PKE.Decrypt 玩具代码块一致。在 $s_j = -1$，$v = \lfloor q/4 \rfloor + \tau$，跨入位-$1$ 分支。在 $s_j = 0$，$v = \lfloor q/4 \rfloor$，位于包含式边界上并解码为位-$0$。在 $s_j = +1$，$v = \lfloor q/4 \rfloor - \tau$，保持在位-$0$ 区域内。因此，用 $\mathbf{c}_1 = \tau \mathbf{u}_j$ 的单个查询区分 $s_j = -1$（位-$1$）与 $s_j \in \{0, +1\}$（位-$0$），但它无法区分 $0$ 和 $+1$。用 $\mathbf{c}_1 = -\tau \mathbf{u}_j$（相同 $c_2$）的第二个查询翻转 $\tau s_j$ 项的符号，现在区分 $s_j = +1$ 与 $s_j \in \{0, -1\}$。这一对响应在每坐标两次查询中唯一确定 $s_j \in \{-1, 0, +1\}$。
+译码器在 $v \in [-\lfloor q/4 \rfloor, \lfloor q/4 \rfloor]$ 时将 $v$ 舍入为位 $0$，否则为位 $1$。在 $q = 3329$，FIPS 203 的 `Compress_1` 规则给出 `dec(832) = 0` 和 `dec(833) = 1`，因此 $832$ 是最后一个位-$0$ 值，$833$ 是第一个位-$1$ 值（National Institute of Standards and Technology, 2024a）。第 10 章的 `decrypt` 公式 `((2 * v + half_q) // q) % 2` 产生与这里所用的相同的中点归向位 $0$ 的打破平局规则，与第 11 章的 K-PKE.Decrypt 玩具代码块一致。在 $s_j = -1$，$v = \lfloor q/4 \rfloor + \tau$，跨入位-$1$ 分支。在 $s_j = 0$，$v = \lfloor q/4 \rfloor$，位于包含式边界上并解码为位-$0$。在 $s_j = +1$，$v = \lfloor q/4 \rfloor - \tau$，保持在位-$0$ 区域内。因此，用 $\mathbf{c}_1 = \tau \mathbf{u}_j$ 的单个查询区分 $s_j = -1$（位-$1$）与 $s_j \in \\{0, +1\\}$（位-$0$），但它无法区分 $0$ 和 $+1$。用 $\mathbf{c}_1 = -\tau \mathbf{u}_j$（相同 $c_2$）的第二个查询翻转 $\tau s_j$ 项的符号，现在区分 $s_j = +1$ 与 $s_j \in \\{0, -1\\}$。这一对响应在每坐标两次查询中唯一确定 $s_j \in \\{-1, 0, +1\\}$。
 
-该攻击每两次预言机调用恢复一个三元坐标，因此这个小秘密玩具（条目在 $\{-1, 0, 1\}$ 中）的完整秘密在 $2 n$ 次调用中泄露。ML-KEM 的 K-PKE 没有三元秘密：其密钥生成秘密从支撑为 $[-\eta_1, \eta_1]$（$\eta_1 = 2$ 或 $3$）的居中二项 $\mathrm{CBD}_{\eta_1}$ 采样，因此每个坐标需要多于两次阈值查询才能确定。FIPS 203 只把 K-PKE 规定为一个内部组件，不得作为独立解密预言机暴露（National Institute of Standards and Technology, 2024a）。攻击者从不运行 BKZ。只要原始 K-PKE 解密可达，解密预言机博弈就比原始攻击容易几个数量级，而这正是下面的包装器所阻止的。
+该攻击每两次预言机调用恢复一个三元坐标，因此这个小秘密玩具（条目在 $\\{-1, 0, 1\\}$ 中）的完整秘密在 $2 n$ 次调用中泄露。ML-KEM 的 K-PKE 没有三元秘密：其密钥生成秘密从支撑为 $[-\eta_1, \eta_1]$（$\eta_1 = 2$ 或 $3$）的居中二项 $\mathrm{CBD}_{\eta_1}$ 采样，因此每个坐标需要多于两次阈值查询才能确定。FIPS 203 只把 K-PKE 规定为一个内部组件，不得作为独立解密预言机暴露（National Institute of Standards and Technology, 2024a）。攻击者从不运行 BKZ。只要原始 K-PKE 解密可达，解密预言机博弈就比原始攻击容易几个数量级，而这正是下面的包装器所阻止的。
 
 第 11 章的 Fujisaki-Okamoto 包装器封堵了该预言机。每个被篡改的密文 $c \neq c'$ 都返回伪随机拒绝值 $J(z \mathbin\Vert c)$（Hofheinz et al., 2017; National Institute of Standards and Technology, 2024a）。该值依赖每密钥拒绝种子 $z$ 和密文字节 $c$，但与 $\mathbf{s}$ 没有代数依赖关系。提交译码器边界查询的攻击者拿回 $c$ 的一个随机函数，学不到关于 $\mathbf{s}$ 任何坐标的任何东西。Hofheinz-Hövelmanns-Kiltz 定理形式化了该论证。从一个 OW-CPA、$\delta$-正确的 K-PKE 出发，用 $G$ 对其去随机化，使结果刚性（解密后的密文重新加密为自身或被拒绝），FO 变换在随机预言机模型中产生一个具有具体安全界的 IND-CCA2 KEM（Hofheinz et al., 2017）。QROM 界更松，由超出本章范围的后续工作确立。包装器正是上述译码器边界攻击不触及 ML-KEM 的原因。
 
@@ -505,10 +505,10 @@ $$
 
 ## <a id="exercises"></a>练习
 
-1. **块大小扫描下的核心-SVP 位代价。** 对 $\beta \in \{100, 200, 400, 600, 800, 1000\}$ 计算 $0.292 \beta$ 和 $0.265 \beta$，并制表所得的经典与量子位计数。验证 Kyber 第三轮提交所依赖的单调性，并在你的表格两行之间定位 ML-KEM-768 表 4 块大小 $\beta = 626$（Avanzi et al., 2021）。
-2. **估计器从哪里开始有话可说。** 固定 $q = 3329$ 和 $\sigma = 1$，让未知数 $n$ 扫过 $\{50, 100, 200, 300, 400, 512, 640, 768\}$，允许最多 $2n$ 个样本。对每个 $n$，找到满足上面 `primal_succeeds` 的最小 $\beta$，像 `core_svp_beta` 一样从 $\beta = 50$ 向上搜索。把 $\beta$ 对 $n$ 制表，并确认最后一行复现 ML-KEM-768 的 $\beta = 624$。有两行结果相同。解释这告诉了你关于估计器而非那两个实例的什么，并说明为什么在 $\beta = 50$ 以下搜索无法解决它。
+1. **块大小扫描下的核心-SVP 位代价。** 对 $\beta \in \\{100, 200, 400, 600, 800, 1000\\}$ 计算 $0.292 \beta$ 和 $0.265 \beta$，并制表所得的经典与量子位计数。验证 Kyber 第三轮提交所依赖的单调性，并在你的表格两行之间定位 ML-KEM-768 表 4 块大小 $\beta = 626$（Avanzi et al., 2021）。
+2. **估计器从哪里开始有话可说。** 固定 $q = 3329$ 和 $\sigma = 1$，让未知数 $n$ 扫过 $\\{50, 100, 200, 300, 400, 512, 640, 768\\}$，允许最多 $2n$ 个样本。对每个 $n$，找到满足上面 `primal_succeeds` 的最小 $\beta$，像 `core_svp_beta` 一样从 $\beta = 50$ 向上搜索。把 $\beta$ 对 $n$ 制表，并确认最后一行复现 ML-KEM-768 的 $\beta = 624$。有两行结果相同。解释这告诉了你关于估计器而非那两个实例的什么，并说明为什么在 $\beta = 50$ 以下搜索无法解决它。
 3. **过度拉伸分圆域上的子域攻击草图。** Albrecht、Bai 和 Ducas 把他们对过度拉伸 NTRU 的攻击的子域步骤，从次数为 $\varphi(512) = 256$ 的二的幂分圆域（ML-KEM 使用的次数）下到其次数为 $64$ 的子域。它在略高于 $2^{40}$ 的素 $q$ 下成功（Albrecht et al., 2016 中的表 2，§5.2）。用一段话解释为什么该攻击不应被解读为对 ML-KEM 的 Module-LWE 实例的直接攻击，讨论 ML-KEM 小得多的模数，以及更重要的是不同的公钥分布。然后说明 Langlois-Stehlé 2015 归约对该实例证明与不证明什么（Langlois &amp; Stehlé, 2015）。
-4. **扁平 Regev 上的译码器边界预言机。** 实现上面走过的译码器边界攻击，即本书对 Fluhrer 密钥重用攻击背后思想的明文字位预言机说明（Fluhrer, 2016）。以第 10 章的扁平 Regev PKE 为目标，参数 $(n, q, m) = (4, 97, 8)$，并把其密钥生成改为从 $\{-1, 0, 1\}^n$ 抽取秘密，如演练中那样。对每个秘密坐标构造两次查询：一次用 $\mathbf{c}_1 = \tau \mathbf{u}_j$，一次用 $\mathbf{c}_1 = -\tau \mathbf{u}_j$，都在 $c_2 = \lfloor q/4 \rfloor$ 和小正 $\tau$。验证这对译码器响应唯一标识 $s_j \in \{-1, 0, +1\}$，并计数恢复完整秘密所需的 $2 n$ 次总预言机调用。
+4. **扁平 Regev 上的译码器边界预言机。** 实现上面走过的译码器边界攻击，即本书对 Fluhrer 密钥重用攻击背后思想的明文字位预言机说明（Fluhrer, 2016）。以第 10 章的扁平 Regev PKE 为目标，参数 $(n, q, m) = (4, 97, 8)$，并把其密钥生成改为从 $\\{-1, 0, 1\\}^n$ 抽取秘密，如演练中那样。对每个秘密坐标构造两次查询：一次用 $\mathbf{c}_1 = \tau \mathbf{u}_j$，一次用 $\mathbf{c}_1 = -\tau \mathbf{u}_j$，都在 $c_2 = \lfloor q/4 \rfloor$ 和小正 $\tau$。验证这对译码器响应唯一标识 $s_j \in \\{-1, 0, +1\\}$，并计数恢复完整秘密所需的 $2 n$ 次总预言机调用。
 
 这些练习的详细解答和编辑说明见 [附录 D，第 13 章](../appendix-d-solutions/ch13)。另有一条轨道，面向重建而非阅读：`exercises/ch13-lattice-cryptanalysis` 包将本章教授的每个函数都替换为桩。运行 `PQC_IMPL=exercises pytest tests/ch13`，对照证明参考实现的测试套件给你的版本评分。
 

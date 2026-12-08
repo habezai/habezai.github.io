@@ -26,7 +26,7 @@ parent: Part-2-Lattices
 - [练习](#exercises)
 - [参考文献](#references)
 
-ML-KEM 可以读作把第 10 章的 Regev 风格加密模式搬到第 9 章的 Module-LWE 设定中（National Institute of Standards and Technology, 2024）。噪声分布从第 10 章所用的玩具均匀分布切换为中心二项分布 $\text{CBD}_\eta$。密文经过压缩以削减字节。具体的压缩映射在 Kyber 的 NIST PQC 提交中引入，并由 FIPS 203 标准化。整个构造被包进 Fujisaki-Okamoto 变换，把它从 IND-CPA 提升到 IND-CCA2。底层的解密恒等式与第 10 章的相同：$c_2 - s^\top c_1$ 恢复出 $\text{Decompress}_1(\mu) \in \{0, 1665\}$ 加上一个有界噪声项。这里 $1665 = \lceil q/2 \rceil$ 是 FIPS 203 在 $q = 3329$ 时对消息比特 $1$ 的向上舍入（round-half-up）像。改变的是秘密所处的代数、噪声所抽取的分布，以及密文如何打包并在解封装时被验证。
+ML-KEM 可以读作把第 10 章的 Regev 风格加密模式搬到第 9 章的 Module-LWE 设定中（National Institute of Standards and Technology, 2024）。噪声分布从第 10 章所用的玩具均匀分布切换为中心二项分布 $\text{CBD}_\eta$。密文经过压缩以削减字节。具体的压缩映射在 Kyber 的 NIST PQC 提交中引入，并由 FIPS 203 标准化。整个构造被包进 Fujisaki-Okamoto 变换，把它从 IND-CPA 提升到 IND-CCA2。底层的解密恒等式与第 10 章的相同：$c_2 - s^\top c_1$ 恢复出 $\text{Decompress}_1(\mu) \in \\{0, 1665\\}$ 加上一个有界噪声项。这里 $1665 = \lceil q/2 \rceil$ 是 FIPS 203 在 $q = 3329$ 时对消息比特 $1$ 的向上舍入（round-half-up）像。改变的是秘密所处的代数、噪声所抽取的分布，以及密文如何打包并在解封装时被验证。
 
 本章在 FIPS 203 规定的 ML-KEM-768 参数集 $(n, q, k) = (256, 3329, 3)$ 上构建整个构造（National Institute of Standards and Technology, 2024），并且与 NIST 自动化密码验证协议（ACVP）的测试向量逐字节匹配。第二个论断是一项实现结果，而非标准所报告的内容，`tests/ch11/test_vectors.py` 正是检查它的地方。第 13 章处理确定三个标准化参数集的原始与对偶格攻击。
 
@@ -115,21 +115,21 @@ $$
 
 其中 $\text{BitRev}_7$ 反转 $i$ 的七位二进制表示。因此 $R_q$ 上的 NTT 是一个**部分** NTT：它把 $R_q$ 拆成 $128$ 个二次扩张 $\mathbb{Z}_q[X] / (X^2 - \gamma_i)$ 的乘积，而非 $256$ 个 $\mathbb{Z}_q$ 的拷贝。NTT 域中的乘法并非逐点：每相邻的一对系数代表不同二次扩张中的一个 $1$ 次多项式，而基情形乘法把这样的两对映射到一个新的对。下文关于专用部分 NTT 的小节给出完整定义。FIPS 203 §4.3 与算法 9、10、11、12 对其进行了形式化（National Institute of Standards and Technology, 2024）。
 
-**秩 $k$ 处的 Module-LWE。** 第 9 章引入了 Module-LWE，作为 Ring-LWE 与扁平 LWE 之间的中间问题（Langlois &amp; Stehlé, 2015）。秩 $k$、$m$ 个样本的一般 Module-LWE 实例抽取秘密 $\mathbf{s} \in R_q^k$、矩阵 $\mathbf{A} \in R_q^{m \times k}$ 与误差 $\mathbf{e} \in R_q^m$。该实例输出样本 $(\mathbf{A}, \mathbf{t} = \mathbf{A} \mathbf{s} + \mathbf{e})$，其中 $\mathbf{t} \in R_q^m$。在 K-PKE 中，行数被设为等于模秩，因此 $\mathbf{A} \in R_q^{k \times k}$、$\mathbf{t} \in R_q^k$。三个 ML-KEM 参数集分别在 $k \in \{2, 3, 4\}$ 处实例化它，对应 ML-KEM-$512$、ML-KEM-$768$ 与 ML-KEM-$1024$。环与模数在三个集合中都固定为 $(n, q) = (256, 3329)$，因此扩展安全级别是通过提高 $k$ 而非扩大环来实现的。
+**秩 $k$ 处的 Module-LWE。** 第 9 章引入了 Module-LWE，作为 Ring-LWE 与扁平 LWE 之间的中间问题（Langlois &amp; Stehlé, 2015）。秩 $k$、$m$ 个样本的一般 Module-LWE 实例抽取秘密 $\mathbf{s} \in R_q^k$、矩阵 $\mathbf{A} \in R_q^{m \times k}$ 与误差 $\mathbf{e} \in R_q^m$。该实例输出样本 $(\mathbf{A}, \mathbf{t} = \mathbf{A} \mathbf{s} + \mathbf{e})$，其中 $\mathbf{t} \in R_q^m$。在 K-PKE 中，行数被设为等于模秩，因此 $\mathbf{A} \in R_q^{k \times k}$、$\mathbf{t} \in R_q^k$。三个 ML-KEM 参数集分别在 $k \in \\{2, 3, 4\\}$ 处实例化它，对应 ML-KEM-$512$、ML-KEM-$768$ 与 ML-KEM-$1024$。环与模数在三个集合中都固定为 $(n, q) = (256, 3329)$，因此扩展安全级别是通过提高 $k$ 而非扩大环来实现的。
 
-**中心二项分布。** ML-KEM 从 $\text{CBD}_\eta$ 抽取秘密与误差多项式，这是一个支撑集为 $\{-\eta, -\eta + 1, \ldots, \eta\}$ 的离散分布（National Institute of Standards and Technology, 2024）。定义为
+**中心二项分布。** ML-KEM 从 $\text{CBD}_\eta$ 抽取秘密与误差多项式，这是一个支撑集为 $\\{-\eta, -\eta + 1, \ldots, \eta\\}$ 的离散分布（National Institute of Standards and Technology, 2024）。定义为
 
 $$
 \text{CBD}_\eta = \sum_{i=1}^{\eta} (a_i - b_i),
 $$
 
-其中每个 $a_i$ 与 $b_i$ 都是独立的公平硬币投掷。在 $\eta = 2$ 时支撑集为 $\{-2, -1, 0, 1, 2\}$，概率为 $(1/16, 4/16, 6/16, 4/16, 1/16)$。在 $\eta = 3$ 时支撑集为 $\{-3, \ldots, 3\}$，具有相应的二项权重。该分布对称，均值为零、方差为 $\eta / 2$，因此 $\text{CBD}_2$ 的方差为 $1$，$\text{CBD}_3$ 的方差为 $1.5$。FIPS 203 §4.2.2 使用 $\text{CBD}_\eta$ 取代第 10 章教学用 Regev 的玩具均匀噪声（National Institute of Standards and Technology, 2024）。
+其中每个 $a_i$ 与 $b_i$ 都是独立的公平硬币投掷。在 $\eta = 2$ 时支撑集为 $\\{-2, -1, 0, 1, 2\\}$，概率为 $(1/16, 4/16, 6/16, 4/16, 1/16)$。在 $\eta = 3$ 时支撑集为 $\\{-3, \ldots, 3\\}$，具有相应的二项权重。该分布对称，均值为零、方差为 $\eta / 2$，因此 $\text{CBD}_2$ 的方差为 $1$，$\text{CBD}_3$ 的方差为 $1.5$。FIPS 203 §4.2.2 使用 $\text{CBD}_\eta$ 取代第 10 章教学用 Regev 的玩具均匀噪声（National Institute of Standards and Technology, 2024）。
 
 第 8 章“哪种误差分布”的注释把中心二项分布与玩具的均匀噪声以及 $\bar\Psi_\alpha$（Regev 定理所用的舍入高斯分布）并列，并说明了为什么三者在归约中不可互换（Regev, 2009）。本章新增之处在于秘密也从中心二项分布抽取，而第 8 至 10 章均匀抽取秘密。
 
 从误差分布抽取的秘密不会让 LWE 在诸如 $q = 3329$ 的素数幂模数下变得更简单：依据 Applebaum、Cash、Peikert 与 Sahai 的引理 2，针对该形式的求解器同样能求解任意秘密的 LWE。该引理在花费 $O(n^2)$ 个样本、以高概率在一个可逆块上之后，把任意秘密的样本映射到此类秘密的样本，并把均匀样本映射到均匀样本（Applebaum et al., 2009, sec. 3.1）。它针对普通 LWE 陈述并保持误差分布不变，因此它本身并不能把第 8 章与第 9 章的高斯误差归约变成关于 ML-KEM 模形式与中心二项参数的定理。
 
-**压缩与解压缩。** 一个 $\text{Compress}_d$ 映射接收 $x \in \mathbb{Z}_q$，返回环上最接近 $q / 2^d$ 的倍数在 $\{0, 1, \ldots, 2^d - 1\}$ 中的下标：
+**压缩与解压缩。** 一个 $\text{Compress}_d$ 映射接收 $x \in \mathbb{Z}_q$，返回环上最接近 $q / 2^d$ 的倍数在 $\\{0, 1, \ldots, 2^d - 1\\}$ 中的下标：
 
 $$
 \text{Compress}_d(x) = \left\lfloor \frac{2^d \cdot x}{q} \right\rceil \bmod 2^d,
@@ -141,9 +141,9 @@ $$
 \bigl|\text{Decompress}_d\bigl(\text{Compress}_d(x)\bigr) - x\bigr| \leq \left\lceil \frac{q}{2^{d+1}} \right\rceil,
 $$
 
-其中绝对值在 $\mathbb{Z}_q$ 的对称代表元中取。在 $q = 3329$、$d = 10$ 时该界为 $2$。在 $d = 4$ 时该界为 $105$。这两个数字直接进入 K-PKE 噪声预算，而该预算必须在压缩误差之上覆盖 Module-LWE 误差。特殊情况 $d = 1$ 支配消息编码：$\text{Decompress}_1(0) = 0$，且在 $q = 3329$ 时 $\text{Decompress}_1(1) = \lceil q/2 \rceil = 1665$，这来自中点 $q/2 = 1664.5$ 处的向上舍入。因此编码消息生活在 $\{0, 1665\}^n$ 而非 $\{0, 1664\}^n$（National Institute of Standards and Technology, 2024）。
+其中绝对值在 $\mathbb{Z}_q$ 的对称代表元中取。在 $q = 3329$、$d = 10$ 时该界为 $2$。在 $d = 4$ 时该界为 $105$。这两个数字直接进入 K-PKE 噪声预算，而该预算必须在压缩误差之上覆盖 Module-LWE 误差。特殊情况 $d = 1$ 支配消息编码：$\text{Decompress}_1(0) = 0$，且在 $q = 3329$ 时 $\text{Decompress}_1(1) = \lceil q/2 \rceil = 1665$，这来自中点 $q/2 = 1664.5$ 处的向上舍入。因此编码消息生活在 $\\{0, 1665\\}^n$ 而非 $\\{0, 1664\\}^n$（National Institute of Standards and Technology, 2024）。
 
-**扩展噪声预算。** 只要解码器输入与编码消息（它等于 $\text{Decompress}_1(\text{ByteDecode}_1(m))$，是 $\{0, 1665\}^n$ 中的一个元素）之间的总对称代表元距离在每个坐标上都保持在 $q/4$ 以下，K-PKE 就能正确解密。解码器输入为 $\tilde v - \mathbf{s}^\top \tilde{\mathbf{u}}$，其中 $\tilde{\mathbf{u}}$ 与 $\tilde v$ 是解压缩后的密文部分。压缩密文 $(\mathbf u, v)$ 解压缩为 $(\tilde{\mathbf u}, \tilde v) = (\mathbf u + \delta_u, v + \delta_v)$，因此用第 10 章的秘密消去恒等式展开得到
+**扩展噪声预算。** 只要解码器输入与编码消息（它等于 $\text{Decompress}_1(\text{ByteDecode}_1(m))$，是 $\\{0, 1665\\}^n$ 中的一个元素）之间的总对称代表元距离在每个坐标上都保持在 $q/4$ 以下，K-PKE 就能正确解密。解码器输入为 $\tilde v - \mathbf{s}^\top \tilde{\mathbf{u}}$，其中 $\tilde{\mathbf{u}}$ 与 $\tilde v$ 是解压缩后的密文部分。压缩密文 $(\mathbf u, v)$ 解压缩为 $(\tilde{\mathbf u}, \tilde v) = (\mathbf u + \delta_u, v + \delta_v)$，因此用第 10 章的秘密消去恒等式展开得到
 
 $$
 \tilde v - \mathbf{s}^\top \tilde{\mathbf u} = \text{Decompress}_1(\text{ByteDecode}_1(m)) + \mathbf{e}^\top \mathbf{y} - \mathbf{s}^\top \mathbf{e}_1 + e_2 + \delta_v - \mathbf{s}^\top \delta_u,
@@ -386,7 +386,7 @@ print("distinct seeds distinct output =", bool(not np.array_equal(a, b)))
 # ==> distinct seeds distinct output = True
 ```
 
-CBD 采样器以 $2\eta$ 为块连续读取 $512\eta$ 比特，每个系数一块。该系数是块前 $\eta$ 比特中 $1$ 的个数减去后 $\eta$ 比特中 $1$ 的个数（FIPS 203 算法 8：$f[i] = \sum_{j<\eta} b[2i\eta + j] - \sum_{j<\eta} b[2i\eta + \eta + j]$）。在 $\eta = 2$ 时结果为 $\{-2, -1, 0, 1, 2\}$ 中的整数。采样器模 $q$ 归约以把输出保持在规范范围 $[0, q)$ 内，因此负样本表现为接近 $q - 1$ 的值。
+CBD 采样器以 $2\eta$ 为块连续读取 $512\eta$ 比特，每个系数一块。该系数是块前 $\eta$ 比特中 $1$ 的个数减去后 $\eta$ 比特中 $1$ 的个数（FIPS 203 算法 8：$f[i] = \sum_{j<\eta} b[2i\eta + j] - \sum_{j<\eta} b[2i\eta + \eta + j]$）。在 $\eta = 2$ 时结果为 $\\{-2, -1, 0, 1, 2\\}$ 中的整数。采样器模 $q$ 归约以把输出保持在规范范围 $[0, q)$ 内，因此负样本表现为接近 $q - 1$ 的值。
 
 拒绝采样器以三个为一组解释 SHAKE-128 字节流，把每组读作两个 $12$ 比特候选。落在 $[0, q)$ 中的候选被接受；落在 $[q, 2^{12})$ 中的候选被拒绝。拒绝率为 $(2^{12} - q) / 2^{12} = 767 / 4096 \approx 0.187$，因此大约每五个候选中就有一个被丢弃，$256$ 个被接受的系数通常需要少于 $500$ 字节的 SHAKE 输出。采样器预先请求 $840$ 字节作为余量，并在少见的倒霉流耗尽时挤出更多。
 
@@ -577,7 +577,7 @@ print("nonce 0 vs nonce 3 distinct =",
 # ==> nonce 0 vs nonce 3 distinct = True
 ```
 
-这些系数在 $\{-2, -1, 0, 1, 2\}$ 中，即 $\text{CBD}_2$ 的支撑集。打印的检查只确立了两行不同。独立性是 PRF 的一个性质：在 FIPS 203 下 nonce 是域分隔符，因此在同一 $\sigma$ 下由不同 nonce 导出的 $\mathbf{s}$ 与 $\mathbf{e}$ 与独立采样的多项式计算不可区分，而数组比较无法验证这一点。nonce 方案中的一个缺陷（例如对 $\mathbf{s}$ 与 $\mathbf{e}$ 都重用 nonce $0$）会把误差坍缩进秘密，并悄悄破坏安全性归约。这样的缺陷会通过所有在同一实现两侧运行的往返测试，因为密钥生成、加密与解密保持相互一致，直到对手利用它之前没有什么会失败。对照 NIST 测试向量的逐字节匹配会立刻抓住它，方式是比对所得的 $\hat{\mathbf{t}}$ 与 $\text{ek}_\text{PKE}$ 字节与标准。
+这些系数在 $\\{-2, -1, 0, 1, 2\\}$ 中，即 $\text{CBD}_2$ 的支撑集。打印的检查只确立了两行不同。独立性是 PRF 的一个性质：在 FIPS 203 下 nonce 是域分隔符，因此在同一 $\sigma$ 下由不同 nonce 导出的 $\mathbf{s}$ 与 $\mathbf{e}$ 与独立采样的多项式计算不可区分，而数组比较无法验证这一点。nonce 方案中的一个缺陷（例如对 $\mathbf{s}$ 与 $\mathbf{e}$ 都重用 nonce $0$）会把误差坍缩进秘密，并悄悄破坏安全性归约。这样的缺陷会通过所有在同一实现两侧运行的往返测试，因为密钥生成、加密与解密保持相互一致，直到对手利用它之前没有什么会失败。对照 NIST 测试向量的逐字节匹配会立刻抓住它，方式是比对所得的 $\hat{\mathbf{t}}$ 与 $\text{ek}_\text{PKE}$ 字节与标准。
 
 ### <a id="k-pkeencrypt"></a>K-PKE.Encrypt
 
@@ -593,7 +593,7 @@ $$
 v = \text{NTT}^{-1}(\hat{\mathbf{t}}^\top \hat{\mathbf{y}}) + e_2 + \text{Decompress}_1(\text{ByteDecode}_1(m)),
 $$
 
-其中 $\hat{\mathbf{t}}^\top \hat{\mathbf{y}}$ 是模中的点积，$\text{ByteDecode}_1$ 把 $m$ 的 $256$ 个比特读成一个系数在 $\{0, 1\}$ 中的多项式。这里 $\text{Decompress}_1$ 在 $q = 3329$ 时把 $1 \mapsto \lceil q/2 \rceil = 1665$、$0 \mapsto 0$。
+其中 $\hat{\mathbf{t}}^\top \hat{\mathbf{y}}$ 是模中的点积，$\text{ByteDecode}_1$ 把 $m$ 的 $256$ 个比特读成一个系数在 $\\{0, 1\\}$ 中的多项式。这里 $\text{Decompress}_1$ 在 $q = 3329$ 时把 $1 \mapsto \lceil q/2 \rceil = 1665$、$0 \mapsto 0$。
 
 密文为 $c = \text{ByteEncode}_{d_u}(\text{Compress}_{d_u}(\mathbf{u})) \mathbin\Vert \text{ByteEncode}_{d_v}(\text{Compress}_{d_v}(v))$，总长度为 $32 (d_u k + d_v)$。在 ML-KEM-768 下两部分为 $960 + 128 = 1088$ 字节。
 
@@ -811,8 +811,8 @@ SLH-DSA（第 17 章）、ML-DSA（第 12 章）与 SQIsign（第 23 章）是�
 ## <a id="exercises"></a>练习
 
 1. **$d = 10$ 处的压缩噪声。** 对 $x \in \mathbb{Z}_q$ 运行一次 numpy 扫描，验证 $|\text{Decompress}_{10}(\text{Compress}_{10}(x)) - x| \leq 2$。在 $d = 11$ 与 $d = 4$ 处计算闭式上界 $\lceil q / 2^{d+1} \rceil$，然后在每个宽度下扫描所有 $x \in \mathbb{Z}_q$，把该界与实际最大对称误差相比较。该界在 $d = 4$ 时为 $105$，而扫描最大值为 $104$；在 $d = 10$ 时二者都等于 $2$。解释为什么闭式是一个上界，而非总是精确最大值。
-2. **CBD 对均匀噪声（压力测试）。** 把 `solutions/` 下 `ch11-mlkem` 包中的 `sample_poly_cbd(eta, seed, nonce)` 替换为 $\{-\eta, \ldots, \eta\}$ 上的均匀采样器。替换物接收同样三个参数并返回同样的形状：一个次数为 255、系数取自给定支撑集的多项式。FIPS-203 的解封装失败率（ML-KEM-768 的 $\delta < 2^{-164.8}$）小到无法在任何可行的蒙特卡洛中观察到。先人为地降低噪声预算：把 $d_u$ 从 $10$ 降到 $8$，把 $\eta_1$ 从 $2$ 提到 $3$，保持 $d_v = 4$，然后在每个采样器下运行 K-PKE 往返 $10^4$ 次并比较失败计数。把预算降得比这更低，比较就停止工作，因为两个采样器在几乎每次试验中都失败。解释为什么均匀分布更重的尾部会产生在相同支撑宽度下被中心二项分布更紧的尾部所压制的失败。
-3. **篡改密文解封装。** 在 NIST tcId $= 26$ 种子处运行 ML-KEM-768 密钥生成，在任意 $m$ 下封装以产生诚实的 $(K, c)$，翻转 $c$ 的一个字节得到 $c^*$，并解封装 $c^*$。确认返回的共享秘密恰好等于 $J(z \mathbin\Vert c^*)$，而非诚实的 $K$。用另一个不同的字节翻转重复，观察到一个不同的拒绝值。解释哈希 $J$ 的哪个性质使这足以阻挡解密预言机。
+2. **CBD 对均匀噪声（压力测试）。** 把 `solutions/` 下 `ch11-mlkem` 包中的 `sample_poly_cbd(eta, seed, nonce)` 替换为 $\\{-\eta, \ldots, \eta\\}$ 上的均匀采样器。替换物接收同样三个参数并返回同样的形状：一个次数为 255、系数取自给定支撑集的多项式。FIPS-203 的解封装失败率（ML-KEM-768 的 $\delta < 2^{-164.8}$）小到无法在任何可行的蒙特卡洛中观察到。先人为地降低噪声预算：把 $d_u$ 从 $10$ 降到 $8$，把 $\eta_1$ 从 $2$ 提到 $3$，保持 $d_v = 4$，然后在每个采样器下运行 K-PKE 往返 $10^4$ 次并比较失败计数。把预算降得比这更低，比较就停止工作，因为两个采样器在几乎每次试验中都失败。解释为什么均匀分布更重的尾部会产生在相同支撑宽度下被中心二项分布更紧的尾部所压制的失败。
+3. **篡改密文解封装。** 在 NIST tcId $= 26$ 种子处运行 ML-KEM-768 密钥生成，在任意 $m$ 下封装以产生诚实的 $(K, c)$，翻转 $c$ 的一个字节得到 $c^{\ast}$，并解封装 $c^{\ast}$。确认返回的共享秘密恰好等于 $J(z \mathbin\Vert c^{\ast})$，而非诚实的 $K$。用另一个不同的字节翻转重复，观察到一个不同的拒绝值。解释哈希 $J$ 的哪个性质使这足以阻挡解密预言机。
 4. **矩阵转置技巧。** FIPS 203 算法 14 在 K-PKE.Encrypt 中用与 K-PKE.KeyGen 相同的字节顺序规定 $\hat{\mathbf{A}}[i][j] \leftarrow \text{SampleNTT}(\rho \mathbin\Vert j \mathbin\Vert i)$，然后在第 19 行在代数上使用 $\hat{\mathbf{A}}^\top$。阅读 `solutions/` 下 `ch11-mlkem` 包中的 `sample_matrix_ntt`，验证两条路径一致。以 `transpose=True` 调用它（它把两个后缀字节交换为 $\rho \mathbin\Vert i \mathbin\Vert j$），然后计算 $\sum_j \hat{\mathbf{A}}[i][j] \cdot \hat{\mathbf{y}}[j]$，应当与以 `transpose=False` 调用后再计算 $\sum_j \hat{\mathbf{A}}^\top[i][j] \cdot \hat{\mathbf{y}}[j]$ 得到相同的乘积。写一个小的 pytest，断言两种方法给出完全相同的 $\hat{\mathbf{u}}$ 张量。实现等价性是重点。FIPS 本身停留在原始方向并在代数上应用转置。
 
 这些练习的完整解答与编者注在 [附录 D 第 11 章](../appendix-d-solutions/ch11)中。另有一条独立的轨道，面向重建而非阅读：`exercises/ch11-mlkem` 包把本章讲授的每个函数都替换成了桩。运行 `PQC_IMPL=exercises pytest tests/ch11`，用那套证明参考实现通过的测试套件来给你的版本评分。

@@ -68,7 +68,7 @@ parent: Appendices
 
 - **规范嵌入（Canonical embedding）**。把数域（例如 $\mathbb{Q}(\zeta_{2n})$）中的元素映射到该域的复嵌入下所得像构成的向量。Ring-LWE 最初的困难性归约在这一几何中陈述其误差宽度和对偶理想，而不是在本书计算所用的系数表示中陈述。在第 9 章命名，该章依赖此定义。
 - **CBC（Cipher Block Chaining，密码分组链接）**。一种分组密码工作模式，用作现代认证模式的对照。它不是本书构建的构造。在第 26 章引用。
-- **CBD（Centered Binomial Distribution，中心二项分布）**。ML-KEM 采样所用的离散误差分布，支撑集为 $\{-\eta, \ldots, \eta\}$，参数按安全级别固定。首次定义于第 8 章。采样器在第 11 章构建。
+- **CBD（Centered Binomial Distribution，中心二项分布）**。ML-KEM 采样所用的离散误差分布，支撑集为 $\\{-\eta, \ldots, \eta\\}$，参数按安全级别固定。首次定义于第 8 章。采样器在第 11 章构建。
 - **CBOM（Cryptographic Bill of Materials，密码物料清单）**。系统中每个密码原语、密钥、协议和依赖项的机器可读清单。CycloneDX 1.6 模式定义了第 25 章实践示例所用的格式。首次定义于第 25 章。
 - **CCA（Chosen-Ciphertext Attack，选择密文攻击）**。攻击者可以查询解密预言机的对抗模型。参见 IND-CCA2。首次定义于第 5 章。
 - **CCA2**。参见 IND-CCA2。
@@ -131,7 +131,7 @@ parent: Appendices
 - **前向保密（Forward secrecy）**。长期密钥被攻破不会暴露过去会话的性质，因为会话密钥来自临时的密钥交换。当临时群可被 Shor 归约时，它无法在量子攻击者面前存活。首次定义于第 1 章。
 - **FRI（Fast Reed-Solomon Interactive Oracle Proofs of Proximity，快速 Reed-Solomon 交互式预言机邻近性证明）**。通过测试与有界次数 Reed-Solomon 码的邻近性来支撑 STARK 的协议。可靠性是针对远离该码的字陈述的，而不是对每个被接受的预言机给出精确成员性保证。首次定义于第 30 章，在第 31 章解释，其折叠与可靠性在第 32 章构建，在第 34 章展开。
 - **FROST（Flexible Round-Optimized Schnorr Threshold signatures，灵活轮次优化的 Schnorr 阈值签名）**。Komlo 和 Goldberg 在离散对数群上的阈值 Schnorr 方案：$n$ 个份额持有者中的任意 $t$ 个在其联合密钥下产生一个 Schnorr 签名。Shor 可攻破它，因此它不是后量子迁移目标。首次定义于第 39 章。
-- **基本平行多面体（Fundamental parallelepiped）**。格基 $B$ 的半开平行多面体 $\{Bx : 0 \leq x_i < 1\}$。其体积等于格的行列式。首次定义于第 7 章。
+- **基本平行多面体（Fundamental parallelepiped）**。格基 $B$ 的半开平行多面体 $\\{Bx : 0 \leq x_i < 1\\}$。其体积等于格的行列式。首次定义于第 7 章。
 
 ## <a id="g"></a>G
 
@@ -191,9 +191,9 @@ parent: Appendices
 ## <a id="l"></a>L
 
 - **Lamport 签名（Lamport signature）**。1979 年的一次性签名：对一条 $n$ 位消息签名时，揭示哈希函数下 $2n$ 个原像中的一半。这是所有基于哈希的签名所继承的基础。首次定义于第 14 章。
-- **格（Lattice）**。对于基矩阵 $B$，整数组合集合 $L(B) = \{B x : x \in \mathbb{Z}^n\}$。首次定义于第 3 章，在第 7 章展开。
+- **格（Lattice）**。对于基矩阵 $B$，整数组合集合 $L(B) = \\{B x : x \in \mathbb{Z}^n\\}$。首次定义于第 3 章，在第 7 章展开。
 - **LDE（Low-Degree Extension，低次扩展）**。把短多项式或轨迹编码为在更大域上的求值，产生 STARK 可用 FRI 检验的 Reed-Solomon 码字。首次定义于第 34 章。
-- **剩余哈希引理（Leftover hash lemma）**。该结论为：对具有足够最小熵的输入应用通用哈希函数，其输出在统计上接近均匀，即使对知道所用函数的人也是如此。第 10 章把它应用于 $r \mapsto [A \,\|\, u]^\top r$，其中 $r$ 在 $\{0, 1\}^m$ 中均匀，$A$ 和 $u$ 均匀；当 $m \geq (n + 1) \log_2 q + 2 \log_2 (1/\epsilon)$ 时，其输出在 $\mathbb{Z}_q^{n+1}$ 上 $\epsilon$-接近均匀。首次定义于第 10 章。
+- **剩余哈希引理（Leftover hash lemma）**。该结论为：对具有足够最小熵的输入应用通用哈希函数，其输出在统计上接近均匀，即使对知道所用函数的人也是如此。第 10 章把它应用于 $r \mapsto [A \,\|\, u]^\top r$，其中 $r$ 在 $\\{0, 1\\}^m$ 中均匀，$A$ 和 $u$ 均匀；当 $m \geq (n + 1) \log_2 q + 2 \log_2 (1/\epsilon)$ 时，其输出在 $\mathbb{Z}_q^{n+1}$ 上 $\epsilon$-接近均匀。首次定义于第 10 章。
 - **LLL（Lenstra-Lenstra-Lovász）**。1982 年的多项式时间格归约算法。它输出的基中，第一个向量被最短向量的指数倍因子所界定。首次定义于第 13 章。
 - **LMS（Leighton-Micali Signature，Leighton-Micali 签名）**。RFC 8554 规定、NIST 在 SP 800-208 中批准的有状态基于哈希的签名方案。首次定义于第 6 章，在第 15 章引用，在第 29 章和第 38 章应用。
 - **LWE（Learning With Errors，带误差学习）**。ML-KEM 以及 ML-DSA 密钥恢复底层的困难性假设：给定 $(A, As + e)$，其中误差 $e$ 很小，恢复 $s$。ML-DSA 的不可伪造性依赖于它以及 SelfTargetMSIS（Module-SIS 的一个变体，第 12 章）。首次定义于第 3 章，在第 8 章展开。
@@ -261,7 +261,7 @@ parent: Appendices
 
 - **R1CS（Rank-1 Constraint System，秩 1 约束系统）**。Groth16 等基于配对的 SNARK 所使用的双线性约束算术化。每个约束对见证 $\mathbf{w}$ 具有形式 $(A \mathbf{w}) \cdot (B \mathbf{w}) = (C \mathbf{w})$。首次定义于第 31 章，在第 35 章引用。
 - **Rainbow**。提交到 NIST 标准化流程第三轮的多层 Oil and Vinegar 签名方案。Beullens 2022 年的密钥恢复攻击利用了其分层结构，NIST 未选定它。该攻击不能直接推广到单层 UOV。首次定义于第 24 章。
-- **Reed-Solomon 码（Reed-Solomon code）**。对于大小为 $N$ 的求值域 $D$，求值码为 $\{(f(x))_{x \in D} : \deg f \leq L - 1\}$。STARK 把轨迹编码为 Reed-Solomon 码字，并用 FRI 检验与这一有界次数码的邻近性。在第 21 章作为 HQC 的外码引入，在第 34 章展开。
+- **Reed-Solomon 码（Reed-Solomon code）**。对于大小为 $N$ 的求值域 $D$，求值码为 $\\{(f(x))_{x \in D} : \deg f \leq L - 1\\}$。STARK 把轨迹编码为 Reed-Solomon 码字，并用 FRI 检验与这一有界次数码的邻近性。在第 21 章作为 HQC 的外码引入，在第 34 章展开。
 - **Regev 加密（Regev encryption）**。2005 年的格 PKE，表明 LWE 蕴含公钥加密。它是 ML-KEM 的 K-PKE 核心的直接祖先。首次定义于第 8 章，在第 10 章构建。
 - **拒绝采样（Rejection sampling）**。抽取候选值，除非满足某个界否则丢弃，重复直到有一个通过。ML-DSA 的签名者用它把每个公开响应保持在一个盒子里，该盒子的分布与秘密无关。首次定义于第 6 章，在第 12 章展开。
 - **回绕（Rewinding）**。经典提取技术：归约让证明者运行到一条接受转录，将其回绕到承诺之后，再用不同挑战运行一次，于是特殊可靠性把两条转录转化为见证。在随机预言机模型中，归约记录对手的查询，并从决定性查询处重新运行。量子对手的查询无法这样记录，这正是 QROM 分析必须替换的那一半。在第 31 章命名，在第 33 章定义。

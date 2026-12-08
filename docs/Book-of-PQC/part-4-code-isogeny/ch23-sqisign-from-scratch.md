@@ -136,7 +136,7 @@ print(len(two_torsion(a0, b0, p)))
 
 ### <a id="the-algebra-bpb_pinftybp"></a>代数 $B_{p,\infty}$
 
-对于素数 $p \equiv 3 \pmod 4$，四元数代数 $B_{p,\infty}$ 的一个便利表示是以 $\{1, i, j, k\}$ 为基的四维 $\mathbb{Q}$-代数，其乘法规则为
+对于素数 $p \equiv 3 \pmod 4$，四元数代数 $B_{p,\infty}$ 的一个便利表示是以 $\\{1, i, j, k\\}$ 为基的四维 $\mathbb{Q}$-代数，其乘法规则为
 
 $$
 i^2 = -1, \quad j^2 = -p, \quad k = ij = -ji.
@@ -179,7 +179,7 @@ $$
 
 第 22 章曾把 Deuring 定理作为预览陈述。此处重述：
 
-> **定理**（Deuring 1941 (Deuring, 1941)）。映射 $E \mapsto \mathrm{End}(E)$ 在 $\overline{\mathbb{F}_p}$ 上按 Galois 共轭等价取定的超奇异 $j$-不变量（即数对 $\{j, j^p\}$）与 $B_{p,\infty}$ 中极大序的共轭类之间，诱导出一个双射。
+> **定理**（Deuring 1941 (Deuring, 1941)）。映射 $E \mapsto \mathrm{End}(E)$ 在 $\overline{\mathbb{F}_p}$ 上按 Galois 共轭等价取定的超奇异 $j$-不变量（即数对 $\\{j, j^p\\}$）与 $B_{p,\infty}$ 中极大序的共轭类之间，诱导出一个双射。
 
 第 22 章预览了这一形式。它遗漏的两件事在此处很重要。第一，这种配对会退化。当 $j \in \mathbb{F}_p$ 时，Frobenius 数对坍缩为单个元素，因此该共轭类对应一条曲线而非两条。这恰好在约化范数为 $p$ 的唯一双边理想为主理想时发生（Lemma 42.4.1 in Voight, 2021）。第二，SQIsign 使用的是依赖于基点的可操作形式。固定 $E_0$，使 $\mathrm{End}(E_0) \cong \mathcal{O}_0$。此时超奇异曲线的同构类对应于 $\mathcal{O}_0$ 的左理想类（Corollary 42.3.7 in Voight, 2021）。左 $\mathcal{O}_0$-理想对应于从 $E_0$ 出发的同源，而理想右序则是目标曲线的自同态环（Proposition 2.1.2 in Leroux, 2022）。
 
@@ -189,7 +189,7 @@ $$
 \mathrm{id},\quad \iota: (x, y) \mapsto (-x, iy),\quad \pi: (x, y) \mapsto (x^p, y^p),\quad \iota \pi
 $$
 
-张成 $\mathrm{End}(E_0)$ 中指数为 4 的子序 $\mathbb{Z}\langle 1, \iota, \pi, \iota\pi \rangle$。这里 $\iota$ 是由 $\mathbb{Z}[i]$ 诱导的 CM 自同态，而 $\pi$ 是 $p$ 次幂 Frobenius。完整的自同态环需要半整数组合 $(\iota+\pi)/2$ 和 $(1+\iota\pi)/2$，它们虽然形式坐标带有分母 2，却作为整映射作用。判断哪些半整数存在的检验就是 2-挠：一个自同态能被 2 整除，当且仅当它消去 $E_0[2] = \{\infty, (0,0), (i,0), (-i,0)\}$，因为此时它会经由 $[2]$ 分解。由于 $p \equiv 3 \pmod 4$ 时 $i^p = -i$，$\pi$ 和 $\iota$ 都把 $(i,0)$ 与 $(-i,0)$ 交换，因此 $\iota+\pi$ 和 $1+\iota\pi$ 把每个 2-挠点都送到 $\infty$，而 $(1+\pi)(i,0) = (i,0) + (-i,0) = (0,0)$，所以 $(1+\pi)/2$ 不是此模型的自同态。关系式
+张成 $\mathrm{End}(E_0)$ 中指数为 4 的子序 $\mathbb{Z}\langle 1, \iota, \pi, \iota\pi \rangle$。这里 $\iota$ 是由 $\mathbb{Z}[i]$ 诱导的 CM 自同态，而 $\pi$ 是 $p$ 次幂 Frobenius。完整的自同态环需要半整数组合 $(\iota+\pi)/2$ 和 $(1+\iota\pi)/2$，它们虽然形式坐标带有分母 2，却作为整映射作用。判断哪些半整数存在的检验就是 2-挠：一个自同态能被 2 整除，当且仅当它消去 $E_0[2] = \\{\infty, (0,0), (i,0), (-i,0)\\}$，因为此时它会经由 $[2]$ 分解。由于 $p \equiv 3 \pmod 4$ 时 $i^p = -i$，$\pi$ 和 $\iota$ 都把 $(i,0)$ 与 $(-i,0)$ 交换，因此 $\iota+\pi$ 和 $1+\iota\pi$ 把每个 2-挠点都送到 $\infty$，而 $(1+\pi)(i,0) = (i,0) + (-i,0) = (0,0)$，所以 $(1+\pi)/2$ 不是此模型的自同态。关系式
 
 $$
 \iota^2 = [-1], \qquad \pi^2 = [-p], \qquad \iota \pi = -\pi \iota
@@ -278,7 +278,7 @@ print(quat_norm(quat(2, 3, 1, 0), p))
 
 ### <a id="the-maximal-order-o0mathcalo_0o0"></a>极大序 $\mathcal{O}_0$
 
-对于 $p \equiv 3 \pmod 4$，基 $\{1,\, i,\, (i+j)/2,\, (1+k)/2\}$ 生成 $\mathcal{O}_0$。成员判定可归结为坐标检查：$\alpha = a + bi + cj + dk$ 属于 $\mathcal{O}_0$，当且仅当 $2c$、$2d$、$b-c$ 和 $a-d$ 都是整数。
+对于 $p \equiv 3 \pmod 4$，基 $\\{1,\, i,\, (i+j)/2,\, (1+k)/2\\}$ 生成 $\mathcal{O}_0$。成员判定可归结为坐标检查：$\alpha = a + bi + cj + dk$ 属于 $\mathcal{O}_0$，当且仅当 $2c$、$2d$、$b-c$ 和 $a-d$ 都是整数。
 
 ```python
 from fractions import Fraction

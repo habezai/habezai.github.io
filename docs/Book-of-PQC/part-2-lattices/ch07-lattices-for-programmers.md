@@ -131,9 +131,9 @@ $$
 L^* = \{y \in \mathbb{R}^n : \langle y, x \rangle \in \mathbb{Z} \text{ for all } x \in L\}.
 $$
 
-对于基为 $B$ 的格，对偶本身也是一个满秩格，它的一个基由 $B^{-T} = (B^{-1})^T$ 给出（Micciancio &amp; Goldwasser, 2002）。推导只需两行。向量 $y$ 落在 $L^*$ 中，当且仅当对每个 $k \in \mathbb{Z}^n$，$\langle y, B k \rangle = (B^T y)^T k$ 都是整数。在 $k = e_1, \ldots, e_n$ 处求值，可看出 $B^T y$ 的每个分量都是整数，因此 $B^T y \in \mathbb{Z}^n$，这等价于对 $z = B^T y \in \mathbb{Z}^n$ 有 $y = B^{-T} z$。
+对于基为 $B$ 的格，对偶本身也是一个满秩格，它的一个基由 $B^{-T} = (B^{-1})^T$ 给出（Micciancio &amp; Goldwasser, 2002）。推导只需两行。向量 $y$ 落在 $L^{\ast}$ 中，当且仅当对每个 $k \in \mathbb{Z}^n$，$\langle y, B k \rangle = (B^T y)^T k$ 都是整数。在 $k = e_1, \ldots, e_n$ 处求值，可看出 $B^T y$ 的每个分量都是整数，因此 $B^T y \in \mathbb{Z}^n$，这等价于对 $z = B^T y \in \mathbb{Z}^n$ 有 $y = B^{-T} z$。
 
-关于对偶的两条事实在第二部分其余部分中很重要。第一，对偶的对偶恒等式 $(B^{-T})^{-T} = B$ 给出 $L^{**} = L$。双重对偶返回原格。第二，当 $B$ 是整数矩阵时，对偶基 $B^{-T}$ 一般是理性的而非整数，因此即使 $L \subseteq \mathbb{Z}^n$，$L^*$ 也未必落在 $\mathbb{Z}^n$ 之内。特殊情况 $L = \mathbb{Z}^n$ 是自对偶的，而其他每个满秩的 $L \subseteq \mathbb{Z}^n$ 都会产生分数对偶向量：$L \subseteq \mathbb{Z}^n$ 迫使 $\mathbb{Z}^n \subseteq L^*$，而 $\det(L^*) = 1/\det(L) < 1$ 排除了 $L^* \subseteq \mathbb{Z}^n$。对偶与 $L$ 处于同样的实张成空间中，但尺度不同。第 8 章用对偶来联系 LWE 实例的两个 $q$ 元格，第 13 章的对偶攻击则在缩放后的对偶格中寻找短向量；第 7 章只给出定义与计算恒等式，别的不作展开。Pontryagin 对偶与代数对偶 $\mathrm{Hom}(L, \mathbb{Z})$ 不在讨论范围内。
+关于对偶的两条事实在第二部分其余部分中很重要。第一，对偶的对偶恒等式 $(B^{-T})^{-T} = B$ 给出 $L^{\ast\ast} = L$。双重对偶返回原格。第二，当 $B$ 是整数矩阵时，对偶基 $B^{-T}$ 一般是理性的而非整数，因此即使 $L \subseteq \mathbb{Z}^n$，$L^{\ast}$ 也未必落在 $\mathbb{Z}^n$ 之内。特殊情况 $L = \mathbb{Z}^n$ 是自对偶的，而其他每个满秩的 $L \subseteq \mathbb{Z}^n$ 都会产生分数对偶向量：$L \subseteq \mathbb{Z}^n$ 迫使 $\mathbb{Z}^n \subseteq L^{\ast}$，而 $\det(L^{\ast}) = 1/\det(L) < 1$ 排除了 $L^{\ast} \subseteq \mathbb{Z}^n$。对偶与 $L$ 处于同样的实张成空间中，但尺度不同。第 8 章用对偶来联系 LWE 实例的两个 $q$ 元格，第 13 章的对偶攻击则在缩放后的对偶格中寻找短向量；第 7 章只给出定义与计算恒等式，别的不作展开。Pontryagin 对偶与代数对偶 $\mathrm{Hom}(L, \mathbb{Z})$ 不在讨论范围内。
 
 ### <a id="successive-minima-and-minkowskis-bound"></a>逐次极小值与 Minkowski 界
 
@@ -161,7 +161,7 @@ $$
 B_1^T B_1 = \begin{pmatrix} 10 & 5 \\ 5 & 5 \end{pmatrix},
 $$
 
-的一次有限情形检查，它给出 $\|i\,b_1 + j\,b_2\|^2 = 10 i^2 + 10 i j + 5 j^2$。在 $|i|, |j| \leq 1$ 上的九个取值中，最小非零值 $5$ 恰好在 $(i, j) \in \{(0, \pm 1), \pm(1, -1)\}$ 处取到。只要 $|i| \geq 2$ 或 $|j| \geq 2$，该二次型至少为 $10$，所以没有格向量短于 $\sqrt{5}$。于是 $\lambda_1(L) = \sqrt{5}$，远低于 Minkowski 界 $\sqrt{10} \approx 3.162$（Micciancio &amp; Goldwasser, 2002）。
+的一次有限情形检查，它给出 $\|i\,b_1 + j\,b_2\|^2 = 10 i^2 + 10 i j + 5 j^2$。在 $|i|, |j| \leq 1$ 上的九个取值中，最小非零值 $5$ 恰好在 $(i, j) \in \\{(0, \pm 1), \pm(1, -1)\\}$ 处取到。只要 $|i| \geq 2$ 或 $|j| \geq 2$，该二次型至少为 $10$，所以没有格向量短于 $\sqrt{5}$。于是 $\lambda_1(L) = \sqrt{5}$，远低于 Minkowski 界 $\sqrt{10} \approx 3.162$（Micciancio &amp; Goldwasser, 2002）。
 
 ## <a id="building-a-lattice-in-python"></a>用 Python 构建格
 

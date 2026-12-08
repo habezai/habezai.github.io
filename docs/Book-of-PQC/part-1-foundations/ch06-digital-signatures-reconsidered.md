@@ -63,7 +63,7 @@ print(pow(s_forged, e, n) == m_forged)
 
 原始 RSA 签名保留了签名与消息之间的同态关系，任何有用的签名安全定义都必须排除这种形态的伪造。教学性修复是全定义域哈希 RSA（FDH-RSA）：把消息哈希到完整的 RSA 定义域并签名代表元，于是方案输出 $\sigma = H(m)^d \bmod n$ 而非 $m^d \bmod n$。
 
-RSA 幂运算仍是乘性的，因此攻击者仍可计算 $\sigma_1 \sigma_2 \bmod n$。然而该乘积只有在消息 $m^*$ 满足 $H(m^*) \equiv H(m_1) H(m_2) \pmod{n}$ 时才验证为该消息的签名。在随机预言机模型中，找到这样的 $m^*$ 需要在攻击者选定的值处反演随机预言机，这仅以可忽略概率成功（Bellare &amp; Rogaway, 1996; Boneh &amp; Shoup, 2023）。第 5 章在其旁注“在随机预言机模型中是什么意思”中定义了该模型，位于 [Fujisaki-Okamoto 变换一节](ch05-kem-vs-key-agreement-vs-pke#the-fujisaki-okamoto-transform-from-pke-component-to-cca-secure-kem)，而本章后面的 FDH 归约展示了使用它的证明。全定义域哈希移除的是消息层面的同态，而不是幂运算的乘性。真实部署的 RSA 签名方案使用诸如 RSA-PSS（概率签名方案）的标准化编码，而非字面的哈希再幂运算构造。
+RSA 幂运算仍是乘性的，因此攻击者仍可计算 $\sigma_1 \sigma_2 \bmod n$。然而该乘积只有在消息 $m^{\ast}$ 满足 $H(m^{\ast}) \equiv H(m_1) H(m_2) \pmod{n}$ 时才验证为该消息的签名。在随机预言机模型中，找到这样的 $m^{\ast}$ 需要在攻击者选定的值处反演随机预言机，这仅以可忽略概率成功（Bellare &amp; Rogaway, 1996; Boneh &amp; Shoup, 2023）。第 5 章在其旁注“在随机预言机模型中是什么意思”中定义了该模型，位于 [Fujisaki-Okamoto 变换一节](ch05-kem-vs-key-agreement-vs-pke#the-fujisaki-okamoto-transform-from-pke-component-to-cca-secure-kem)，而本章后面的 FDH 归约展示了使用它的证明。全定义域哈希移除的是消息层面的同态，而不是幂运算的乘性。真实部署的 RSA 签名方案使用诸如 RSA-PSS（概率签名方案）的标准化编码，而非字面的哈希再幂运算构造。
 
 ## <a id="euf-cma-as-a-game"></a>作为游戏的 EUF-CMA
 
@@ -71,7 +71,7 @@ RSA 幂运算仍是乘性的，因此攻击者仍可计算 $\sigma_1 \sigma_2 \b
 
 数字签名方案是一个三元组 $(\mathrm{Gen}, \mathrm{Sign}, \mathrm{Verify})$。`Gen()` 采样一个密钥对 $(\mathrm{pk}, \mathrm{sk})$。`Sign(sk, m)` 输出签名 $\sigma$。`Verify(pk, m, sigma)` 返回接受或拒绝。若 `Sign` 产生的签名总能通过验证，则方案是正确的：对每个密钥对和每条消息，`Verify(pk, m, Sign(sk, m)) = 1` 在 `Gen` 和 `Sign` 的随机性下以概率一成立。安全游戏确定了 `Verify` 拒绝伪造意味着什么。
 
-针对签名方案 $\Pi$ 的 EUF-CMA 游戏如下运行（Goldwasser et al., 1988）。挑战者生成 $(\mathrm{pk}, \mathrm{sk}) \gets \mathrm{Gen}()$ 并把 $\mathrm{pk}$ 交给对手 $\mathcal{A}$。$\mathcal{A}$ 可以对其任意选择的消息 $m$ 查询签名预言机。预言机返回 $\sigma = \mathrm{Sign}(\mathrm{sk}, m)$。在任何时刻 $\mathcal{A}$ 输出伪造尝试 $(m^*, \sigma^*)$。若 $\mathrm{Verify}(\mathrm{pk}, m^*, \sigma^*) = 1$ 且 $m^*$ 从未被查询给签名预言机，则对手获胜。优势为
+针对签名方案 $\Pi$ 的 EUF-CMA 游戏如下运行（Goldwasser et al., 1988）。挑战者生成 $(\mathrm{pk}, \mathrm{sk}) \gets \mathrm{Gen}()$ 并把 $\mathrm{pk}$ 交给对手 $\mathcal{A}$。$\mathcal{A}$ 可以对其任意选择的消息 $m$ 查询签名预言机。预言机返回 $\sigma = \mathrm{Sign}(\mathrm{sk}, m)$。在任何时刻 $\mathcal{A}$ 输出伪造尝试 $(m^{\ast}, \sigma^{\ast})$。若 $\mathrm{Verify}(\mathrm{pk}, m^{\ast}, \sigma^{\ast}) = 1$ 且 $m^{\ast}$ 从未被查询给签名预言机，则对手获胜。优势为
 
 $$
 \mathrm{Adv}^{\text{EUF-CMA}}_{\Pi}(\mathcal{A}) = \Pr[\mathrm{Forge}^{\mathcal{A}}_{\Pi} = 1].
@@ -87,9 +87,9 @@ $$
 
 | 概念 | 还能获得 | 以什么获胜 |
 | --- | --- | --- |
-| 仅密钥 | 无 | 任何有效的 $(m^*, \sigma^*)$ |
-| EUF-KMA | 对*挑战者*所选消息的签名对 | 有效的 $(m^*, \sigma^*)$，且 $m^*$ 在该集合之外 |
-| EUF-CMA | 对*对手*所选消息的签名预言机 | 有效的 $(m^*, \sigma^*)$，且 $m^*$ 从未被查询 |
+| 仅密钥 | 无 | 任何有效的 $(m^{\ast}, \sigma^{\ast})$ |
+| EUF-KMA | 对*挑战者*所选消息的签名对 | 有效的 $(m^{\ast}, \sigma^{\ast})$，且 $m^{\ast}$ 在该集合之外 |
+| EUF-CMA | 对*对手*所选消息的签名预言机 | 有效的 $(m^{\ast}, \sigma^{\ast})$，且 $m^{\ast}$ 从未被查询 |
 | sEUF-CMA | 与 EUF-CMA 相同 | 任何新的有效对，包括对被查询 $m$ 的第二个 $\sigma$ |
 
 仅密钥和已知消息（EUF-KMA，已知消息攻击下存在性不可伪造）是两种弱化。在 EUF-CMA 中失败的方案仍可能通过其中任何一种，这就是两者都不足以作为安全目标的原因。强化是 sEUF-CMA（强存在性不可伪造），它甚至不允许对手对预言机已经签过的消息产生新签名。本书构建的两个标准位于该分界的两侧：FIPS 205 针对 EUF-CMA 陈述 SLH-DSA 参数集的安全类别（National Institute of Standards and Technology, 2024b），而 FIPS 204 为更强的概念设计 ML-DSA，并将其写作 SUF-CMA（National Institute of Standards and Technology, 2024a）。
@@ -236,11 +236,11 @@ EUF-CMA 比保持私钥机密更严格。若任何计算出的量给对手提供
 
 ## <a id="exercises"></a>练习
 
-1. **手工在教科书式 RSA 下伪造**。使用开篇代码片段中的 64 位模数，选取两个 64 位整数 $m_1$ 和 $m_2$，并用数值验证 $(s_1 s_2) \bmod n$ 等于 $(m_1 m_2)^d \bmod n$。然后用一句话说明，在随机预言机模型中，FDH-RSA 对手为何无法高效找到一条新消息 $m^*$，使其全定义域哈希满足 $H(m^*) \equiv H(m_1) H(m_2) \pmod{n}$。
+1. **手工在教科书式 RSA 下伪造**。使用开篇代码片段中的 64 位模数，选取两个 64 位整数 $m_1$ 和 $m_2$，并用数值验证 $(s_1 s_2) \bmod n$ 等于 $(m_1 m_2)^d \bmod n$。然后用一句话说明，在随机预言机模型中，FDH-RSA 对手为何无法高效找到一条新消息 $m^{\ast}$，使其全定义域哈希满足 $H(m^{\ast}) \equiv H(m_1) H(m_2) \pmod{n}$。
 2. **从 nonce 复用恢复 $d$**。以 nonce 复用代码片段为模板，选取不同的私钥 $d \in [1, 10]$ 和不同的 nonce $k \in [1, 10]$。对两条在模 $N$ 下不同的消息哈希产生两个签名并运行恢复公式。确认恢复的 $d$ 与原始值相符。然后令 $z_1 = z_2$，用一句话解释为什么两条消息哈希相等时攻击失败。
 3. **用你自己的话陈述 EUF-CMA**。写一段四句话的 EUF-CMA 游戏陈述，使另一名学生能据此查阅原始论文。陈述必须命名挑战者、签名预言机、伪造的获胜条件以及优势函数。
 4. **用反例说明有状态与无状态**。用两句话解释为什么有状态基于哈希的签名方案在没有协调的情况下无法安全地跨两台机器备份。说出一个 NIST 批准的有状态基于哈希方案（来自 SP 800-208）和一个 NIST 无状态基于哈希标准（来自 FIPS 205）。
-5. **长期密钥暴露下 `secp256k1` 上的 Schnorr**。在验证密钥 $\mathrm{pk}$ 于年份 $Y_\text{first}$ 公布在公共账本上且从未轮换的部署场景中，重述本章针对 `secp256k1` 上 Schnorr（Wuille, Nick, &amp; Ruffing, 2020）的 EUF-CMA 游戏。对手在 $Y_\text{first}$ 从账本读取 $\mathrm{pk}$ 并等待。到年份 $Y_\text{CRQC}$，一台密码学相关量子计算机变得可用。对手对 $\mathrm{pk}$ 运行 Shor 算法（Shor, 1994）并恢复秘密标量 $d$。陈述对手现在对一条新消息 $m^*$ 所满足的 EUF-CMA 获胜条件。然后推出密钥暴露窗口长度作为 $Y_\text{first}$ 和 $Y_\text{CRQC}$ 的函数。在 $Y_\text{first} = 2021$ 和 $Y_\text{CRQC} = 2031$ 处求值。前者是 Taproot 时代的 P2TR 输出，其中 BIP-341 把公钥直接放在输出脚本中（Wuille, Nick, &amp; Towns, 2020）。后者是 CNSSP 15 的 CNSA 2.0 截止期限，它是迁移目标，而非 CRQC 到来的预测。
+5. **长期密钥暴露下 `secp256k1` 上的 Schnorr**。在验证密钥 $\mathrm{pk}$ 于年份 $Y_\text{first}$ 公布在公共账本上且从未轮换的部署场景中，重述本章针对 `secp256k1` 上 Schnorr（Wuille, Nick, &amp; Ruffing, 2020）的 EUF-CMA 游戏。对手在 $Y_\text{first}$ 从账本读取 $\mathrm{pk}$ 并等待。到年份 $Y_\text{CRQC}$，一台密码学相关量子计算机变得可用。对手对 $\mathrm{pk}$ 运行 Shor 算法（Shor, 1994）并恢复秘密标量 $d$。陈述对手现在对一条新消息 $m^{\ast}$ 所满足的 EUF-CMA 获胜条件。然后推出密钥暴露窗口长度作为 $Y_\text{first}$ 和 $Y_\text{CRQC}$ 的函数。在 $Y_\text{first} = 2021$ 和 $Y_\text{CRQC} = 2031$ 处求值。前者是 Taproot 时代的 P2TR 输出，其中 BIP-341 把公钥直接放在输出脚本中（Wuille, Nick, &amp; Towns, 2020）。后者是 CNSSP 15 的 CNSA 2.0 截止期限，它是迁移目标，而非 CRQC 到来的预测。
 
 这些练习的完整解答和编辑说明见[附录 D，第 6 章](../appendix-d-solutions/ch06)。另有一条用于重建而非阅读的独立轨道：包 `exercises/ch06-signature-attacks` 把本章教授的每个函数都替换成了桩。运行 `PQC_IMPL=exercises pytest tests/ch06`，以证明参考实现的套件来给你的版本评分。
 

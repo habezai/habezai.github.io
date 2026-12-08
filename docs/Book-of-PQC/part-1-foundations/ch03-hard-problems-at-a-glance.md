@@ -68,7 +68,7 @@ Regev 的论文证明了两个归约，它们的假设不同。最坏情形到�
 
 ### <a id="hash-problems-preimage-second-preimage-collision-multi-target"></a>哈希问题：原像、第二原像、碰撞、多目标
 
-密码哈希函数 $H: \{0,1\}^* \to \{0,1\}^n$ 将任意长度的消息映射为 $n$ 位摘要。密码哈希应满足三个安全性质（Boneh &amp; Shoup, 2023）。
+密码哈希函数 $H: \\{0,1\\}^{\ast} \to \\{0,1\\}^n$ 将任意长度的消息映射为 $n$ 位摘要。密码哈希应满足三个安全性质（Boneh &amp; Shoup, 2023）。
 
 对于一个设计良好的 $n$ 位哈希，在其定义域上作一阶近似视为随机预言机，标准界如下。**原像抗性**指，对于目标摘要 $y = H(x)$ 且 $x$ 未知，找到任意满足 $H(x') = y$ 的 $x'$ 大约需要 $2^n$ 次哈希求值。**第二原像抗性**指，给定一个特定输入 $x$ 及其摘要 $H(x)$，找到满足 $H(x') = H(x)$ 的不同输入 $x' \neq x$ 同样大约需要 $2^n$ 次求值（长消息变体和结构化定义域攻击可略为降低此值）。**碰撞抗性**指，根据生日界，找到任意满足 $x \neq x'$ 且 $H(x) = H(x')$ 的对 $(x, x')$ 大约需要 $2^{n/2}$ 次求值（Boneh &amp; Shoup, 2023）。第 5 章在其题为“‘在随机预言机模型中’意味着什么”的旁注中定义了随机预言机模型，位于[关于 Fujisaki-Okamoto 变换的小节](ch05-kem-vs-key-agreement-vs-pke#the-fujisaki-okamoto-transform-from-pke-component-to-cca-secure-kem)。
 
@@ -78,7 +78,7 @@ SLH-DSA 是 FIPS 205 基于哈希的签名标准（National Institute of Standar
 
 ### <a id="code-problems-syndrome-decoding-of-a-random-linear-code"></a>编码问题：随机线性码的伴随式译码
 
-维数为 $k$ 的线性码 $\mathcal{C} \subseteq \mathbb{F}_2^n$ 是一个满秩校验矩阵 $H \in \mathbb{F}_2^{(n-k) \times n}$ 的核（满秩假设正是迫使 $\dim \ker H = k$ 的原因）。用符号表示，$\mathcal{C} = \{c \in \mathbb{F}_2^n : H c^\top = 0\}$。第 2 章展开了 $\mathbb{F}_2$ 和 $\mathbb{F}_p$ 上矩阵的代数；本章只需要校验矩阵的观点。
+维数为 $k$ 的线性码 $\mathcal{C} \subseteq \mathbb{F}_2^n$ 是一个满秩校验矩阵 $H \in \mathbb{F}_2^{(n-k) \times n}$ 的核（满秩假设正是迫使 $\dim \ker H = k$ 的原因）。用符号表示，$\mathcal{C} = \\{c \in \mathbb{F}_2^n : H c^\top = 0\\}$。第 2 章展开了 $\mathbb{F}_2$ 和 $\mathbb{F}_p$ 上矩阵的代数；本章只需要校验矩阵的观点。
 
 **伴随式译码问题（SDP）** 接受三个输入：校验矩阵 $H \in \mathbb{F}_2^{(n-k) \times n}$、伴随式 $s \in \mathbb{F}_2^{n-k}$，以及目标重量 $w \in \mathbb{N}$。求解者必须找到满足汉明重量 $\mathrm{wt}(e) \leq w$ 且 $H e^\top = s$ 的 $e \in \mathbb{F}_2^n$。相关的*判定*问题只问这样的 $e$ 是否存在。Berlekamp、McEliece 和 van Tilborg 在 1978 年证明，对于任意二进制线性码，该判定问题是 NP 完全的（Berlekamp et al., 1978）。上面陈述的搜索问题——它必须产生 $e$——是 NP 困难的。
 
@@ -175,7 +175,7 @@ FN-DSA 是另一种基于格的签名，本章将其与 ML-DSA 一道归入相�
 
 1. **求本章二维格的最短向量。** 取基矩阵 $B = \begin{pmatrix} 2 & 5 \\ 7 & 3 \end{pmatrix}$，其列向量为 $b_1 = (2, 7)$ 和 $b_2 = (5, 3)$，分三个阶段进行。对系数盒的暴力搜索只能证明该盒内的最小值，因此阶段 (b) 和 (c) 才是完成论证的关键。
 
-   **(a) 暴力搜索。** 对每个满足 $(a, b) \neq (0, 0)$ 的 $(a, b) \in \{-3, -2, -1, 0, 1, 2, 3\}^2$，计算向量 $v = a(2, 7) + b(5, 3)$ 及其平方欧几里得范数。验证*在所检查的系数盒内*的最小平方范数为 25，由 $v = (-3, 4)$ 和 $v = (3, -4)$ 达到。统计你一共检查了多少对 $(a, b)$。
+   **(a) 暴力搜索。** 对每个满足 $(a, b) \neq (0, 0)$ 的 $(a, b) \in \\{-3, -2, -1, 0, 1, 2, 3\\}^2$，计算向量 $v = a(2, 7) + b(5, 3)$ 及其平方欧几里得范数。验证*在所检查的系数盒内*的最小平方范数为 25，由 $v = (-3, 4)$ 和 $v = (3, -4)$ 达到。统计你一共检查了多少对 $(a, b)$。
 
    **(b) 弥合全局最小值的缺口。** 列出所有满足 $x^2 + y^2 < 25$ 的整数点 $(x, y) \neq (0, 0)$，并解释为什么它们都不在 $L$ 中。提示：$(x, y)$ 在 $L$ 中，当且仅当存在整数 $a, b$ 使 $x = 2a + 5b$ 且 $y = 7a + 3b$。从这两个方程中消去 $a$，迫使同余式 $7x - 2y \equiv 0 \pmod{29}$ 成立，一次余数检验就能排除每个短候选。
 

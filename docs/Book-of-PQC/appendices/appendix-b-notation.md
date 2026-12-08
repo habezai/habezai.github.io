@@ -64,7 +64,7 @@ parent: Appendices
 | $n$ | 模运算的模数（在后续部分中也重载） | 第 2 章 |
 | $\mathbb{Z}/n\mathbb{Z}$ | 模 $n$ 的整数环 | 第 2 章 |
 | $\mathbb{F}_p$ | 含 $p$ 个元素的有限域，$p$ 为素数 | 第 2 章 |
-| $\mathbb{F}_p^*$ | $\mathbb{F}_p$ 的乘法群 | 第 2 章 |
+| $\mathbb{F}_p^{\ast}$ | $\mathbb{F}_p$ 的乘法群 | 第 2 章 |
 | $g$ | 循环群的生成元 | 第 2 章 |
 | $\varphi(n)$ | 欧拉函数 | 第 2 章 |
 | $\mathbb{F}_p[x]$ | $\mathbb{F}_p$ 上的多项式环 | 第 2 章 |
@@ -94,7 +94,7 @@ parent: Appendices
 | $\mathrm{GL}_n(\mathbb{Z})$ | $n \times n$ 幺模整数矩阵构成的群 | 第 7 章 |
 | $\det(L)$ | 格的格行列式 | 第 7 章 |
 | $\mathcal{P}(B)$ | 格基 $B$ 的基本平行体 | 第 7 章 |
-| $L^*$ | $L$ 的对偶格 | 第 7 章 |
+| $L^{\ast}$ | $L$ 的对偶格 | 第 7 章 |
 | $B^{-T}$ | 对偶基，$(B^{-1})^T$ | 第 7 章 |
 | $\lambda_i(L)$ | $L$ 的第 $i$ 个逐次极小 | 第 7 章 |
 | $s$ $\dagger$ | LWE 秘密向量 | 第 8 章 |
@@ -103,7 +103,7 @@ parent: Appendices
 | $q$ $\dagger$ | 格构造中的环模数，ML-KEM 为 3329 | 第 8 章 |
 | $A$ | $(A, As + e)$ 中的公钥样本矩阵 | 第 8 章 |
 | $a$ $\dagger$ | $A$ 的一行，LWE 公开向量 | 第 8 章 |
-| $\Lambda_q^\perp(A)$ | $A \in \mathbb{Z}_q^{m \times n}$ 的 q 元格 $\{x \in \mathbb{Z}^m : A^\top x \equiv 0 \pmod q\}$，其短非零向量是 SIS 解（第 12 章） | 第 8 章 |
+| $\Lambda_q^\perp(A)$ | $A \in \mathbb{Z}_q^{m \times n}$ 的 q 元格 $\\{x \in \mathbb{Z}^m : A^\top x \equiv 0 \pmod q\\}$，其短非零向量是 SIS 解（第 12 章） | 第 8 章 |
 | $\Lambda_q(A)$ | 它的原始伴随 $A \mathbb{Z}^n + q \mathbb{Z}^m$，即对某个 $s \in \mathbb{Z}^n$ 模 $q$ 同余于 $As$ 的向量 | 第 8 章 |
 | $\zeta_{2n}$ | 本原 $2n$ 次单位根，Ring-LWE 的分圆框架 | 第 9 章 |
 | $R_q$ | 多项式环 $\mathbb{Z}_q[x]/(x^n+1)$ | 第 9 章 |
@@ -239,7 +239,7 @@ parent: Appendices
 少量记号约定贯穿全书，且不在任何一章中单独保留：
 
 - 在第二部分与第六部分中，粗体小写字母（$\mathbf{s}, \mathbf{e}, \mathbf{a}$）表示向量，粗体大写（$\mathbf{A}, \mathbf{B}$）表示矩阵。第四部分遵循编码理论约定，使用非粗体大写表示矩阵（$G$, $H$, $A$）。维数总在首次使用时说明。
-- 集合构造记号使用 $\{ x \in X : P(x) \}$，从不使用带中线竖杠的简写。
+- 集合构造记号使用 $\\{ x \in X : P(x) \\}$，从不使用带中线竖杠的简写。
 - 不带底数的 $\log$ 以 2 为底，与密码学约定一致。自然对数写作 $\ln$。
 - 攻击代价与安全级别在图处注明其单位，因为本书使用了四种不可互换的单位：经典工作量位数、理想化的预言机查询数（第 18 章的 BHT 与 Grover 图）、所述模型下的代理操作数（第 13 章的核心-SVP 指数），以及在所述对手预算下的可靠性误差位数（第六部分）。
 - 显式电路模型下的门数、深度和内存计数，出现在将某个图与 NIST 安全类别进行比较之处，而 MAXDEPTH 界属于那个比较模型，而不属于本书中的每一张量子图。

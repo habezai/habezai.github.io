@@ -112,7 +112,7 @@ print("row 3 residual =", row3_residual)
 
 ## <a id="search-lwe-and-decisional-lwe"></a>搜索 LWE 与判定 LWE
 
-一个 LWE 实例由参数元组 $(n, q, m, \chi)$ 决定。整数 $n \geq 1$ 是秘密维数，$q \geq 2$ 是模数，$m \geq n$ 是样本数，$\chi$ 是 $\mathbb{Z}$ 上的一个分布，其样本是称为误差（error）或噪声（noise）的小整数。本章中，$\chi$ 是 $\{-B, -B+1, \ldots, B\}$ 上的均匀分布，其中噪声界 $B$ 为非负整数。
+一个 LWE 实例由参数元组 $(n, q, m, \chi)$ 决定。整数 $n \geq 1$ 是秘密维数，$q \geq 2$ 是模数，$m \geq n$ 是样本数，$\chi$ 是 $\mathbb{Z}$ 上的一个分布，其样本是称为误差（error）或噪声（noise）的小整数。本章中，$\chi$ 是 $\\{-B, -B+1, \ldots, B\\}$ 上的均匀分布，其中噪声界 $B$ 为非负整数。
 
 **搜索 LWE**。固定参数元组 $(n, q, m, \chi)$ 并独立抽取三样东西：$A \in \mathbb{Z}_q^{m \times n}$ 均匀，$s \in \mathbb{Z}_q^n$ 均匀，以及 $e \in \mathbb{Z}_q^m$，其每个分量抽自 $\chi$ 并模 $q$ 约化。令 $b = A s + e \pmod q$。搜索 LWE 问题就是在仅给定 $(A, b)$ 的情况下恢复 $s$（Regev, 2009）。
 
@@ -134,15 +134,15 @@ print("row 3 residual =", row3_residual)
 > | --- | --- |
 > | $\bar\Psi_\alpha$，环面上连续高斯分布按模 $q$ 离散化 | Regev 的原始构造，以及本章稍后陈述的最坏情况归约（Regev, 2009） |
 > | 中心二项分布 | ML-KEM，规定于 FIPS 203，且可在常数时间内高效采样（Avanzi et al., 2021, sec. 1.5）；第 11 章构建该采样器（National Institute of Standards and Technology, 2024a） |
-> | $\{-B, \ldots, B\}$ 上的均匀分布 | 本章的玩具代码，其小支撑集使每个误差都能用眼读出 |
+> | $\\{-B, \ldots, B\\}$ 上的均匀分布 | 本章的玩具代码，其小支撑集使每个误差都能用眼读出 |
 >
 > 它们在定理层面并不能互换。Regev 的最坏情况归约是针对由高斯导出的误差分布陈述的（Regev, 2009, sec. 1），而 ML-KEM 的 IND-CPA 论证使用中心二项分布（Avanzi et al., 2021, sec. 4.3）。具体攻击估计与形式化归约各自带有与分布相关的常数。
 
-关于误差分布有一个细节对本章余下部分很重要。当误差 $e$ 按模 $q$ 约化到规范区间 $[0, q)$ 后，$\chi$ 中一个很小的分量在原始数值上可能看起来很大。例如 $q = 97$、噪声界 $B = 1$ 时，分量 $e_i = -1$ 在规范代表元中存为 $96$。当 $q$ 为奇数时，求解者可以转到对称代表元 $\{-(q-1)/2, \ldots, (q-1)/2\}$ 来恢复短形式；更一般地，任何长度为 $q$ 的中心区间都可以。下文每一处“误差是短的”的说法，指的都是对称代表元。
+关于误差分布有一个细节对本章余下部分很重要。当误差 $e$ 按模 $q$ 约化到规范区间 $[0, q)$ 后，$\chi$ 中一个很小的分量在原始数值上可能看起来很大。例如 $q = 97$、噪声界 $B = 1$ 时，分量 $e_i = -1$ 在规范代表元中存为 $96$。当 $q$ 为奇数时，求解者可以转到对称代表元 $\\{-(q-1)/2, \ldots, (q-1)/2\\}$ 来恢复短形式；更一般地，任何长度为 $q$ 的中心区间都可以。下文每一处“误差是短的”的说法，指的都是对称代表元。
 
 ## <a id="sampling-lwe-instances-in-python"></a>用 Python 采样 LWE 实例
 
-固定玩具参数 $(n, q, m, B) = (4, 97, 8, 1)$。模数为素数，使得 $\mathbb{Z}_q$ 中每个非零元素都可逆。维数 $n$ 与 $m$ 足够小，使每个操作都在微秒内完成。噪声界 $B = 1$ 把误差分布限制在三个值 $\{-1, 0, 1\}$ 上，读者可以手工跟踪。完整包位于 `solutions/ch08-lwe/`。下面的片段用 numpy 展示每种采样操作的核心思想，除随机数生成器的签名外与包一致。
+固定玩具参数 $(n, q, m, B) = (4, 97, 8, 1)$。模数为素数，使得 $\mathbb{Z}_q$ 中每个非零元素都可逆。维数 $n$ 与 $m$ 足够小，使每个操作都在微秒内完成。噪声界 $B = 1$ 把误差分布限制在三个值 $\\{-1, 0, 1\\}$ 上，读者可以手工跟踪。完整包位于 `solutions/ch08-lwe/`。下面的片段用 numpy 展示每种采样操作的核心思想，除随机数生成器的签名外与包一致。
 
 秘密是 $\mathbb{Z}_q^n$ 中的一个均匀向量：
 
@@ -157,7 +157,7 @@ print("s =", s.tolist())
 # ==> s = [82, 61, 49, 26]
 ```
 
-误差向量的每个坐标抽自 $\{-B, -B + 1, \ldots, B\}$ 上的均匀分布。模 $q$ 约化把各分量放入规范区间 $[0, q)$。$B = 1$ 时，约化后的分量位于 $\{0, 1, q - 1\} = \{0, 1, 96\}$，读者可以通过寻找 $1$ 或 $96$ 来定位误差坐标：
+误差向量的每个坐标抽自 $\\{-B, -B + 1, \ldots, B\\}$ 上的均匀分布。模 $q$ 约化把各分量放入规范区间 $[0, q)$。$B = 1$ 时，约化后的分量位于 $\\{0, 1, q - 1\\} = \\{0, 1, 96\\}$，读者可以通过寻找 $1$ 或 $96$ 来定位误差坐标：
 
 ```python
 import numpy as np
@@ -225,7 +225,7 @@ print("u_rand =", u_rand.tolist())
 # ==> u_rand = [91, 60, 66, 87, 56, 75, 80, 21]
 ```
 
-要把它们区分开，需要或者利用短误差 $e$，或者暴力搜索秘密。对于秘密均匀的普通 LWE，暴力代价为 $q^n$。ML-KEM 并不是这个确切的问题：其 K-PKE 分量是 $R_q^k$ 上的 Module-LWE，模数 $q = 3329$、环次数 $256$，三个 NIST 类别对应的模块秩分别为 $k \in \{2, 3, 4\}$，秘密是小的中心二项分布样本（National Institute of Standards and Technology, 2024a）。扁平 LWE 的攻击维数为 $k \cdot 256$（因此 ML-KEM-512 为 $512$），实际攻击使用格归约而非穷举搜索。第 13 章展开代价曲线。下一节说明为何廉价攻击——高斯消元——能解无噪声系统，而一旦加入噪声就会失败，练习 2 则给出暴力搜索的代价。
+要把它们区分开，需要或者利用短误差 $e$，或者暴力搜索秘密。对于秘密均匀的普通 LWE，暴力代价为 $q^n$。ML-KEM 并不是这个确切的问题：其 K-PKE 分量是 $R_q^k$ 上的 Module-LWE，模数 $q = 3329$、环次数 $256$，三个 NIST 类别对应的模块秩分别为 $k \in \\{2, 3, 4\\}$，秘密是小的中心二项分布样本（National Institute of Standards and Technology, 2024a）。扁平 LWE 的攻击维数为 $k \cdot 256$（因此 ML-KEM-512 为 $512$），实际攻击使用格归约而非穷举搜索。第 13 章展开代价曲线。下一节说明为何廉价攻击——高斯消元——能解无噪声系统，而一旦加入噪声就会失败，练习 2 则给出暴力搜索的代价。
 
 ## <a id="why-noise-makes-it-hard"></a>噪声为何使其困难
 
@@ -361,9 +361,9 @@ $$
 \Lambda_q(A) = \{y \in \mathbb{Z}^m : y \equiv A s \pmod q \text{ for some } s \in \mathbb{Z}^n\} = A \mathbb{Z}^n + q \mathbb{Z}^m.
 $$
 
-它也是 $m$ 维满秩整数格，当 $A$ 在模 $q$ 下列满秩时其行列式为 $q^{m - n}$。两个格通过缩放 $q$ 的对偶性相联系：$\Lambda_q(A)$ 的几何对偶是 $\Lambda_q(A)^* = (1/q) \cdot \Lambda_q^\perp(A)$，等价地 $\Lambda_q^\perp(A) = q \cdot \Lambda_q(A)^*$（Micciancio &amp; Regev, 2009, sec. 2）。直接验证：向量 $y = x/q$（$x \in \mathbb{Z}^m$）满足 $\langle y, A s\rangle = (1/q) (A^\top x)^\top s$。该内积对每个 $s \in \mathbb{Z}^n$ 都落在 $\mathbb{Z}$ 中，当且仅当 $A^\top x \equiv 0 \pmod q$，当且仅当 $x \in \Lambda_q^\perp(A)$。行列式满足 $\det \Lambda_q(A) \cdot \det \Lambda_q^\perp(A) = q^{m - n} \cdot q^n = q^m$，与 $q \mathbb{Z}^m$ 在 $\mathbb{Z}^m$ 中的指数一致。
+它也是 $m$ 维满秩整数格，当 $A$ 在模 $q$ 下列满秩时其行列式为 $q^{m - n}$。两个格通过缩放 $q$ 的对偶性相联系：$\Lambda_q(A)$ 的几何对偶是 $\Lambda_q(A)^{\ast} = (1/q) \cdot \Lambda_q^\perp(A)$，等价地 $\Lambda_q^\perp(A) = q \cdot \Lambda_q(A)^{\ast}$（Micciancio &amp; Regev, 2009, sec. 2）。直接验证：向量 $y = x/q$（$x \in \mathbb{Z}^m$）满足 $\langle y, A s\rangle = (1/q) (A^\top x)^\top s$。该内积对每个 $s \in \mathbb{Z}^n$ 都落在 $\mathbb{Z}$ 中，当且仅当 $A^\top x \equiv 0 \pmod q$，当且仅当 $x \in \Lambda_q^\perp(A)$。行列式满足 $\det \Lambda_q(A) \cdot \det \Lambda_q^\perp(A) = q^{m - n} \cdot q^n = q^m$，与 $q \mathbb{Z}^m$ 在 $\mathbb{Z}^m$ 中的指数一致。
 
-**搜索 LWE 是 $\Lambda_q(A)$ 上的 BDD**。对任意在 $\mathbb{Z}^m$ 中计算的干净 LWE 向量 $A s$（不做模 $q$ 约化），由定义它是 $\Lambda_q(A)$ 的元素。观测 $b$ 是 $A s + e$ 的模 $q$ 约化。作为整数向量，存在某个 $k \in \mathbb{Z}^m$ 使 $b = A s + e + q k$，其中 $k$ 收集把 $A s + e$ 带入 $[0, q)^m$ 的逐坐标回绕。由于 $\Lambda_q(A)$ 包含 $q \mathbb{Z}^m$，点 $A s + q k$ 本身就是一个格向量，而 $b$ 与它的欧几里得位移为 $\|e\|$。$\{-B, \ldots, B\}$ 上的均匀噪声给出 $\|e\| \leq \sqrt{m} \cdot B$。
+**搜索 LWE 是 $\Lambda_q(A)$ 上的 BDD**。对任意在 $\mathbb{Z}^m$ 中计算的干净 LWE 向量 $A s$（不做模 $q$ 约化），由定义它是 $\Lambda_q(A)$ 的元素。观测 $b$ 是 $A s + e$ 的模 $q$ 约化。作为整数向量，存在某个 $k \in \mathbb{Z}^m$ 使 $b = A s + e + q k$，其中 $k$ 收集把 $A s + e$ 带入 $[0, q)^m$ 的逐坐标回绕。由于 $\Lambda_q(A)$ 包含 $q \mathbb{Z}^m$，点 $A s + q k$ 本身就是一个格向量，而 $b$ 与它的欧几里得位移为 $\|e\|$。$\\{-B, \ldots, B\\}$ 上的均匀噪声给出 $\|e\| \leq \sqrt{m} \cdot B$。
 
 现在假设噪声界 $B$ 足够小，使 $\Lambda_q(A)$ 的最小距离超过 $2 \sqrt{m} \cdot B$。那么离 $b$ 最近的格向量唯一。任何求解 $\Lambda_q(A)$ 上最近向量问题的算法都能恢复 $A s \bmod q$，恢复出的 $s$ 则通过对 $A$ 模 $q$ 求逆得到（列满秩的 $A$ 在 $\mathbb{Z}_q^n$ 中有唯一原像）（Regev, 2009）。这就是有界距离译码：CVP 的一个特例，其中承诺目标位于最小距离的某个分数之内（Lyubashevsky &amp; Micciancio, 2009, sec. 1）。该承诺使 BDD 不比 CVP 更难，而 Regev 论文为 LWE（即该格上的 BDD）所综述的算法运行时间为 $2^{O(n)}$（Regev, 2009, sec. 1）。第 13 章讲解 $q$ 元格上最佳已知的 BDD 算法，并把 FIPS 203 §8 的三个 ML-KEM 参数集（National Institute of Standards and Technology, 2024a）放在所得代价曲线上。
 
