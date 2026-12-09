@@ -63,6 +63,7 @@ layout: home
 - [对称加密](/docs/Cryptography/symmetric)
 - [非对称加密](/docs/Cryptography/asymmetric)
 - [后量子密码学](/docs/Cryptography/pqc)
+- [Book-of-PQC](/docs/Book-of-PQC)
 - [全同态加密](/docs/Cryptography/fhe)
 - [国密](/docs/Cryptography/sm)
 
